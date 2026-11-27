@@ -290,6 +290,9 @@ button.mini{text-align:left;color:var(--fg);background:var(--panel);cursor:point
 <script src="js/banque-anglais-pro.js"></script>
 <script src="js/banque-plus.js"></script>
 <script src="js/banque-cours.js"></script>
+<script src="js/banque-commerce-1.js"></script>
+<script src="js/banque-commerce-2.js"></script>
+<script src="js/banque-commerce-3.js"></script>
 <script src="js/banque-en-presents.js"></script>
 <script src="js/banque-en-3e.js"></script>
 <script src="js/banque-en-preterit.js"></script>
@@ -354,7 +357,7 @@ const MODES=[
  {id:'marathon',ic:'🏁',col:'#34d27b',nom:'Grande expédition',sub:'30 questions de toutes difficultés, QCM et phrases à écrire',t:'≈ 30 min',n:30}
 ];
 const PFX=['fr-','eu-','a3-','ucd-'];
-const MODS={en:{nom:'Anglais',test:n=>!PFX.some(p=>n.startsWith(p))},fr:{nom:'Français',test:n=>n.startsWith('fr-')},ucd:{nom:'UCD 31 Commerce',test:n=>n.startsWith('ucd-')},eu:{nom:'UC A2 Europe',test:n=>n.startsWith('eu-')},a3:{nom:'UC A3 Interculturel',test:n=>n.startsWith('a3-')}};
+const MODS={en:{nom:'Anglais',test:n=>!PFX.some(p=>n.startsWith(p))},fr:{nom:'Français',test:n=>n.startsWith('fr-')},ucd:{nom:'Commerce',test:n=>n.startsWith('ucd-')},eu:{nom:'UC A2 Europe',test:n=>n.startsWith('eu-')},a3:{nom:'UC A3 Interculturel',test:n=>n.startsWith('a3-')}};
 const modOf=n=>Object.keys(MODS).find(k=>k!=='en'&&MODS[k].test(n))||'en';
 let MOD='en';try{const m=localStorage.getItem('arene-mod');if(MODS[m])MOD=m}catch(_){}
 const inMod=q=>MODS[MOD].test(q.n);

@@ -1,4 +1,4 @@
-// Générateurs pour le français et les cours (UCD 31, UC A2, UC A3). S'ajoutent à window.GEN.
+// Générateurs pour le français et les cours (Commerce, UC A2, UC A3). S'ajoutent à window.GEN.
 (function () {
   const R = (a) => a[Math.floor(Math.random() * a.length)];
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -80,7 +80,7 @@
   const SUJV = [['Le directeur et son adjoint', 'animent', 'anime'], ['Les clients', 'sont', 'est'], ['Chacun des vendeurs', 'a', 'ont'], ['Le nombre de commandes', 'augmente', 'augmentent'], ['Nos produits', 'protègent', 'protège'], ['Toute l\'équipe', 'participe', 'participent']];
   G['fr-accord-verbe'] = () => { const [s, good, bad] = R(SUJV); return mc('fr-accord-verbe', 2, `${s} ___ ${R(['à la réunion.', 'au projet.', 'cette semaine.', 'depuis lundi.'])}`, [good, bad], good, `Le sujet est « ${s} » → ${good}.`); };
 
-  // ================= UCD 31 (calculs et classements) =================
+  // ================= Commerce (calculs et classements) =================
   G['ucd-kpi'] = () => { const k = R([1, 2, 3, 4]);
     if (k === 1) { const c = R([1000, 1500, 2000, 2500, 4000]), gain = c * R([2, 3, 4, 1.5]); const roi = Math.round(100 * (gain - c) / c);
       return fill('ucd-kpi', 2, `Calcule le ROI en % : l'action coûte ${c} € et rapporte ${gain} € de marge.`, [String(roi), roi + '%', roi + ' %'], `ROI = (gain − coût) / coût = (${gain} − ${c}) / ${c} = ${roi} %.`); }

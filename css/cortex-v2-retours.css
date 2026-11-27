@@ -56,3 +56,13 @@ body.cx-v2 :is(button,a,[data-act],[tabindex]):focus-visible{outline:3px solid v
 /* Champ de saisie après correction : vert ou rouge selon la réponse */
 body.cx-v2 #app:has(.fb.good) #fillin{border-color:var(--rt-ok-bord) !important;background:var(--rt-ok-fond) !important;color:var(--rt-ok-encre) !important}
 body.cx-v2 #app:has(.fb.bad) #fillin{border-color:var(--rt-ko-bord) !important;background:var(--rt-ko-fond) !important;color:var(--rt-ko-encre) !important;text-decoration:line-through;text-decoration-thickness:1.5px}
+
+/* ---------- Leçons détaillées : parties du cours, astuce, essentiel */
+body.cx-v2 #app .lec .lec-cours{display:grid;gap:18px;margin-top:6px}
+body.cx-v2 #app .lec .lec-part h3{display:flex;align-items:center;gap:10px;margin:0 0 6px !important;font-size:17px !important;text-transform:none !important;letter-spacing:0 !important;color:var(--v2-ink,#0f3a44) !important}
+body.cx-v2 #app .lec .lec-num{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--v2-ink,#0f3a44);color:#fff;font:700 13px/1 var(--font-text)}
+body.cx-v2 #app .lec .lec-part p{margin:0 0 8px;font-size:15px;line-height:1.65;color:var(--v2-ink,#0f3a44)}
+body.cx-v2 #app .lec .lec-liste{margin:4px 0 0;padding-left:1.2em;display:grid;gap:6px;font-size:15px;line-height:1.55}
+body.cx-v2 #app .lec .lec-astuce{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border-radius:16px;background:#fbe9dc;color:#5a2e10}
+body.cx-v2 #app .lec .lec-astuce b{display:block;margin-bottom:2px;font-family:var(--font-title)}
+body.cx-v2 #app .lec .regles{background:#eef6f5;border-radius:16px;padding:14px 16px 14px 2em;margin:0}

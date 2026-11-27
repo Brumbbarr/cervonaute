@@ -311,6 +311,7 @@ button.mini{text-align:left;color:var(--fg);background:var(--panel);cursor:point
 <script src="js/banque-fr-pro-2.js"></script>
 <script src="js/traductions.js"></script>
 <script src="js/lecons.js"></script>
+<script src="js/lecons-commerce.js"></script>
 <script src="js/generateurs.js"></script>
 <script src="js/generateurs-fr.js"></script>
 <script src="js/recompenses.js"></script>
@@ -330,7 +331,7 @@ button.mini{text-align:left;color:var(--fg);background:var(--panel);cursor:point
 <script src="js/cortex-ambiances.js"></script>
 <script src="js/cortex-creatif.js"></script>
 <link rel="stylesheet" href="css/cortex-accueil-v2.css"><link rel="stylesheet" href="css/cortex-v2-global.css"><link rel="stylesheet" href="css/cortex-v2-retours.css"><script src="js/cortex-accueil-v2.js"></script>
-<script src="js/cortex-scene-apercu.js?v=2"></script>
+<script src="js/cortex-scene-apercu.js?v=2"></script><script src="js/cortex-pistes-apercu.js"></script>
 <script>
 const TIERS=[{nom:'Fer',min:0,c1:'#9aa0ab',c2:'#4b4f57'},{nom:'Bronze',min:150,c1:'#f0a66a',c2:'#7a4420'},{nom:'Argent',min:220,c1:'#e6edf6',c2:'#7d8a9c'},{nom:'Or',min:310,c1:'#ffe27a',c2:'#b8841a'},{nom:'Platine',min:420,c1:'#8ff0e0',c2:'#1f8f84'},{nom:'Diamant',min:540,c1:'#a9c4ff',c2:'#3557d6'},{nom:'Maître',min:670,c1:'#e3a6ff',c2:'#7a2fc0'},{nom:'Légende',min:820,c1:'#ffb3c1',c2:'#d1203f'}];
 function rang(r){let i=TIERS.length-1;while(i>0&&r<TIERS[i].min)i--;if(i===TIERS.length-1)return{i,label:TIERS[i].nom,div:0};const bas=TIERS[i].min,w=(TIERS[i+1].min-bas)/3,div=Math.max(1,Math.min(3,Math.floor((r-bas)/w)+1));return{i,label:TIERS[i].nom+' '+['I','II','III'][div-1],div}}
@@ -508,9 +509,11 @@ function lecon(){const id=S.lecon,L=LECONS[id];if(!L)return salle();const st=elo
  return `<div class="hud"><button class="quit" data-act="salle">${V8.i('retour')} Salle</button><span class="label" style="flex:1;text-align:center">${esc(MODS[modOf(id)].nom)}</span></div>
  <article class="card lec"><div class="lec-h"><span class="lemb">${emb(st?st.R:100,!!(st&&st.n>=3))}</span><div><span class="label">Leçon</span><h2>${esc(NOTIONS_NOMS[id])}</h2></div></div>
  <p class="idee">${V8.i('ampoule',18)}<span>${esc(L.i)}</span></p>
- ${L.r&&L.r.length?`<h3>${V8.i('punaise',14)} À retenir</h3><ul class="regles">${L.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${L.c&&L.c.length?`<div class="lec-cours">${L.c.map((sec,k)=>`<section class="lec-part"><h3><span class="lec-num">${k+1}</span>${esc(sec.t)}</h3>${(sec.p||[]).map(t=>`<p>${esc(t)}</p>`).join('')}${sec.l&&sec.l.length?`<ul class="lec-liste">${sec.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</section>`).join('')}</div>`:''}
  ${L.e&&L.e.length?`<h3>${V8.i('bulle',14)} Exemples</h3><div class="ex">${L.e.map(([a,b])=>`<div><b>${esc(a)}</b><small>${V8.i('traduction',13)}<span>${esc(b)}</span></small></div>`).join('')}</div>`:''}
- ${L.p&&L.p.length?`<h3>${V8.i('alerte',14)} Pièges</h3><ul class="pieges">${L.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</article>
+ ${L.p&&L.p.length?`<h3>${V8.i('alerte',14)} Pièges</h3><ul class="pieges">${L.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${L.m?`<div class="lec-astuce">${V8.i('cerveau',18)}<div><b>Pour retenir</b><span>${esc(L.m)}</span></div></div>`:''}
+ ${L.r&&L.r.length?`<h3>${V8.i('punaise',14)} ${L.c&&L.c.length?'L’essentiel':'À retenir'}</h3><ul class="regles">${L.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</article>
  <button class="go" data-notion="${id}">${V8.i('cible',18)} S'entraîner sur cette notion (10 questions)</button>`}
 // ---- Écran Collection : filtres matière / famille / rareté / découvertes
 function collectionScreen(){return labo()}

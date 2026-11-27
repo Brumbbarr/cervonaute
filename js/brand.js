@@ -12,7 +12,7 @@ window.BRAND = {
   regionLabel: 'Région du Cortex',
   tagline: 'Deviens Cervonaute et explore le Cortex, arène après arène.',
   // Compteur de mises à jour publiées : +1 à chaque publication (avec le cache de sw.js)
-  version: 40,
+  version: 41,
   versionDate: '2026-11-18'
 };
 // 26 mises à jour → v2.6 ; 30 → v3.0
@@ -26,3 +26,6 @@ BRAND.versionLabel = 'v' + Math.floor(BRAND.version / 10) + '.' + (BRAND.version
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill();
 })();
+
+// Active l'état « pressé » (:active) des boutons sur iPhone / iPad
+document.addEventListener('touchstart', function () {}, { passive: true });

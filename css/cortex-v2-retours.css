@@ -1,0 +1,58 @@
+/* =====================================================================
+   Retours visuels (chargé en DERNIER, après cortex-v2-global.css).
+   Ne change pas l'interface : rétablit le vert / rouge des réponses,
+   clarifie la bulle d'explication et ajoute l'effet de pression au clic.
+   ===================================================================== */
+body.cx-v2{
+ --rt-ok:#1f8a4c;--rt-ok-fond:#e3f6ea;--rt-ok-bord:#2fa862;--rt-ok-encre:#14532f;
+ --rt-ko:#c63c3c;--rt-ko-fond:#fdeaea;--rt-ko-bord:#e05858;--rt-ko-encre:#7a1f1f}
+
+/* ---------- 1. Réponses : vert pour la bonne, rouge pour la mauvaise */
+body.cx-v2 #app .opts button.opt.good{background:var(--rt-ok-fond) !important;border-color:var(--rt-ok-bord) !important;color:var(--rt-ok-encre) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--rt-ok-bord) 22%,transparent) !important}
+body.cx-v2 #app .opts button.opt.bad{background:var(--rt-ko-fond) !important;border-color:var(--rt-ko-bord) !important;color:var(--rt-ko-encre) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--rt-ko-bord) 22%,transparent) !important}
+body.cx-v2 #app .opts button.opt{position:relative;display:flex !important;align-items:center;text-align:left;line-height:1.35;padding:15px 48px 15px 18px !important;min-height:56px}
+body.cx-v2 #app .opts button.opt.good::after,body.cx-v2 #app .opts button.opt.bad::after{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 var(--font-text);color:#fff}
+body.cx-v2 #app .opts button.opt.good::after{content:"✓";background:var(--rt-ok)}
+body.cx-v2 #app .opts button.opt.bad::after{content:"✕";background:var(--rt-ko)}
+/* les autres choix s'effacent un peu une fois la réponse donnée */
+body.cx-v2 #app .opts button.opt:disabled:not(.good):not(.bad){opacity:.55}
+
+/* Points gagnés / perdus : bien visibles, au centre, en vert ou en rouge */
+body.cx-v2 .floaty{font-family:var(--font-title) !important;font-weight:800;font-size:22px !important;padding:8px 18px;border-radius:999px;background:#fff;box-shadow:0 8px 24px rgba(15,58,68,.18);text-shadow:none !important;letter-spacing:0;top:38% !important}
+body.cx-v2 .floaty.up{color:var(--rt-ok) !important;border:2px solid var(--rt-ok-bord)}
+body.cx-v2 .floaty.down{color:var(--rt-ko) !important;border:2px solid var(--rt-ko-bord)}
+/* Éclair d'écran discret */
+body.cx-v2.flash-good::after{background:radial-gradient(circle,color-mix(in srgb,var(--rt-ok-bord) 26%,transparent),transparent 70%) !important}
+body.cx-v2.flash-bad::after{background:radial-gradient(circle,color-mix(in srgb,var(--rt-ko-bord) 26%,transparent),transparent 70%) !important}
+
+/* ---------- 2. Bulle d'explication : lisible et bien rangée */
+body.cx-v2 #app .fb{display:block !important;padding:16px 18px 18px !important;border-radius:18px !important;border:0 !important;border-left:5px solid transparent !important;font-size:15px;line-height:1.5}
+body.cx-v2 #app .fb.good{background:var(--rt-ok-fond) !important;border-left-color:var(--rt-ok) !important;color:var(--rt-ok-encre) !important}
+body.cx-v2 #app .fb.bad{background:var(--rt-ko-fond) !important;border-left-color:var(--rt-ko) !important;color:var(--rt-ko-encre) !important}
+body.cx-v2 #app .fb>b:first-child{display:flex !important;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px !important;font-family:var(--font-title);font-size:18px}
+body.cx-v2 #app .fb>b:first-child .pts{font-size:15px;padding:3px 10px;border-radius:999px;background:#fff}
+body.cx-v2 #app .fb.good .pts{color:var(--rt-ok) !important}
+body.cx-v2 #app .fb.bad .pts{color:var(--rt-ko) !important}
+body.cx-v2 #app .fb b[style*="inline"]{display:inline !important;color:inherit}
+body.cx-v2 #app .fb .tr{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0 !important;padding:10px 12px !important;border:0 !important;border-radius:12px;background:rgba(255,255,255,.7);color:var(--v2-ink,#0f3a44) !important;font-style:italic}
+body.cx-v2 #app .fb .xo{margin:12px 0 0 !important;padding:0 !important;border:0 !important;display:grid;gap:8px}
+body.cx-v2 #app .fb .xo li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.75);color:var(--v2-ink,#0f3a44) !important;font-size:14px;line-height:1.45}
+body.cx-v2 #app .fb .xo li.xo-ok{background:#fff;box-shadow:inset 3px 0 0 var(--rt-ok)}
+body.cx-v2 #app .fb .xo li.xo-ok .xo-m{color:var(--rt-ok) !important}
+body.cx-v2 #app .fb .xo li.xo-ko .xo-m{color:var(--rt-ko) !important}
+body.cx-v2 #app .fb .xo li b{color:var(--v2-ink,#0f3a44) !important}
+body.cx-v2 #app .fb .xo li.moi{outline:2px dashed color-mix(in srgb,var(--v2-ink,#0f3a44) 25%,transparent);outline-offset:-2px}
+body.cx-v2 #app .fb .xo em{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:8px;background:var(--v2-ink,#0f3a44);color:#fff !important;font-family:var(--font-text);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-style:normal}
+body.cx-v2 #app .fb .xc{margin:12px 0 0 !important;display:flex;gap:8px;align-items:flex-start;padding:10px 12px !important;border:0 !important;border-radius:12px;background:rgba(255,255,255,.75);color:var(--v2-ink,#0f3a44) !important}
+
+/* ---------- 3. Effet de pression : on voit que le bouton a bien été touché */
+body.cx-v2{-webkit-tap-highlight-color:transparent}
+body.cx-v2 :is(button,a,.cx-learning-card,.cx-mode-card,.cx-boss-card,.cortex-family,.mode,.bossc,.lesson,.chip,.mini,label,[data-act],[data-notion],[data-mode],[data-boss],[data-lecon],[data-carte]){transition:transform .12s ease,box-shadow .12s ease,filter .12s ease,background-color .15s ease}
+body.cx-v2 :is(button,a,.cx-learning-card,.cx-mode-card,.cx-boss-card,.cortex-family,.mode,.bossc,.lesson,.chip,.mini,[data-act],[data-notion],[data-mode],[data-boss],[data-lecon],[data-carte]):not(:disabled):active{transform:scale(.96) !important;filter:brightness(.94)}
+body.cx-v2 :is(.cx-learning-card,.cx-mode-card,.cx-boss-card,.cortex-family,.lesson,.mode,.bossc):not(:disabled):active{transform:scale(.98) !important}
+/* Contour net au clavier */
+body.cx-v2 :is(button,a,[data-act],[tabindex]):focus-visible{outline:3px solid var(--v2-cyan,#2bb3c4) !important;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){body.cx-v2 *{transition:none !important;animation:none !important}}
+/* Champ de saisie après correction : vert ou rouge selon la réponse */
+body.cx-v2 #app:has(.fb.good) #fillin{border-color:var(--rt-ok-bord) !important;background:var(--rt-ok-fond) !important;color:var(--rt-ok-encre) !important}
+body.cx-v2 #app:has(.fb.bad) #fillin{border-color:var(--rt-ko-bord) !important;background:var(--rt-ko-fond) !important;color:var(--rt-ko-encre) !important;text-decoration:line-through;text-decoration-thickness:1.5px}

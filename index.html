@@ -293,6 +293,9 @@ button.mini{text-align:left;color:var(--fg);background:var(--panel);cursor:point
 <script src="js/banque-commerce-1.js"></script>
 <script src="js/banque-commerce-2.js"></script>
 <script src="js/banque-commerce-3.js"></script>
+<script src="js/banque-commerce-4.js"></script>
+<script src="js/banque-commerce-5.js"></script>
+<script src="js/banque-commerce-6.js"></script>
 <script src="js/banque-en-presents.js"></script>
 <script src="js/banque-en-3e.js"></script>
 <script src="js/banque-en-preterit.js"></script>
@@ -383,7 +386,7 @@ const BOSSES=[
 const qkey=q=>q.k||(q.n+'|'+q.q);
 function vues(){const m={};const now=Date.now();allAnswers().forEach(a=>{if(!a.question||/^Q\d+$|^S\d+$|^Bonus/.test(a.question))return;const t=new Date(a.date+'T12:00').getTime();const v=m[a.question];if(!v||t>v)m[a.question]=t});return m}
 function fresh(seen){const now=Date.now();return q=>{const t=seen[qkey(q)];if(!t)return 1;const j=(now-t)/864e5;return j<2?0.03:j<7?0.2:0.5}}
-function avecGen(pool,nb){const ns=[...new Set(pool.map(q=>q.n))].filter(n=>window.GEN&&GEN[n]);const extra=[];ns.forEach(n=>{for(let i=0;i<nb;i++){try{extra.push(GEN[n]())}catch(_){}}});const keys=new Set(pool.map(qkey));return pool.concat(extra.filter(q=>!keys.has(qkey(q))&&keys.add(qkey(q))))}
+function avecGen(pool,nb){const ns=[...new Set(pool.map(q=>q.n))].filter(n=>window.GEN&&GEN[n]);const extra=[];ns.forEach(n=>{const lim=/^ucd-/.test(n)?Math.min(nb,2):nb;for(let i=0;i<lim;i++){try{extra.push(GEN[n]())}catch(_){}}});const keys=new Set(pool.map(qkey));return pool.concat(extra.filter(q=>!keys.has(qkey(q))&&keys.add(qkey(q))))}
 function pick(pool,n,weights0){const fr=fresh(vues());const weights=q=>(weights0?weights0(q):1)*fr(q);const p=pool.slice(),out=[];while(out.length<n&&p.length){let tot=p.reduce((a,q)=>a+(weights?weights(q):1),0),r=Math.random()*tot,i=0;for(;i<p.length;i++){r-=weights?weights(p[i]):1;if(r<=0)break}out.push(p.splice(Math.min(i,p.length-1),1)[0])}return out}
 function startMode(m){const st=elo(allAnswers());let pool=BANQUE.filter(q=>inMod(q)&&(!m.dmax||q.d<=m.dmax));
  const ar=arene(globalMmr(st));const dw=q=>ar.diff[q.d-1]+.3;

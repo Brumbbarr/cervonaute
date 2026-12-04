@@ -258,6 +258,16 @@ function progres(){const {a,all,st,et}=etat(),s=stats();const r7=reussite(all,7)
 
 // ================================================================ PROFIL et SUCCÈS À PALIERS
 function succes(){const s=stats(),{st,i}=etat();const et=totalEtoiles(st);
+ const all=allAnswers(),ses=sessions||[];const parJour={};all.forEach(x=>{if(x.correct)parJour[x.date]=(parJour[x.date]||0)+1});
+ const heure=x=>{const d=x.at?new Date(x.at):null;return d&&!isNaN(d)?d.getHours():null};
+ const X={ok:m=>all.filter(x=>x.correct&&MODS[m]&&MODS[m].test(x.notion)).length,type:t=>all.filter(x=>x.correct&&typeDe(x)===t).length,
+  jours:new Set(all.map(x=>x.date)).size,maxJour:Math.max(0,...Object.values(parJour)),
+  precis:ses.filter(x=>(x.reponses||[]).length>=10&&x.reponses.filter(r=>r.correct).length/x.reponses.length>=.9).length,
+  marathon:ses.filter(x=>(x.reponses||[]).length>=30).length,quetes:ses.filter(x=>x.mode==='quete').length+(CAT.recompenses||[]).filter(r=>r.type==='quete').length,
+  n3:Object.keys(NOTIONS_NOMS).filter(id=>nbEtoiles(st[id])===3).length,evaluees:Object.keys(NOTIONS_NOMS).filter(id=>st[id]&&st[id].n>=3).length,
+  chap:new Set(ses.filter(x=>x.victoire&&/^chap-/.test(x.boss||'')).map(x=>x.boss)).size,finals:new Set(ses.filter(x=>x.victoire&&/^final-/.test(x.boss||'')).map(x=>x.boss)).size,
+  tot:ses.filter(x=>{const h=heure(x);return h!=null&&h<8}).length,nuit:ses.filter(x=>{const h=heure(x);return h!=null&&h>=22}).length,
+  weekend:ses.filter(x=>{const d=new Date(x.date);return [0,6].includes(d.getDay())}).length,cartes:(typeof collection==='function'?collection().size:0)};
  const LIST=[
   ['combo','flamme','En feu','Bonnes réponses d\'affilée',s.combo,[3,10,25,50,100,250,500,1000]],
   ['questions','quete-session','Infatigable','Questions répondues',s.questions,[50,200,500,1000,2500,5000,10000,25000]],
@@ -267,7 +277,26 @@ function succes(){const s=stats(),{st,i}=etat();const et=totalEtoiles(st);
   ['etoiles','*','Étoilé','Étoiles de maîtrise',et,[1,10,25,50,75,100,125,maxEtoiles()]],
   ['boss','boss','Chasseur de boss','Boss vaincus',s.boss,[1,5,10,25,50,100,250]],
   ['arenes','carte-parcours','Conquérant','Arènes atteintes',i+1,[2,3,4,5,6,7,8,9]],
-  ['lecons','quete-lecon','Studieux','Leçons lues',LUS.length,[1,5,10,20,35,51]]];
+  ['lecons','quete-lecon','Studieux','Leçons lues',LUS.length,[1,5,10,20,35,51]],
+  ['en','quete-cible','Polyglotte','Bonnes réponses en anglais',X.ok('en'),[25,100,250,500,1000,2500,5000,10000]],
+  ['fr','quete-lecon','Plume d\'or','Bonnes réponses en français',X.ok('fr'),[25,100,250,500,1000,2500,5000]],
+  ['ucd','coffre-jour','Négociateur','Bonnes réponses en commerce',X.ok('ucd'),[25,100,250,500,1000,2500,5000]],
+  ['eu','carte-parcours','Citoyen du monde','Bonnes réponses en Europe et interculturel',X.ok('eu')+X.ok('a3'),[10,50,150,300,600,1200]],
+  ['trad','quete-session','Traducteur','Traductions réussies',X.type('trad'),[5,25,75,150,300,600,1200]],
+  ['trous','quete-lecon','Mot juste','Textes à trous réussis',X.type('trous'),[10,50,150,300,600,1200,2500]],
+  ['jours','flamme','Assidu','Jours joués au total',X.jours,[5,15,30,60,100,200,365,500]],
+  ['journee','quete-cible','Grosse journée','Bonnes réponses en une seule journée',X.maxJour,[20,50,100,150,250,400]],
+  ['precis','coche','Tireur d\'élite','Sessions à 90 % ou plus (10 questions ou plus)',X.precis,[1,5,15,30,60,100,200]],
+  ['marathon','carte-parcours','Marathonien','Sessions de 30 questions ou plus',X.marathon,[1,3,10,25,50,100]],
+  ['quetes','coffre-jour','Fidèle au poste','Quêtes du jour réussies',X.quetes,[1,5,15,30,60,100,200,365]],
+  ['maitre','*','Maître des notions','Notions à 3 étoiles',X.n3,[1,3,5,10,20,30,40,maxEtoiles()/3]],
+  ['curieux','quete-session','Touche-à-tout','Notions évaluées (3 réponses ou plus)',X.evaluees,[3,10,20,30,40,Object.keys(NOTIONS_NOMS).length]],
+  ['chap','boss','Conquérant de chapitres','Boss de chapitre différents vaincus',X.chap,[1,3,6,10,15]],
+  ['finals','coffre-boss','Fléau des boss','Boss finaux de matière vaincus',X.finals,[1,2,3,4,5]],
+  ['tot','flamme','Lève-tôt','Sessions commencées avant 8 h',X.tot,[1,5,15,40,100]],
+  ['nuit','quete-cible','Oiseau de nuit','Sessions après 22 h',X.nuit,[1,5,15,40,100]],
+  ['weekend','coffre-serie','Week-end studieux','Sessions le samedi ou le dimanche',X.weekend,[1,5,20,50,100,200]],
+  ['cartes','coffre-boss','Collectionneur','Cartes de la collection',X.cartes,[1,3,6,12,18,24]]];
  return LIST.map(([id,icn,nom,desc,v,pal])=>{const niv=pal.filter(p=>v>=p).length,nx=pal[niv],prev=niv?pal[niv-1]:0;
   return {id,icn,nom,desc,v,niv,max:pal.length,nx,pct:nx?Math.max(3,Math.min(100,100*(v-prev)/(nx-prev))):100}})}
 function profil(){const {a,i,all,st,et}=etat(),s=stats();const r=all.length?Math.round(100*all.filter(x=>x.correct).length/all.length):0;
@@ -282,14 +311,25 @@ function profil(){const {a,i,all,st,et}=etat(),s=stats();const r=all.length?Math
   <p class="ver">${e(BRAND.appName)} · version ${e(BRAND.versionLabel)}</p>
  </div></div>
  <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+  ${(()=>{const L=cartesListe(),own=L.filter(x=>x.own);return `<div class="fr"><div class="in p"><div class="gh"><h3 class="t3">Ma collection</h3><span class="cnt">${own.length} / ${L.length} cartes</span></div><div class="cgrid mini">${own.concat(L.filter(x=>!x.own)).slice(0,10).map(tuile).join('')}</div><button class="btn" data-act="labo" style="margin-top:12px"><span>Voir toute la collection</span></button></div></div>`})()}
   <div class="fr"><div class="in p"><div class="gh"><h3 class="t3">Mes arènes</h3><span class="cnt">${i+1} / 9</span></div>
    <div class="isles">${pre.map((x,k)=>`<div class="${k===i?'cur':k>i?'lock':''}"><img src="${ile(x)}" alt="">${k<=i?e(x.rang):'?'}</div>`).join('')}</div></div></div>
   <div class="fr gem"><div class="in p"><div class="gh"><h3 class="t3">Succès</h3><span class="cnt">${niveaux} / ${total} niveaux</span></div>
    <div class="ach">${SU.map(x=>`<div class="a ${x.niv?'':'off'}">${x.icn==='*'?bigStar('ico'):ic(x.icn)}<b>${e(x.nom)}</b><span class="lv">${x.niv?'Niveau '+x.niv+(x.niv===x.max?' · max':''):'À débloquer'}</span><span>${e(x.desc)}</span><div class="bar gold"><i style="width:${x.pct}%"></i></div><small>${x.nx?fmt(x.v)+' / '+fmt(x.nx):'Terminé !'}</small></div>`).join('')}</div></div></div>
  </div></div></div>${nav('profil')}`}
 
+// ================================================================ COLLECTION
+const RAR={commune:['Commune','#b8bcc6'],peu_commune:['Peu commune','#5fd38a'],rare:['Rare','#5b9cff'],epique:['Épique','#c07bff'],legendaire:['Légendaire','#ffcf5a'],mythique:['Mythique','#ff6fa8']};
+function cartesListe(){const E=window.CORTEX_EDITION_I||{cartes:[]};const own=typeof collection==='function'?collection():new Set();
+ return (E.cartes||[]).map(c=>({c,own:own.has(c.id),nb:own.has(c.id)?(exemplaires(c.id)||1):0,img:(E.assetBase||'')+c.slug+'-mini.webp'}))}
+const tuile=x=>{const r=RAR[x.c.rarete]||[x.c.rarete,'#ccc'];return `<div class="carte ${x.own?'':'non'}" style="--rc:${r[1]}">${x.own?`<img src="${e(x.img)}" alt="" loading="lazy">`:'<div class="mys">?</div>'}<b>${x.own?e(x.c.titre):'Inconnue'}</b><small>${e(r[0])}${x.nb>1?' · ×'+x.nb:''}</small></div>`};
+function collectionEcran(){const {a}=etat(),L=cartesListe(),n=L.filter(x=>x.own).length;
+ const fam=[...new Set(L.map(x=>x.c.familleNom))];
+ return `${fond(a)}<div class="cv-col">${notice()}<div class="top">${retour('profil','Profil')}<div class="ttl metal" style="margin-left:8px">Collection</div><div class="res">${pill('coffre-boss',n+' / '+L.length)}</div></div>
+ <div class="wrap">${fam.map(f=>{const xs=L.filter(x=>x.c.familleNom===f);return `<div class="fr gem"><div class="in p"><div class="gh"><h3 class="t3">${e(f)}</h3><span class="cnt">${xs.filter(x=>x.own).length} / ${xs.length}</span></div><div class="cgrid">${xs.map(tuile).join('')}</div></div></div>`}).join('')}
+ <p class="note c">Gagne des cartes en ouvrant des coffres : sessions à 80 % ou plus, quêtes du jour, séries et boss.</p></div></div>${nav('profil')}`}
 // ---------------------------------------------------------------- aiguillage
-const ECRANS={results:resultats,bossintro:bossIntro,lobby:accueil,parcours,jouer:matiere,match:question,salle:()=>lecons(false),lecon:()=>lecons(true),progres,profil};
+const ECRANS={labo:collectionEcran,collection:collectionEcran,results:resultats,bossintro:bossIntro,lobby:accueil,parcours,jouer:matiere,match:question,salle:()=>lecons(false),lecon:()=>lecons(true),progres,profil};
 let pret=false;
 window.CV={ecrans:ECRANS,gere:s=>!!ECRANS[s],rendre:s=>{if(!pret&&typeof BOSSES!=='undefined'&&window.BOSS_LOOK){construireBoss();pret=true}themer(etat().a);return ECRANS[s]()},pref,etat,SEUILS};
 // l'ancienne interface remet ses classes sur <body> : on les retire tant que la nouvelle est affichée

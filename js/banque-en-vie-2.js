@@ -1,4 +1,5 @@
 // Anglais, vie courante et centres d'intérêt (2/3) : futur, démonstratifs, verbes d'état, articles.
+window.__vieDebut=window.BANQUE.length;
 window.BANQUE.push(
 // ===================== Futur
 {n:'futur',d:1,t:'mc',q:'Look at those black clouds! It ___ rain.',o:['\'s going to','will maybe','rains','is raining to'],a:0,xo:['indice visible → be going to.','will maybe n\'est pas naturel et il y a une preuve.','présent : habitude.','forme incorrecte.'],x:'Preuve → going to.',tr:'Regarde ces nuages noirs ! Il va pleuvoir.'},
@@ -44,3 +45,5 @@ window.BANQUE.push(
 {n:'articles',d:3,t:'mc',q:'It takes about ___ hour to get to the airport.',o:['an','a','the','—'],a:0,xo:['hour : h muet → son voyelle → an.','le h ne se prononce pas.','pas une heure précise.','article obligatoire.'],x:'An hour.',tr:'Il faut environ une heure pour aller à l\'aéroport.'},
 {n:'articles',d:3,t:'mc',q:'Can you play ___ piano?',o:['the','a','—','an'],a:0,xo:['instrument → the.','pas a pour la pratique.','on garde the.','an devant voyelle.'],x:'The piano.',tr:'Tu sais jouer du piano ?'}
 );
+
+window.BANQUE.slice(window.__vieDebut).forEach(function(q){q.u="vie"});

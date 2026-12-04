@@ -1,4 +1,5 @@
 // Français, vie courante (1/2) : homophones (a/à, et/est, son/sont, ces/ses, é/er) dans des situations du quotidien.
+window.__vieDebut=window.BANQUE.length;
 window.BANQUE.push(
 // ===== a / à
 {n:'fr-a-a',d:1,t:'mc',q:'Mon frère ___ gagné son match de tennis.',o:['a','à','as','ah'],a:0,xo:['on peut dire « avait gagné » → verbe avoir.','à est une préposition : « avait » marche ici.','as = tu as.','interjection.'],x:'Avait → a.',tr:null},
@@ -37,3 +38,5 @@ window.BANQUE.push(
 {n:'fr-e-er',d:3,t:'mc',q:'Les vacances sont ___ trop vite.',o:['passées','passer','passé','passaient'],a:0,xo:['être + participe accordé avec vacances (fém. plur.).','infinitif : non.','pas accordé.','imparfait : pas après sont.'],x:'Participe accordé.',tr:null},
 {n:'fr-e-er',d:3,t:'mc',q:'Avant de ___ , vérifie que tu as tes papiers.',o:['partir','parti','partis','partait'],a:0,xo:['après « avant de » → infinitif.','participe.','participe pluriel.','imparfait.'],x:'Avant de + infinitif.',tr:null}
 );
+
+window.BANQUE.slice(window.__vieDebut).forEach(function(q){q.u="vie"});

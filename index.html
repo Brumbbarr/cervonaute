@@ -343,8 +343,10 @@ button.mini{text-align:left;color:var(--fg);background:var(--panel);cursor:point
 <script src="js/cortex-apercu.js"></script>
 <script src="js/cortex-ambiances.js"></script>
 <script src="js/cortex-creatif.js"></script>
-<link rel="stylesheet" href="css/cortex-accueil-v2.css"><link rel="stylesheet" href="css/cortex-v2-global.css"><link rel="stylesheet" href="css/cortex-v2-retours.css"><script src="js/cortex-accueil-v2.js"></script>
+<link rel="stylesheet" href="css/cortex-accueil-v2.css"><link rel="stylesheet" href="css/cortex-v2-global.css"><link rel="stylesheet" href="css/cortex-v2-retours.css">
+<link rel="stylesheet" href="css/cv.css"><script src="js/cortex-accueil-v2.js"></script>
 <script src="js/cortex-scene-apercu.js?v=2"></script><script src="js/cortex-pistes-apercu.js"></script>
+<script src="js/cv-ui.js"></script>
 <script>
 const TIERS=[{nom:'Fer',min:0,c1:'#9aa0ab',c2:'#4b4f57'},{nom:'Bronze',min:150,c1:'#f0a66a',c2:'#7a4420'},{nom:'Argent',min:220,c1:'#e6edf6',c2:'#7d8a9c'},{nom:'Or',min:310,c1:'#ffe27a',c2:'#b8841a'},{nom:'Platine',min:420,c1:'#8ff0e0',c2:'#1f8f84'},{nom:'Diamant',min:540,c1:'#a9c4ff',c2:'#3557d6'},{nom:'Maître',min:670,c1:'#e3a6ff',c2:'#7a2fc0'},{nom:'Légende',min:820,c1:'#ffb3c1',c2:'#d1203f'}];
 function rang(r){let i=TIERS.length-1;while(i>0&&r<TIERS[i].min)i--;if(i===TIERS.length-1)return{i,label:TIERS[i].nom,div:0};const bas=TIERS[i].min,w=(TIERS[i+1].min-bas)/3,div=Math.max(1,Math.min(3,Math.floor((r-bas)/w)+1));return{i,label:TIERS[i].nom+' '+['I','II','III'][div-1],div}}
@@ -393,8 +395,8 @@ const BOSSES=[
 const qkey=q=>q.k||(q.n+'|'+q.q);
 function vues(){const m={};const now=Date.now();allAnswers().forEach(a=>{if(!a.question||/^Q\d+$|^S\d+$|^Bonus/.test(a.question))return;const t=new Date(a.date+'T12:00').getTime();const v=m[a.question];if(!v||t>v)m[a.question]=t});return m}
 function fresh(seen){const now=Date.now();return q=>{const t=seen[qkey(q)];if(!t)return 1;const j=(now-t)/864e5;return j<2?0.03:j<7?0.2:0.5}}
-function avecGen(pool,nb){const ns=[...new Set(pool.map(q=>q.n))].filter(n=>window.GEN&&GEN[n]);const extra=[];ns.forEach(n=>{const lim=/^ucd-/.test(n)?Math.min(nb,2):Math.min(nb,5);for(let i=0;i<lim;i++){try{extra.push(GEN[n]())}catch(_){}}});const keys=new Set(pool.map(qkey));return pool.concat(extra.filter(q=>!keys.has(qkey(q))&&keys.add(qkey(q))))}
-function pick(pool,n,weights0){const fr=fresh(vues());const weights=q=>(weights0?weights0(q):1)*fr(q);const p=pool.slice(),out=[];while(out.length<n&&p.length){let tot=p.reduce((a,q)=>a+(weights?weights(q):1),0),r=Math.random()*tot,i=0;for(;i<p.length;i++){r-=weights?weights(p[i]):1;if(r<=0)break}out.push(p.splice(Math.min(i,p.length-1),1)[0])}return out}
+function avecGen(pool,nb){const ns=[...new Set(pool.map(q=>q.n))].filter(n=>window.GEN&&GEN[n]);const extra=[];ns.forEach(n=>{const lim=/^ucd-/.test(n)?Math.min(nb,2):Math.min(nb,5);for(let i=0;i<lim;i++){try{extra.push(Object.assign(GEN[n](),{gen:1}))}catch(_){}}});const keys=new Set(pool.map(qkey));return pool.concat(extra.filter(q=>!keys.has(qkey(q))&&keys.add(qkey(q))))}
+function pick(pool,n,weights0){const fr=fresh(vues());const weights=q=>(weights0?weights0(q):1)*fr(q)*(window.cvPoids?cvPoids(q):1);const p=pool.slice(),out=[];while(out.length<n&&p.length){let tot=p.reduce((a,q)=>a+(weights?weights(q):1),0),r=Math.random()*tot,i=0;for(;i<p.length;i++){r-=weights?weights(p[i]):1;if(r<=0)break}out.push(p.splice(Math.min(i,p.length-1),1)[0])}return out}
 function startMode(m){const st=elo(allAnswers());let pool=BANQUE.filter(q=>inMod(q)&&(!m.dmax||q.d<=m.dmax));
  const ar=arene(globalMmr(st));const dw=q=>ar.diff[q.d-1]+.3;
  const w=m.weak?q=>{const R=(st[q.n]||{R:100}).R;return Math.max(.2,Math.pow(1.008,325-R))*dw(q)}:dw;
@@ -578,7 +580,7 @@ function render(options={}){if(S.screen==='collection')S.screen='labo';const scr
  const V={login:loginScreen,lobby,labo,jouer,salle,lecon,profil,collection:collectionScreen,bossintro:bossIntro,match,results};
  CortexUI.ambiance(ar.n);document.documentElement.style.setProperty('--cortex-region-tint',ar.acc+'28');document.body.classList.add('v8','cortex-app');app.className='app m-'+S.screen;
  const headings={jouer:['Les expéditions','Mettre le savoir en mouvement.','Choisis une matière, puis le rythme qui te convient.'],salle:['La salle d’étude','La curiosité se cultive.','Des leçons courtes pour comprendre, avant de partir explorer.'],profil:['Mon carnet','Les traces de ton parcours.','Tes insignes, tes progrès et les connaissances que tu construis.'],collection:['Les archives','Tes premières collections.','Les cartes déjà acquises restent ici, à côté des nouveaux artefacts du laboratoire.']};
- const h=headings[S.screen];app.innerHTML=(window.CORTEX_APERCU?'<p class="cortex-notice cortex-preview" role="status">Aperçu de la refonte · données fictives · aucune modification de ton compte.</p>':'')+CortexUI.header(cortexContext())+(h?CortexUI.pageHeading(...h):'')+(V[S.screen]||lobby)()+(['lobby','labo','jouer','salle','lecon','profil','collection'].includes(S.screen)?CortexUI.nav(S.screen):'');
+ if(window.CV&&CV.gere(S.screen)){document.body.classList.remove('v8','cortex-app','cx-v2');document.body.classList.add('cv-on');document.body.style.background='';app.className='cv m-'+S.screen;app.innerHTML=CV.rendre(S.screen)}else{document.body.classList.remove('cv-on');document.body.classList.add('cx-v2');const h=headings[S.screen];app.innerHTML=(window.CORTEX_APERCU?'<p class="cortex-notice cortex-preview" role="status">Aperçu de la refonte · données fictives · aucune modification de ton compte.</p>':'')+CortexUI.header(cortexContext())+(h?CortexUI.pageHeading(...h):'')+(V[S.screen]||lobby)()+(['lobby','labo','jouer','salle','lecon','profil','collection'].includes(S.screen)?CortexUI.nav(S.screen):'')};
  if(window.CORTEX_APERCU)CortexPreview.mount();
  const labRank=app.querySelector('[data-lab-rank]');if(labRank)labRank.onchange=()=>{S.labRank=labRank.value;render()};
  if(S.screen==='lecon'&&!LUS.includes(S.lecon)){LUS.push(S.lecon);if(!window.CORTEX_APERCU)try{localStorage.setItem('arene-lus',JSON.stringify(LUS))}catch(_){}}

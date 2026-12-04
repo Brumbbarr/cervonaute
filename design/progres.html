@@ -1,0 +1,63 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progrès</title><link rel="stylesheet" href="cv.css">
+<style>
+.wrap{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;gap:18px;padding:4px 24px 130px;max-width:1560px;margin:0 auto}
+.in.p{padding:18px 20px}
+.k{display:flex;align-items:center;gap:14px}
+.k .ico{width:58px;height:58px}
+.k b{font:34px "Lilita One";display:block;line-height:1}.k span{color:var(--mute);font-weight:800;font-size:13px}
+.k em{font-style:normal;color:#8ff06a;font:16px "Lilita One";margin-left:6px}
+.chart{grid-column:1 / 3}
+.chart svg{width:100%;height:190px;margin-top:8px}
+.grid{grid-column:1 / 4}
+table{width:100%;border-collapse:separate;border-spacing:6px;margin-top:6px}
+th{font:15px "Lilita One";color:var(--g1);text-align:center;padding:4px}
+th:first-child{text-align:left}
+td{border-radius:12px;text-align:center;padding:9px 6px;font-weight:900;font-size:14px}
+td.n{text-align:left;background:none;font:15px "Lilita One";color:#fff;white-space:nowrap}
+td.c4{background:linear-gradient(#ffe8a0,#f3b32e);color:#5a3200;box-shadow:0 0 12px rgba(255,210,80,.55)}
+td.c3{background:rgba(60,187,74,.55)}td.c2{background:rgba(60,187,74,.28)}td.c1{background:rgba(226,71,79,.45)}td.c0{background:rgba(255,255,255,.06);color:var(--mute)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12px;font-weight:900;color:var(--mute)}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.tip{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px;border-radius:14px;background:rgba(255,226,138,.12);font-weight:800;color:#ffe7a3}
+.tip .btn>span{padding:8px 16px;font-size:17px}
+@media (max-width:760px){
+ .wrap{grid-template-columns:minmax(0,1fr);padding:4px 12px 110px}.wrap>*{min-width:0}
+ .chart,.grid{grid-column:auto}
+ .grid .in{overflow-x:auto}
+ table{min-width:520px}
+}
+</style></head><body>
+<div class="bgimg soft" style="background-image:url(../assets/arenes/05-temple-decor-ordinateur.png)"></div><div class="vign"></div>
+<div class="top"><div class="ttl metal">Mes progrès</div>
+ <div class="res"><div class="fr"><div class="in"><img class="ico" src="../assets/ui/flamme.png" alt="">6 jours</div></div><div class="fr"><div class="in"><img class="ico" src="../assets/ui/piece-etoile.png" alt="">1 240</div></div></div></div>
+<div class="wrap">
+ <div class="fr gem"><div class="in p k"><img class="ico" src="../assets/ui/piece-etoile.png" alt=""><div><b>+312<em>▲ 18 %</em></b><span>points cette semaine</span></div></div></div>
+ <div class="fr"><div class="in p k"><img class="ico" src="../assets/ui/quete-cible.png" alt=""><div><b>84 %</b><span>de bonnes réponses sur 7 jours</span></div></div></div>
+ <div class="fr"><div class="in p k"><img class="ico" src="../assets/ui/coche.png" alt=""><div><b>12 / 36</b><span>notions à 3 étoiles</span></div></div></div>
+
+ <div class="fr chart"><div class="in p"><div style="display:flex;justify-content:space-between"><h3 class="t">Points sur 14 jours</h3><span class="cnt">Toutes matières</span></div>
+  <svg viewBox="0 0 700 190" preserveAspectRatio="none"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c45a" stop-opacity=".55"/><stop offset="1" stop-color="#f3c45a" stop-opacity="0"/></linearGradient></defs>
+  <g stroke="rgba(255,255,255,.08)"><line x1="0" y1="40" x2="700" y2="40"/><line x1="0" y1="90" x2="700" y2="90"/><line x1="0" y1="140" x2="700" y2="140"/></g>
+  <path d="M0,150 L54,140 L108,146 L162,120 L216,128 L270,100 L324,112 L378,86 L432,94 L486,70 L540,78 L594,50 L648,58 L700,30 L700,190 L0,190Z" fill="url(#a)"/>
+  <polyline points="0,150 54,140 108,146 162,120 216,128 270,100 324,112 378,86 432,94 486,70 540,78 594,50 648,58 700,30" fill="none" stroke="#ffe28a" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <circle cx="700" cy="30" r="6" fill="#fff" stroke="#f3c45a" stroke-width="3"/></svg></div></div>
+ <div class="fr"><div class="in p"><h3 class="t">Ton point faible</h3>
+  <div style="font-weight:800;margin-top:8px;line-height:1.5">La <b style="color:#ffe28a">traduction</b> en anglais : 42 % de réussite, contre 81 % en QCM.</div>
+  <div class="tip"><img class="ico" src="../assets/ui/boss.png" alt="" style="width:44px;height:44px"><span style="flex:1">Session ciblée : 10 traductions</span><button class="btn green"><span>Go</span></button></div></div></div>
+
+ <div class="fr grid gem"><div class="in p"><div style="display:flex;justify-content:space-between;align-items:center"><h3 class="t">Notions × types de questions · Anglais</h3><span class="cnt">Touche une case pour t'entraîner</span></div>
+  <table><tr><th>Notion</th><th>QCM</th><th>Textes à trous</th><th>Traduction</th><th>Vie courante</th><th>Mode pro</th></tr>
+  <tr><td class="n">Présent simple / continu</td><td class="c4">★★★</td><td class="c3">88 %</td><td class="c2">70 %</td><td class="c4">★★★</td><td class="c3">84 %</td></tr>
+  <tr><td class="n">Prétérit</td><td class="c3">86 %</td><td class="c3">71 %</td><td class="c1">42 %</td><td class="c3">80 %</td><td class="c2">63 %</td></tr>
+  <tr><td class="n">Present perfect</td><td class="c3">78 %</td><td class="c2">64 %</td><td class="c1">38 %</td><td class="c2">66 %</td><td class="c2">61 %</td></tr>
+  <tr><td class="n">Futur</td><td class="c3">82 %</td><td class="c2">68 %</td><td class="c2">55 %</td><td class="c3">79 %</td><td class="c2">60 %</td></tr>
+  <tr><td class="n">Plus-que-parfait</td><td class="c2">61 %</td><td class="c1">45 %</td><td class="c0">—</td><td class="c2">58 %</td><td class="c0">—</td></tr>
+  <tr><td class="n">Articles</td><td class="c2">59 %</td><td class="c1">48 %</td><td class="c0">—</td><td class="c2">57 %</td><td class="c1">44 %</td></tr></table>
+  <div class="leg"><span><i style="background:linear-gradient(#ffe8a0,#f3b32e)"></i>maîtrisé ★★★</span><span><i style="background:rgba(60,187,74,.55)"></i>solide</span><span><i style="background:rgba(60,187,74,.28)"></i>en cours</span><span><i style="background:rgba(226,71,79,.45)"></i>à travailler</span><span><i style="background:rgba(255,255,255,.1)"></i>pas encore joué</span></div>
+ </div></div>
+</div>
+<nav class="nav fr"><div class="in">
+ <a><img class="ico" src="../assets/ui/carte-parcours.png" alt="">Accueil</a><a><img class="ico" src="../assets/ui/quete-session.png" alt="">Matières</a><a><img class="ico" src="../assets/ui/quete-lecon.png" alt="">Leçons</a><a class="on"><img class="ico" src="../assets/ui/quete-cible.png" alt="">Progrès</a><a><img class="ico" src="../assets/ui/piece-etoile.png" alt="">Profil</a>
+</div></nav>
+</body></html>

@@ -1,5 +1,6 @@
 // Anglais, vie courante et centres d'intérêt (1/3) : présents, 3e personne, prétérit, present perfect.
 // Thèmes : voyages, transports, foot, sport, voiture, cuisine, musique, cinéma, jeux vidéo, amis, vacances.
+window.__vieDebut=window.BANQUE.length;
 window.BANQUE.push(
 // ===================== Présent simple / continu
 {n:'present-simple-continu',d:1,t:'mc',q:'Look! Mbappé ___ towards the goal!',o:['is running','runs','run','ran'],a:0,xo:['action en train de se passer (Look!) → be + -ing.','présent simple = habitude, pas l\'action en direct.','il manque le -s et l\'action est en cours.','prétérit : c\'est maintenant.'],x:'Look! → présent continu.',tr:'Regarde ! Mbappé court vers le but !'},
@@ -53,3 +54,5 @@ window.BANQUE.push(
 {n:'present-perfect',d:3,t:'mc',q:'— Where\'s Tom? — He ___ to the gym. He\'ll be back at 7.',o:['has gone','has been','went','goes'],a:0,xo:['gone = il y est encore.','been = il y est allé et il est revenu.','le prétérit n\'insiste pas sur le fait qu\'il est encore là-bas.','habitude.'],x:'Gone ≠ been.',tr:'— Il est où, Tom ? — Il est parti à la salle. Il revient à 19 h.'},
 {n:'present-perfect',d:3,t:'mc',q:'They ___ the match yet: it starts in an hour.',o:['haven\'t played','didn\'t play','don\'t play','hasn\'t played'],a:0,xo:['négation + yet → present perfect, they → have.','yet ne va pas avec le prétérit.','présent : habitude.','they → haven\'t.'],x:'Not … yet.',tr:'Ils n\'ont pas encore joué le match : il commence dans une heure.'}
 );
+
+window.BANQUE.slice(window.__vieDebut).forEach(function(q){q.u="vie"});

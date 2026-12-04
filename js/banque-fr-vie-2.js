@@ -1,4 +1,5 @@
 // Français, vie courante (2/2) : accord sujet-verbe, participe passé, futur/conditionnel.
+window.__vieDebut=window.BANQUE.length;
 window.BANQUE.push(
 // ===== Accord sujet-verbe
 {n:'fr-accord-verbe',d:1,t:'mc',q:'Mes voisins ___ un chien très bruyant.',o:['ont','a','as','avons'],a:0,xo:['sujet pluriel → ont.','singulier.','tu as.','nous.'],x:'Ils → ont.',tr:null},
@@ -28,3 +29,5 @@ window.BANQUE.push(
 {n:'fr-futur-cond',d:3,t:'mc',q:'L\'année prochaine, nous ___ en Italie.',o:['voyagerons','voyagerions','voyagions','voyageons'],a:0,xo:['projet certain → futur.','conditionnel.','imparfait.','présent.'],x:'Futur.',tr:null},
 {n:'fr-futur-cond',d:3,t:'fill',q:'Conjugue au conditionnel : « Ce ___ (être) génial d\'aller au concert ! »',a:['serait'],xc:'Souhait → conditionnel : ce serait.',x:'Serait.',tr:null}
 );
+
+window.BANQUE.slice(window.__vieDebut).forEach(function(q){q.u="vie"});

@@ -1,0 +1,60 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profil</title><link rel="stylesheet" href="cv.css">
+<style>
+.wrap{display:grid;grid-template-columns:420px 1fr;gap:22px;padding:4px 24px 130px;max-width:1560px;margin:0 auto}
+.in.p{padding:20px}
+.id{text-align:center}
+.bigav{width:130px;height:130px;margin:6px auto 0;border-radius:36px;padding:5px;background:var(--gold);box-shadow:0 0 30px rgba(255,210,80,.5)}
+.bigav div{width:100%;height:100%;border-radius:31px;background:radial-gradient(circle at 35% 30%,#ffe9a0,#e7921f 70%);display:grid;place-items:center;font:64px "Lilita One";color:#6a3a00}
+.id h2{font:34px "Lilita One";margin-top:12px}
+.rkb{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:8px 16px;border-radius:14px;background:linear-gradient(#9a63f2,#5a2aa8);box-shadow:0 0 0 2px var(--g3);font:20px "Lilita One"}
+.rkb img{width:48px;margin:-10px 0}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.nb{padding:12px 6px;border-radius:14px;background:rgba(255,255,255,.08)}.nb b{display:block;font:26px "Lilita One"}.nb span{font-size:12px;color:var(--mute);font-weight:900}
+.isles{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:12px}
+.isles div{text-align:center;font:11px "Lilita One";color:var(--mute)}
+.isles img{width:100%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.isles .lock img{filter:grayscale(1) brightness(.7);opacity:.6}
+.isles .cur img{filter:drop-shadow(0 0 12px rgba(255,220,120,.9))}
+.ach{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.a{text-align:center;padding:14px 8px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
+.a img{width:60px;height:60px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}
+.a b{display:block;font:15px "Lilita One";margin-top:4px}.a span{font-size:12px;color:var(--mute);font-weight:800}
+.a.off{opacity:.45}.a.off img{filter:grayscale(1)}
+.a .bar{margin-top:8px;height:8px}
+@media (max-width:760px){
+ .wrap{grid-template-columns:minmax(0,1fr);padding:4px 12px 110px}.wrap>*{min-width:0}
+ .isles{grid-template-columns:repeat(5,1fr)}
+ .ach{grid-template-columns:repeat(2,1fr)}
+}
+</style></head><body>
+<div class="bgimg soft" style="background-image:url(../assets/arenes/05-temple-decor-ordinateur.png)"></div><div class="vign"></div>
+<div class="top"><div class="ttl metal">Profil</div><div class="res"><div class="fr"><div class="in">⚙️ Réglages</div></div></div></div>
+<div class="wrap">
+ <div class="fr gem"><div class="in p id">
+  <div class="bigav"><div>T</div></div>
+  <h2>Tom</h2>
+  <div class="rkb"><img src="iles/05.png" alt="">Érudit</div>
+  <div class="nums"><div class="nb"><b>1 240</b><span>points</span></div><div class="nb"><b>6</b><span>jours de série</span></div><div class="nb"><b>1 482</b><span>réponses</span></div>
+  <div class="nb"><b>84 %</b><span>réussite</span></div><div class="nb"><b>12</b><span>notions ★★★</span></div><div class="nb"><b>4</b><span>boss battus</span></div></div>
+ </div></div>
+ <div style="display:flex;flex-direction:column;gap:18px">
+  <div class="fr"><div class="in p"><div style="display:flex;justify-content:space-between"><h3 class="t">Mes arènes</h3><span class="cnt">5 / 9</span></div>
+   <div class="isles"><div><img src="iles/01.png" alt="">Apprenti</div><div><img src="iles/02.png" alt="">Éclaireur</div><div><img src="iles/03.png" alt="">Aventurier</div><div><img src="iles/04.png" alt="">Gardien</div><div class="cur"><img src="iles/05.png" alt="">Érudit</div><div class="lock"><img src="iles/06.png" alt="">?</div><div class="lock"><img src="iles/07.png" alt="">?</div><div class="lock"><img src="iles/08.png" alt="">?</div><div class="lock"><img src="iles/09.png" alt="">?</div></div></div></div>
+  <div class="fr gem"><div class="in p"><div style="display:flex;justify-content:space-between"><h3 class="t">Succès</h3><span class="cnt">5 / 8</span></div>
+   <div class="ach">
+    <div class="a"><img src="../assets/ui/flamme.png" alt=""><b>En feu</b><span>7 jours d'affilée</span><div class="bar gold"><i style="width:86%"></i></div></div>
+    <div class="a"><img src="../assets/ui/coche.png" alt=""><b>Sans faute</b><span>Session parfaite</span></div>
+    <div class="a"><img src="../assets/ui/boss.png" alt=""><b>Chasseur</b><span>4 boss battus</span></div>
+    <div class="a"><img src="../assets/ui/quete-lecon.png" alt=""><b>Studieux</b><span>20 leçons lues</span></div>
+    <div class="a"><img src="../assets/ui/quete-cible.png" alt=""><b>Tireur d'élite</b><span>Combo ×10</span></div>
+    <div class="a off"><img src="../assets/ui/gemme.png" alt=""><b>Collectionneur</b><span>100 gemmes</span><div class="bar"><i style="width:35%"></i></div></div>
+    <div class="a off"><img src="../assets/ui/coffre-boss.png" alt=""><b>Légende</b><span>Tous les boss</span></div>
+    <div class="a off"><img src="../assets/ui/carte-parcours.png" alt=""><b>Cervonaute</b><span>Arène 9</span></div>
+   </div></div></div>
+ </div>
+</div>
+<nav class="nav fr"><div class="in">
+ <a><img class="ico" src="../assets/ui/carte-parcours.png" alt="">Accueil</a><a><img class="ico" src="../assets/ui/quete-session.png" alt="">Matières</a><a><img class="ico" src="../assets/ui/quete-lecon.png" alt="">Leçons</a><a><img class="ico" src="../assets/ui/quete-cible.png" alt="">Progrès</a><a class="on"><img class="ico" src="../assets/ui/piece-etoile.png" alt="">Profil</a>
+</div></nav>
+</body></html>

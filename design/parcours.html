@@ -1,0 +1,98 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcours</title><link rel="stylesheet" href="cv.css">
+<style>
+body{overflow:hidden;height:100vh;background:linear-gradient(0deg,#cfe39a 0%,#f4dc8a 14%,#9fd8e8 30%,#dfe9ff 44%,#e7d3ff 56%,#ffc9d6 68%,#5b4fb8 82%,#1d1446 100%)}
+.stars{position:fixed;inset:0 0 70% 0;background-image:radial-gradient(1.5px 1.5px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 60%,#fff,transparent),radial-gradient(2px 2px at 55% 30%,#fff,transparent),radial-gradient(1px 1px at 75% 15%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 50%,#fff,transparent),radial-gradient(1px 1px at 42% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 66% 70%,#fff,transparent);opacity:.9}
+.clouds{position:fixed;left:0;right:0;top:48%;height:22%;background:radial-gradient(40% 60% at 20% 50%,rgba(255,255,255,.7),transparent 70%),radial-gradient(35% 50% at 70% 40%,rgba(255,255,255,.6),transparent 70%);filter:blur(8px)}
+.head{position:fixed;top:0;left:0;right:0;z-index:5}
+.map{position:fixed;inset:0;right:400px}
+svg.path{position:absolute;inset:0;width:100%;height:100%}
+.isle{position:absolute;width:150px;transform:translate(-50%,-55%);text-align:center}
+.isle img{width:100%;filter:drop-shadow(0 14px 14px rgba(40,20,80,.35))}
+.isle.lock img{filter:grayscale(.85) brightness(.9) drop-shadow(0 10px 10px rgba(40,20,80,.3));opacity:.85}
+.isle.cur img{width:200px;margin-left:-25px;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 0 26px rgba(255,230,140,.95)) drop-shadow(0 14px 14px rgba(40,20,80,.35))}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.plq{display:inline-block;margin-top:-6px;border-radius:12px;padding:2px}
+.plq>.in{border-radius:10px;padding:4px 12px 5px}
+.plq b{display:block;font:14px "Lilita One";white-space:nowrap}.plq small{font-size:11px;color:#ffe7a3;font-weight:900}
+.isle.lock .plq{background:linear-gradient(#b7b0cf,#6f6890)}
+.lk{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;padding:3px;background:var(--gold);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.lk div{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6d62a8,#2b2350);display:grid;place-items:center;font-size:18px}
+.pin{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap}
+.pin>.in{padding:5px 12px;font:15px "Lilita One";color:#6a3600;background:linear-gradient(#ffe16f,#f2a72a)}
+.pin:after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:8px solid transparent;border-top-color:#c98a26}
+.done{position:absolute;right:6px;top:8px}
+.side{position:fixed;right:24px;top:110px;bottom:24px;width:360px;display:flex;flex-direction:column;gap:16px}
+.side .in{padding:20px}
+.big{display:flex;gap:14px;align-items:center}
+.big img{width:110px}
+.big h2{font:30px "Lilita One";line-height:1.05}.big p{color:var(--mute);font-weight:800;font-size:14px}
+.row{display:flex;justify-content:space-between;font-weight:900;font-size:14px;margin:14px 0 6px}
+.rk{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.1);font-weight:800}
+.rk .n{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:14px "Lilita One";background:rgba(255,255,255,.12)}
+.rk.on{color:var(--g1)}.rk.on .n{background:var(--gold);color:#5a3200}
+.rk.off{opacity:.5}
+.rk em{margin-left:auto;font-style:normal;font-size:12px;color:var(--mute)}
+@media (max-width:760px){
+ body{overflow:auto;height:auto}
+ .map{position:relative;right:0;height:1750px;margin-top:80px}
+ .isle{width:140px}.isle.cur img{width:180px;margin-left:-20px}
+ .side{position:relative;inset:auto;width:auto;margin:0 12px 110px}
+ .side>.fr:last-child{display:none}
+ .clouds{top:auto}
+ svg.path{display:none}
+ .top .ttl{font-size:24px}.res .in{white-space:nowrap}
+ .map .isle:nth-of-type(1){left:28%!important;top:94%!important}
+ .map .isle:nth-of-type(2){left:72%!important;top:84%!important}
+ .map .isle:nth-of-type(3){left:28%!important;top:74%!important}
+ .map .isle:nth-of-type(4){left:72%!important;top:64%!important}
+ .map .isle:nth-of-type(5){left:34%!important;top:53%!important}
+ .map .isle:nth-of-type(6){left:72%!important;top:42%!important}
+ .map .isle:nth-of-type(7){left:28%!important;top:31%!important}
+ .map .isle:nth-of-type(8){left:72%!important;top:20%!important}
+ .map .isle:nth-of-type(9){left:36%!important;top:8%!important}
+
+}
+</style></head><body>
+<div class="stars"></div><div class="clouds"></div>
+<div class="head"><div class="top">
+ <a class="fr back"><div class="in">‹ Accueil</div></a>
+ <div class="ttl metal" style="margin-left:14px">Parcours des arènes</div>
+ <div class="res"><div class="fr"><div class="in"><img class="ico" src="../assets/ui/piece-etoile.png" alt="">1 240</div></div></div>
+</div></div>
+
+<div class="map">
+<svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="14,86 36,84 58,80 76,64 56,52 32,50 14,34 36,20 62,14" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" stroke-dasharray="2 14" opacity=".95"/></svg>
+<div class="isle" style="left:14%;top:86%"><img src="iles/01.png" alt=""><span class="done st"><svg class="s3" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span><div class="fr plq"><div class="in"><b>Clairière</b><small>Apprenti</small></div></div></div>
+<div class="isle" style="left:36%;top:84%"><img src="iles/02.png" alt=""><span class="done st"><svg class="s3" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span><div class="fr plq"><div class="in"><b>Village des Moulins</b><small>Éclaireur</small></div></div></div>
+<div class="isle" style="left:58%;top:80%"><img src="iles/03.png" alt=""><span class="done st"><svg class="s3" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span><div class="fr plq"><div class="in"><b>Gorges du Torrent</b><small>Aventurier</small></div></div></div>
+<div class="isle" style="left:76%;top:64%"><img src="iles/04.png" alt=""><span class="done st"><svg class="s3" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span><div class="fr plq"><div class="in"><b>Bastion des Sommets</b><small>Gardien</small></div></div></div>
+<div class="isle cur" style="left:56%;top:52%"><div class="fr pin"><div class="in">Tu es ici</div></div><img src="iles/05.png" alt=""><div class="fr plq gem"><div class="in"><b>Temple de Cristal</b><small>Érudit · 620 / 1 000</small></div></div></div>
+<div class="isle lock" style="left:32%;top:50%"><img src="iles/06.png" alt=""><div class="lk"><div>🔒</div></div><div class="fr plq"><div class="in"><b>Îles Flottantes</b><small>dès 1 000 pts</small></div></div></div>
+<div class="isle lock" style="left:14%;top:34%"><img src="iles/07.png" alt=""><div class="lk"><div>🔒</div></div><div class="fr plq"><div class="in"><b>Citadelle d'Aurore</b><small>dès 1 400 pts</small></div></div></div>
+<div class="isle lock" style="left:36%;top:20%"><img src="iles/08.png" alt=""><div class="lk"><div>🔒</div></div><div class="fr plq"><div class="in"><b>Observatoire Céleste</b><small>dès 1 900 pts</small></div></div></div>
+<div class="isle lock" style="left:62%;top:14%"><img src="iles/09.png" alt=""><div class="lk"><div>🔒</div></div><div class="fr plq"><div class="in"><b>Sanctuaire Cosmique</b><small>dès 2 500 pts</small></div></div></div>
+</div>
+
+<div class="side">
+ <div class="fr gem"><div class="in">
+  <div class="big"><img src="iles/05.png" alt=""><div><p>Arène 5</p><h2 class="metal">Temple de Cristal</h2><p>Rang : Érudit</p></div></div>
+  <div class="row"><span>Vers les Îles Flottantes</span><span>620 / 1 000</span></div>
+  <div class="bar gold"><i style="width:62%"></i></div>
+  <div class="row" style="margin-top:16px"><span>Récompense d'arrivée</span></div>
+  <div style="display:flex;align-items:center;gap:12px;font-weight:900"><img class="ico" style="width:54px;height:54px" src="../assets/ui/coffre-boss.png" alt="">Coffre de cristal + 10 gemmes</div>
+ </div></div>
+ <div class="fr" style="flex:1"><div class="in" style="height:100%">
+  <h3 class="t" style="margin-bottom:8px">Les 9 rangs</h3>
+  <div class="rk"><span class="n">1</span>Apprenti<em>✓</em></div>
+  <div class="rk"><span class="n">2</span>Éclaireur<em>✓</em></div>
+  <div class="rk"><span class="n">3</span>Aventurier<em>✓</em></div>
+  <div class="rk"><span class="n">4</span>Gardien<em>✓</em></div>
+  <div class="rk on"><span class="n">5</span>Érudit<em>en cours</em></div>
+  <div class="rk off"><span class="n">6</span>Voyageur céleste<em>1 000</em></div>
+  <div class="rk off"><span class="n">7</span>Maître<em>1 400</em></div>
+  <div class="rk off"><span class="n">8</span>Astronome<em>1 900</em></div>
+  <div class="rk off"><span class="n">9</span>Cervonaute<em>2 500</em></div>
+ </div></div>
+</div>
+</body></html>

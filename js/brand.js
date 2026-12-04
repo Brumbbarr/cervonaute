@@ -12,8 +12,8 @@ window.BRAND = {
   regionLabel: 'Région du Cortex',
   tagline: 'Deviens Cervonaute et explore le Cortex, arène après arène.',
   // Compteur de mises à jour publiées : +1 à chaque publication (avec le cache de sw.js)
-  version: 47,
-  versionDate: '2026-11-18'
+  version: 50,
+  versionDate: '2026-12-04'
 };
 // 26 mises à jour → v2.6 ; 30 → v3.0
 BRAND.versionLabel = 'v' + Math.floor(BRAND.version / 10) + '.' + (BRAND.version % 10) + ' · ' + BRAND.versionDate.split('-').reverse().join('/');

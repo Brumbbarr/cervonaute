@@ -1,4 +1,5 @@
 // Anglais, vie courante (5) : voyages, resto, sport, voiture, musique, jeux, santé, shopping.
+window.__vieDebut=window.BANQUE.length;
 window.BANQUE.push(
 // ===== Présent simple / continu
 {n:'present-simple-continu',d:1,t:'mc',q:'— Can I speak to Emma? — Sorry, she ___ a shower.',o:['\'s having','has','have','had'],a:0,xo:['en ce moment → continu.','habitude.','she → has, et c\'est maintenant.','prétérit.'],x:'Maintenant → continu.',tr:'— Je peux parler à Emma ? — Désolé, elle prend sa douche.'},
@@ -60,3 +61,5 @@ window.BANQUE.push(
 {n:'plu-perfect',d:3,t:'mc',q:'We were lost: we ___ the wrong road.',o:['had taken','have taken','take','were take'],a:0,xo:['erreur antérieure → had taken.','incohérent avec were.','présent.','incorrect.'],x:'Had taken.',tr:'On était perdus : on avait pris la mauvaise route.'},
 {n:'plu-perfect',d:3,t:'mc',q:'The car wouldn\'t start because nobody ___ the battery.',o:['had charged','has charged','charges','charge'],a:0,xo:['antérieur → had charged.','incohérent avec wouldn\'t.','présent.','présent sans -s.'],x:'Had charged.',tr:'La voiture ne démarrait pas parce que personne n\'avait chargé la batterie.'}
 );
+
+window.BANQUE.slice(window.__vieDebut).forEach(function(q){q.u="vie"});

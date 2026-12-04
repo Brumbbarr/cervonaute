@@ -1,4 +1,5 @@
 // Anglais, vie courante et centres d'intérêt (3/3) : some/any/no, plus-que-parfait, mélange de situations.
+window.__vieDebut=window.BANQUE.length;
 window.BANQUE.push(
 // ===================== Some / any / no
 {n:'some-any-no',d:1,t:'mc',q:'Is there ___ milk left in the fridge?',o:['any','some','no','a'],a:0,xo:['vraie question → any.','some dans une question = on attend un oui (offre).','no n\'a pas de sens dans cette question.','milk est indénombrable : pas de a.'],x:'Question → any.',tr:'Il reste du lait dans le frigo ?'},
@@ -38,3 +39,5 @@ window.BANQUE.push(
 {n:'3e-personne-does',d:2,t:'mc',q:'My dog ___ when someone rings the bell.',o:['barks','bark','barking','is bark'],a:0,xo:['habitude + it → -s.','il manque le -s.','forme incomplète.','incorrect.'],x:'It → -s.',tr:'Mon chien aboie quand quelqu\'un sonne.'},
 {n:'3e-personne-does',d:3,t:'mc',q:'What time ___ the museum open on Sundays?',o:['does','do','is','has'],a:0,xo:['the museum = it → does.','do avec un nom singulier : incorrect.','is + open = est ouvert, mais il faudrait « is it open ».','has n\'est pas l\'auxiliaire.'],x:'Does … open.',tr:'Le musée ouvre à quelle heure le dimanche ?'}
 );
+
+window.BANQUE.slice(window.__vieDebut).forEach(function(q){q.u="vie"});

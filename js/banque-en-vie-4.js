@@ -1,4 +1,5 @@
 // Anglais, vie courante (4) : textes à trous et traductions courtes sur des situations du quotidien.
+window.__vieDebut=window.BANQUE.length;
 window.BANQUE.push(
 // ===== Présent simple / continu
 {n:'present-simple-continu',d:1,t:'fill',q:'Complète : "Shh! I ___ (watch) the match."',a:['\'m watching','am watching'],xc:'Pourquoi pas « watch » ? « Shh! » montre que l\'action se passe maintenant : be + -ing.',x:'Maintenant → am watching.',tr:'Chut ! Je regarde le match.'},
@@ -68,3 +69,5 @@ window.BANQUE.push(
 {n:'plu-perfect',d:2,t:'fill',q:'Complète : "The shop ___ (close) when we arrived."',a:['had closed'],xc:'La fermeture est antérieure à l\'arrivée → had closed.',x:'Had closed.',tr:'Le magasin avait fermé quand on est arrivés.'},
 {n:'plu-perfect',d:3,t:'mc',q:'She didn\'t want to see the film because she ___ the book.',o:['had already read','has already read','already reads','was already read'],a:0,xo:['lecture antérieure → had + read.','present perfect incohérent avec didn\'t want.','présent.','voix passive : incorrect.'],x:'Had read.',tr:'Elle ne voulait pas voir le film parce qu\'elle avait déjà lu le livre.'}
 );
+
+window.BANQUE.slice(window.__vieDebut).forEach(function(q){q.u="vie"});

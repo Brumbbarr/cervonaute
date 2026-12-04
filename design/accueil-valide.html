@@ -1,0 +1,146 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piste B affinée</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --g1:#fff3c4;--g2:#f3c45a;--g3:#c98a26;--g4:#7a4a10;
+ --p1:#4b3a8f;--p2:#33275f;--p3:#221a44;--ink:#fff;--mute:#d6cdf5;
+ --gold:linear-gradient(180deg,var(--g1) 0%,var(--g2) 35%,var(--g3) 70%,var(--g4) 100%);
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#d9c6ef url(../assets/arenes/05-temple-decor-ordinateur.png) center/cover;overflow:hidden}
+.vign{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(40,20,80,.35))}
+.lil{font-family:"Lilita One",Nunito,sans-serif}
+/* ---------- cadre premium ---------- */
+.fr{position:relative;border-radius:22px;padding:3px;background:var(--gold);box-shadow:0 0 0 2px #3b2208,0 16px 34px rgba(40,15,80,.45)}
+.fr>.in{position:relative;border-radius:19px;background:
+ radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.14),transparent 60%),
+ linear-gradient(180deg,var(--p1),var(--p2) 55%,var(--p3));
+ box-shadow:inset 0 0 0 1.5px rgba(255,230,160,.35),inset 0 -10px 22px rgba(0,0,0,.25);overflow:hidden}
+.fr>.in:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px);pointer-events:none}
+.gem:before,.gem:after{content:"";position:absolute;width:14px;height:14px;top:-5px;transform:rotate(45deg);background:linear-gradient(135deg,#bff6ff,#38b6e8 55%,#16608c);border:2px solid #fff1bf;box-shadow:0 0 8px rgba(120,220,255,.8);z-index:3}
+.gem:before{left:-5px}.gem:after{right:-5px}
+/* ---------- haut ---------- */
+.top{position:fixed;top:18px;left:24px;right:24px;display:flex;gap:16px;align-items:center;z-index:5}
+.me .in{display:flex;align-items:center;gap:12px;padding:8px 20px 8px 8px}
+.av{width:58px;height:58px;border-radius:16px;padding:3px;background:var(--gold)}
+.av div{width:100%;height:100%;border-radius:13px;background:radial-gradient(circle at 35% 30%,#ffe9a0,#e7921f 70%);display:grid;place-items:center;font:30px "Lilita One";color:#6a3a00;text-shadow:0 1px 0 #fff6}
+.me b{font:22px "Lilita One";display:block;letter-spacing:.02em}
+.me span{display:flex;align-items:center;gap:4px;font-size:14px;color:#ffd98a;font-weight:900}
+.ico{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.res{margin-left:auto;display:flex;gap:14px}
+.res .in{display:flex;align-items:center;gap:10px;padding:8px 20px 8px 10px;font:21px "Lilita One"}
+.res .ico{width:40px;height:40px;margin:-6px 0}
+.plus{width:24px;height:24px;border-radius:7px;background:linear-gradient(#8ff06a,#36a43e);display:grid;place-items:center;font:18px "Lilita One";box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+/* ---------- bannière rang ---------- */
+.ban{position:fixed;top:106px;left:50%;transform:translateX(-50%);text-align:center;z-index:4}
+.rib{position:relative;display:inline-block}
+.rib .tail{position:absolute;top:22px;width:70px;height:56px;background:linear-gradient(#7a46d8,#4b238f);z-index:-1;box-shadow:0 0 0 3px var(--g3)}
+.rib .tail.l{left:-48px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,24% 50%)}.rib .tail.r{right:-48px;clip-path:polygon(0 0,100% 0,76% 50%,100% 100%,0 100%)}
+.rib .fr>.in{padding:28px 80px 16px;background:radial-gradient(120% 100% at 50% 0%,rgba(255,255,255,.22),transparent 60%),linear-gradient(#9a63f2,#6533c0 60%,#4b238f)}
+.rib small{display:block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#f1dcff;font-weight:900}
+.rank{font:52px "Lilita One";line-height:1;background:linear-gradient(180deg,#fffbe6 10%,#ffe28a 45%,#f1a92e 75%,#fff0b8);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #3d1a80) drop-shadow(0 6px 10px rgba(30,0,70,.5));margin-top:2px}
+.emb{position:absolute;left:50%;top:-34px;z-index:4;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;padding:3px;background:var(--gold);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.emb div{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d8ff,#9b5cf0 60%,#5a2aa8);display:grid;place-items:center;font:24px "Lilita One";color:#fff;text-shadow:0 2px 0 #3d1a80}
+.xp{position:relative;width:420px;margin:14px auto 0;padding:3px;border-radius:14px;background:var(--gold);box-shadow:0 0 0 2px #3b2208,0 6px 12px rgba(0,0,0,.3)}
+.xp .tr{height:22px;border-radius:11px;background:#1d1538;overflow:hidden;position:relative;box-shadow:inset 0 3px 6px rgba(0,0,0,.5)}
+.xp i{position:absolute;inset:0 38% 0 0;border-radius:11px;background:linear-gradient(180deg,#fff2a8,#ffcf4a 45%,#f09a1e);box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+.xp i:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(120,60,0,.25) 38px 40px)}
+.xp span{position:absolute;inset:0;display:grid;place-items:center;font:15px "Lilita One";text-shadow:0 1px 2px #000,0 0 6px #000}
+.next{margin-top:6px;font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(40,0,80,.8)}
+/* ---------- île ---------- */
+.ile{position:fixed;left:50%;top:58%;transform:translate(-50%,-50%);height:56vh;filter:drop-shadow(0 34px 30px rgba(70,30,120,.38));animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translate(-50%,calc(-50% - 12px))}}
+.sp{position:fixed;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px #f6c8ff;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+/* ---------- panneaux ---------- */
+.side{position:fixed;top:50%;transform:translateY(-40%);width:340px}
+.l{left:24px}.r{right:24px}
+.side .in{padding:18px}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+h3{font:23px "Lilita One";background:linear-gradient(#fff6cf,#f3c45a);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.cnt{font:15px "Lilita One";padding:3px 10px;border-radius:9px;background:rgba(0,0,0,.25);color:#ffe7a3}
+.q{display:flex;gap:12px;align-items:center;padding:10px 12px;margin-top:9px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.2);font-weight:900;font-size:15px}
+.q.done{background:linear-gradient(180deg,rgba(120,230,120,.22),rgba(60,160,80,.1))}
+.q .ico{width:40px;height:40px}.q .t{flex:1}
+.m{height:10px;border-radius:8px;background:#1d1538;margin-top:7px;overflow:hidden;box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}.m i{display:block;height:100%;border-radius:8px;background:linear-gradient(#b4ff8c,#3cbb4a);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.rw{display:flex;align-items:center;gap:3px;font:16px "Lilita One";color:#ffe28a}.rw .ico{width:24px;height:24px}
+/* ---------- barre du bas ---------- */
+.dock{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:16px;align-items:flex-end;z-index:5}
+.slot{width:128px}
+.slot .in{height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
+.slot .ico{width:66px;height:66px;margin-top:-4px}
+.slot b{font:14px "Lilita One";margin-top:2px}.slot span{font-size:11px;color:var(--mute);font-weight:900}
+.slot.ready .fr,.slot.ready{animation:glow 2.4s ease-in-out infinite;border-radius:22px}
+@keyframes glow{50%{box-shadow:0 0 0 2px #3b2208,0 0 26px 6px rgba(255,215,90,.75)}}
+.slot.empty .fr{background:linear-gradient(#8a7fb0,#5b5185)}.slot.empty .in{opacity:.7}
+.play{position:relative;width:260px;height:132px;padding:4px;border:0;border-radius:26px;background:var(--gold);box-shadow:0 0 0 2px #3b2208,0 9px 0 #8a4c0c,0 20px 34px rgba(120,60,0,.5);cursor:pointer}
+.play .in{height:100%;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative;
+ background:radial-gradient(120% 90% at 50% 0%,#fff7cf,transparent 60%),linear-gradient(#ffe16f,#f8b631 55%,#e88a14)}
+.play .in:after{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:sh 3.2s ease-in-out infinite}
+@keyframes sh{0%,55%{left:-60%}100%{left:130%}}
+.play b{font:46px "Lilita One";color:#6a3600;text-shadow:0 2px 0 rgba(255,255,255,.6)}
+.play small{font:900 13px Nunito;color:#7a4300}
+nav{display:none}
+@media (max-width:760px){
+ body{background:#d9c6ef url(../assets/arenes/05-temple-decor-telephone.png) top/cover fixed;overflow:auto;padding:12px 12px 230px;display:flex;flex-direction:column}
+ .top,.ban,.ile,.side{position:static;transform:none}
+ .top{order:1;gap:8px}.ban{order:2;margin-top:44px}.ile{order:3}.l{order:4}.r{order:5}
+ .me .in{padding:5px 12px 5px 5px}.av{width:46px;height:46px}.av div{font-size:24px}.me b{font-size:17px}.me span{font-size:12px}
+ .res{gap:8px}.res .in{padding:6px 12px 6px 6px;font-size:16px}.res .ico{width:30px;height:30px}.res .fr:last-child,.plus{display:none}
+ .rib{margin:0 34px}.rib .fr>.in{padding:12px 24px 14px}.rank{font-size:40px}.rib .tail{top:16px;height:46px}
+ .xp{width:auto;margin:12px 18px 0}
+ .ile{display:block;width:86%;height:auto;margin:16px auto 0;animation:none}
+ .side{width:auto;margin-top:14px}
+ .sp{display:none}
+ .dock{z-index:19;left:8px;right:8px;bottom:80px;transform:none;justify-content:center;gap:7px}
+ .slot{width:72px}.slot .in{height:86px}.slot .ico{width:46px;height:46px}.slot b{font-size:11px;text-align:center;line-height:1.1}.slot span{display:none}
+ .play{width:124px;height:96px}.play b{font-size:32px}.play small{font-size:10px}
+ nav{z-index:20;display:flex;position:fixed;left:0;right:0;bottom:0;justify-content:space-around;padding:9px 0 12px;background:linear-gradient(#4b3a8f,#221a44);box-shadow:0 -3px 0 var(--g3),0 -5px 0 #3b2208}
+ nav a{font:12px "Lilita One";color:#cfc4ef;text-align:center}nav a .ico{display:block;margin:0 auto 2px;width:30px;height:30px}nav a.on{color:var(--g1)}
+}
+</style></head><body>
+<div class="vign"></div>
+<img class="ile" src="../assets/arenes/05-temple-ile-transparente.png" alt="">
+<span class="sp" style="left:36%;top:40%"></span><span class="sp" style="left:63%;top:33%;animation-delay:-1.5s"></span><span class="sp" style="left:58%;top:70%;animation-delay:-3s"></span><span class="sp" style="left:41%;top:66%;animation-delay:-2.2s"></span>
+
+<div class="top">
+ <div class="fr me"><div class="in"><div class="av"><div>T</div></div><div><b>Tom</b><span><img class="ico" style="width:20px;height:20px" src="../assets/ui/flamme.png" alt="">6 jours de série</span></div></div></div>
+ <div class="res">
+  <div class="fr"><div class="in"><img class="ico" src="../assets/ui/piece-etoile.png" alt="">1 240</div></div>
+  <div class="fr"><div class="in"><img class="ico" src="../assets/ui/gemme.png" alt="">35 <span class="plus">+</span></div></div>
+  <div class="fr"><div class="in"><img class="ico" src="../assets/ui/carte-parcours.png" alt="">Parcours</div></div>
+ </div>
+</div>
+
+<div class="ban"><div class="rib"><span class="tail l"></span><span class="tail r"></span>
+ <div class="fr gem"><div class="in"><small>Arène 5 · Temple de Cristal</small><div class="rank">Érudit</div></div></div>
+ <div class="emb"><div>5</div></div></div>
+ <div class="xp"><div class="tr"><i></i><span>620 / 1 000</span></div></div>
+ <div class="next">Prochaine arène : Îles Flottantes</div>
+</div>
+
+<div class="side l fr gem"><div class="in">
+ <div class="hd"><h3>Quêtes du jour</h3><span class="cnt">1 / 3</span></div>
+ <div class="q done"><img class="ico" src="../assets/ui/coche.png" alt=""><span class="t">Faire une session</span><span class="rw"><img class="ico" src="../assets/ui/piece-etoile.png" alt="">20</span></div>
+ <div class="q"><img class="ico" src="../assets/ui/quete-cible.png" alt=""><span class="t">8 bonnes réponses<div class="m"><i style="width:62%"></i></div></span><span class="rw"><img class="ico" src="../assets/ui/piece-etoile.png" alt="">30</span></div>
+ <div class="q"><img class="ico" src="../assets/ui/quete-lecon.png" alt=""><span class="t">Lire une leçon<div class="m"><i style="width:4%"></i></div></span><span class="rw"><img class="ico" src="../assets/ui/piece-etoile.png" alt="">20</span></div>
+</div></div>
+
+<div class="side r fr gem"><div class="in">
+ <div class="hd"><h3>Défi du jour</h3><span class="cnt">Boss</span></div>
+ <div class="q"><img class="ico" src="../assets/ui/boss.png" alt=""><span class="t">Le gardien du plus-que-parfait<div class="m"><i style="width:4%"></i></div></span><span class="rw"><img class="ico" src="../assets/ui/gemme.png" alt="">5</span></div>
+ <div class="q"><img class="ico" src="../assets/ui/quete-session.png" alt=""><span class="t">12 notions étoilées<div class="m"><i style="width:48%"></i></div></span></div>
+ <div class="q"><img class="ico" src="../assets/ui/flamme.png" alt=""><span class="t">84 % de réussite sur 7 jours</span></div>
+</div></div>
+
+<div class="dock">
+ <div class="slot ready"><div class="fr"><div class="in"><img class="ico" src="../assets/ui/coffre-jour.png" alt=""><b>Coffre du jour</b><span>Prêt à ouvrir !</span></div></div></div>
+ <div class="slot"><div class="fr"><div class="in"><img class="ico" src="../assets/ui/coffre-serie.png" alt=""><b>Coffre série</b><span>7 jours : demain</span></div></div></div>
+ <button class="play"><div class="in"><b>Jouer</b><small>Anglais · prétérit</small></div></button>
+ <div class="slot"><div class="fr"><div class="in"><img class="ico" src="../assets/ui/coffre-boss.png" alt=""><b>Coffre boss</b><span>Bats le boss</span></div></div></div>
+ <div class="slot empty"><div class="fr"><div class="in"><img class="ico" src="../assets/ui/coffre-vide.png" alt=""><b>Emplacement</b><span>libre</span></div></div></div>
+</div>
+<nav><a class="on"><img class="ico" src="../assets/ui/carte-parcours.png" alt="">Accueil</a><a><img class="ico" src="../assets/ui/quete-session.png" alt="">Matières</a><a><img class="ico" src="../assets/ui/quete-lecon.png" alt="">Leçons</a><a><img class="ico" src="../assets/ui/quete-cible.png" alt="">Progrès</a><a><img class="ico" src="../assets/ui/piece-etoile.png" alt="">Profil</a></nav>
+</body></html>

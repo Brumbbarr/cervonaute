@@ -8,7 +8,10 @@
 // ---------------------------------------------------------------- arènes
 const NOMS=[['Clairière des Premiers Pas','Apprenti','01-clairiere'],['Village des Moulins','Éclaireur','02-village'],['Gorges du Torrent','Aventurier','03-gorges'],['Bastion des Sommets','Gardien','04-bastion'],['Temple de Cristal','Érudit','05-temple'],['Îles Flottantes','Voyageur céleste','06-iles'],['Citadelle d\'Aurore','Maître','07-citadelle'],['Observatoire Céleste','Astronome','08-observatoire'],['Sanctuaire Cosmique','Cervonaute','09-sanctuaire']];
 // Étoiles nécessaires pour débloquer le boss de l'arène k (qui ouvre l'arène k+1)
-const SEUILS=[3,8,15,25,38,55,75,100];
+// Points de maîtrise : chaque notion vaut de 0 à 720 (= points gagnés/perdus aux questions). Arène selon le total.
+const SEUILS=[0,2150,4700,7550,10800,14050,17300,20500,23750];
+const ELITE=[[26650,'Élite I'],[29500,'Élite II'],[32400,'Élite III'],[35300,'Légende du Cortex']];
+const MARGE=900,MAXN=720;
 const GARDIENS=['Le Gardien de la Clairière','Le Gardien du Village','Le Gardien des Gorges','Le Gardien du Bastion','Le Gardien du Temple','Le Gardien des Îles','Le Gardien de la Citadelle',"Le Gardien de l'Observatoire"];
 // Couleurs des panneaux par arène (le cadre doré reste le même)
 const THEMES=[['#3f7a3a','#2c5a2a','#1b3a1c'],['#9a5a2a','#6e3e1c','#432410'],['#1f7f86','#155c63','#0c3a40'],['#3d6fa8','#2b4f7c','#1a3150'],['#4b3a8f','#33275f','#221a44'],['#2f86c4','#1f5f93','#123d63'],['#b0586e','#7e3a4e','#4e2232'],['#3a3d9a','#262873','#161848'],['#5a2a8a','#3b1a62','#220d3d']];
@@ -52,16 +55,30 @@ function construireBoss(){const L=[];
  BOSSES.length=0;L.forEach(b=>BOSSES.push(b))}
 
 // ---------------------------------------------------------------- progression
-function nbEtoiles(s){if(!s||s.n<3)return 0;const t=rang(s.R).i;return t>=6?3:t>=4?2:t>=2?1:0}
+const JOUR=864e5;
+let derniers=null,derniersN=-1;
+function dernierJour(all){if(derniersN===all.length&&derniers)return derniers;derniers={};all.forEach(x=>{if(!derniers[x.notion]||x.date>derniers[x.notion])derniers[x.notion]=x.date});derniersN=all.length;return derniers}
+// points de maîtrise d'une notion : R - 100, borné à 0..720, moins l'oubli (au-delà de 14 jours sans pratique)
+function ptsNotion(id,st,all){const s=st[id];if(!s||!s.n)return 0;let p=Math.max(0,Math.min(MAXN,Math.round(s.R-100)));
+ const d=dernierJour(all||allAnswers())[id];if(d){const j=Math.floor((Date.now()-new Date(d))/JOUR);if(j>14)p=Math.max(0,p-Math.round((j-14)*6))}return p}
+function nbEtoiles(s,id){if(!s||!s.n)return 0;const p=id?ptsNotion(id,elo(allAnswers()),null):Math.max(0,Math.min(MAXN,s.R-100));return p>=650?3:p>=470?2:p>=250?1:0}
 const victoires=id=>(sessions||[]).some(s=>s.boss===id&&s.victoire);
-function indexArene(){let gagne=0;for(let k=0;k<8;k++){if(victoires('arene-'+(k+1)))gagne=k+1;else break}
- let socle=0;try{const v=localStorage.getItem('cv-arene-socle');if(v==null){if(ready){socle=Math.max(0,pre.indexOf(legacyArene(globalMmr(elo(allAnswers())))));if(!window.CORTEX_APERCU)localStorage.setItem('cv-arene-socle',String(socle))}}else socle=+v||0}catch(_){}
- return Math.min(8,Math.max(gagne,socle))}
-window.arene=()=>pre[indexArene()]||pre[0];
+const totalPts=(st,all)=>Object.keys(NOTIONS_NOMS).reduce((x,id)=>x+ptsNotion(id,st,all),0);
 const totalEtoiles=st=>Object.keys(NOTIONS_NOMS).reduce((x,id)=>x+nbEtoiles(st[id]),0);
 const maxEtoiles=()=>3*Object.keys(NOTIONS_NOMS).length;
-function etat(){const all=allAnswers(),st=elo(all),i=indexArene(),a=pre[i],nx=pre[i+1],et=totalEtoiles(st),seuil=SEUILS[i];
- const bossOk=nx&&et>=seuil;const pct=nx?Math.max(2,Math.min(100,100*et/seuil)):100;return {all,st,i,a,nx,et,seuil,bossOk,pct,pts:globalMmr(st)}}
+const maxPts=()=>MAXN*Object.keys(NOTIONS_NOMS).length;
+// arène avec marge : on monte dès le palier, on ne redescend qu'à MARGE points sous le palier de son arène
+function indexArene(total){if(total==null){const all=allAnswers();total=totalPts(elo(all),all)}
+ let cible=0;SEUILS.forEach((t,k)=>{if(total>=t)cible=k});
+ let cur=cible;try{const v=localStorage.getItem('cv-arene');if(v!=null){const c=+v||0;cur=cible>c?cible:(total<SEUILS[c]-MARGE?cible:c)}if(ready&&!window.CORTEX_APERCU)localStorage.setItem('cv-arene',String(cur))}catch(_){}
+ return cur}
+window.arene=()=>pre[indexArene()]||pre[0];
+function rangElite(total){let r=null;ELITE.forEach(([t,n])=>{if(total>=t)r=n});return r}
+function etat(){const all=allAnswers(),st=elo(all),et=totalPts(st,all),i=indexArene(et),a=pre[i],nx=pre[i+1];
+ const elite=i===8?rangElite(et):null,nxE=i===8?ELITE.find(([t])=>et<t):null;
+ const seuil=nx?SEUILS[i+1]:(nxE?nxE[0]:maxPts()),bas=nx?SEUILS[i]:(elite?ELITE.find(([,n])=>n===elite)[0]:SEUILS[8]);
+ const pct=Math.max(2,Math.min(100,100*(et-bas)/Math.max(1,seuil-bas))),danger=et<SEUILS[i];
+ return {all,st,i,a,nx,et,seuil,bossOk:!!nx,pct,danger,elite,nxE,pts:globalMmr(st)}}
 
 // ---------------------------------------------------------------- utilitaires
 let typeMap=null;
@@ -78,7 +95,7 @@ function themer(a){const t=(a&&a.th)||THEMES[4];const b=document.body.style;b.se
 function fond(a,cls='soft'){return `<div class="cv-bg ${cls}" style="--pc:url('${abs(pc(a))}');--tel:url('${abs(tel(a))}')"></div><div class="cv-vign"></div>`}
 function nav(on){const it=[['jouer','quete-session','Matières'],['salle','quete-lecon','Leçons'],['lobby','carte-parcours','Accueil'],['progres','quete-cible','Progrès'],['profil','','Profil']];
  return `<nav class="nav fr" aria-label="Navigation"><div class="in">${it.map(([k,i,l])=>`<button data-act="${k}" class="${k==='lobby'?'home ':''}${on===k||(on==='lecon'&&k==='salle')?'on':''}">${i?ic(i):`<span class="avn">${e((prenom()||'?')[0].toUpperCase())}</span>`}${l}</button>`).join('')}</div></nav>`}
-const pillEtoiles=(et)=>`<div class="fr" title="Étoiles de maîtrise"><div class="in">${bigStar()}${fmt(et)}</div></div>`;
+const pillEtoiles=(et)=>`<div class="fr" title="Points de maîtrise"><div class="in">${ic('succes/maitre')}${fmt(et)}</div></div>`;
 function pill(icon,txt,act){return `<${act?'button':'div'} class="fr"${act?` data-act="${act}"`:''}><div class="in">${ic(icon)}${txt}</div></${act?'button':'div'}>`}
 function notice(){return window.CORTEX_APERCU?'<p class="notice">Aperçu · données fictives</p>':(saveErr?`<p class="notice">${e(saveErr)}</p>`:'')}
 const retour=(act,txt)=>`<button class="fr back" data-act="${act}"><div class="in">‹ ${txt}</div></button>`;
@@ -92,10 +109,10 @@ function accueil(){const E=etat(),{a,i,nx,et,seuil,bossOk,pct,all}=E,s=stats(),q
  <div class="top"><div class="fr me"><div class="in"><div class="av"><div>${e((prenom()||'?')[0].toUpperCase())}</div></div><div><b>${e(prenom())}</b><span>${ic('flamme','ico','width:20px;height:20px')}${s.serie} jour${s.serie>1?'s':''} de série</span></div></div></div>
  <div class="res">${pillEtoiles(et)}${pill('carte-parcours','Parcours','parcours')}</div></div>
  <div class="ban"><div class="rib"><span class="tail l"></span><span class="tail r"></span>
-  <div class="fr gem"><div class="in"><small>Arène ${i+1} · ${e(a.nom)}</small><div class="rank metal">${e(a.rang)}</div></div></div>
+  <div class="fr gem"><div class="in"><small>Arène ${i+1} · ${e(a.nom)}</small><div class="rank metal">${e(E.elite||a.rang)}</div></div></div>
   <div class="emb"><div>${i+1}</div></div></div>
-  <div class="xp"><div class="tr"><i style="width:${pct}%"></i><span>${nx?(bossOk?'Boss d\'arène débloqué !':et+' / '+seuil+' ★'):'Sommet atteint'}</span></div></div>
-  <div class="next">${nx?(bossOk?'Bats le boss pour rejoindre '+e(nx.nom):'Encore '+(seuil-et)+' étoile'+(seuil-et>1?'s':'')+' pour défier le boss d\'arène'):'Tu es Cervonaute !'}</div></div>
+  <div class="xp"><div class="tr"><i style="width:${pct}%"></i><span>${fmt(et)} / ${fmt(seuil)}</span></div></div>
+  <div class="next ${E.danger?'danger':''}">${E.danger?'⚠ Zone de danger : rejoue pour garder ton arène !':nx?'Encore '+fmt(seuil-et)+' points pour '+e(nx.nom):E.nxE?(E.elite?e(E.elite)+' · ':'')+'Encore '+fmt(seuil-et)+' points pour '+e(E.nxE[1]):'Légende du Cortex !'}</div></div>
  <img class="ile" src="${ile(a)}" alt="${e(a.nom)}" data-act="parcours">
  <span class="sp" style="left:36%;top:40%"></span><span class="sp" style="left:63%;top:33%;animation-delay:-1.5s"></span><span class="sp" style="left:58%;top:70%;animation-delay:-3s"></span>
  <div class="side l fr gem"><div class="in">
@@ -106,7 +123,7 @@ function accueil(){const E=etat(),{a,i,nx,et,seuil,bossOk,pct,all}=E,s=stats(),q
  </div></div>
  <div class="side r fr gem"><div class="in">
   <div class="hd"><h3 class="t3">Défis</h3><span class="cnt">Boss</span></div>
-  ${ba?`<button class="q ${bossOk?'':'lockd'}" ${bossOk?`data-boss="${ba.id}"`:'data-act="parcours"'}>${portrait(ba,'ico')}<span class="t">Boss d'arène<small>${bossOk?'Débloqué : bats-le pour monter !':'Débloqué à '+seuil+' ★ (tu en as '+et+')'}</small></span><span class="rw">${bossOk?'⚔️':'🔒'}</span></button>`:''}
+  ${ba?`<button class="q ${bossOk?'':'lockd'}" ${bossOk?`data-boss="${ba.id}"`:'data-act="parcours"'}>${portrait(ba,'ico')}<span class="t">Boss d'arène<small>Épreuve facultative · gros coffre et titre de Conquérant</small></span><span class="rw">${victoires(ba.id)?ic('coche'):'⚔️'}</span></button>`:''}
   ${fin?`<button class="q" data-boss="${fin.id}">${portrait(fin,'ico')}<span class="t">${e(fin.nom)}<small>Boss final · ${e(MODS[MOD].nom)}</small></span><span class="rw">${victoires(fin.id)?ic('coche'):''}</span></button>`:''}
   <button class="q" data-act="progres">${ic('quete-cible')}<span class="t">${r7==null?'Pas encore de réponses cette semaine':r7+' % de réussite sur 7 jours'}<small>Voir mes progrès</small></span></button>
  </div></div>
@@ -114,29 +131,27 @@ function accueil(){const E=etat(),{a,i,nx,et,seuil,bossOk,pct,all}=E,s=stats(),q
   <button class="slot ${qClaim?'ready':''}" ${qClaim?'data-act="claim"':`data-notion="${e(q.id)}"`}><div class="fr"><div class="in">${ic('coffre-jour')}<b>Coffre du jour</b><span>${q.claimed?'Déjà ouvert':qClaim?'Prêt à ouvrir !':q.done+' / '+q.goal}</span></div></div></button>
   <button class="slot ${palier?'ready':''}" ${palier?`data-act="serie" data-palier="${palier}"`:'data-act="profil"'}><div class="fr"><div class="in">${ic('coffre-serie')}<b>Coffre série</b><span>${palier?'Prêt à ouvrir !':prochain?'À '+prochain+' jours':'Tout ouvert'}</span></div></div></button>
   <button class="play" data-mode="ranked"><div class="in2"><b>Jouer</b><small>${e(MODS[MOD].nom)} · Exploration</small></div></button>
-  <button class="slot ${ba&&bossOk?'ready':''}" ${ba?(bossOk?`data-boss="${ba.id}"`:'data-act="parcours"'):'data-act="parcours"'}><div class="fr"><div class="in">${ba?portrait(ba,'ico'):ic('boss')}<b>Boss d'arène</b><span>${!ba?'Sommet':bossOk?'Prêt !':et+' / '+seuil+' ★'}</span></div></div></button>
+  <button class="slot ${ba&&bossOk?'ready':''}" ${ba?(bossOk?`data-boss="${ba.id}"`:'data-act="parcours"'):'data-act="parcours"'}><div class="fr"><div class="in">${ba?portrait(ba,'ico'):ic('boss')}<b>Boss d'arène</b><span>${!ba?'Sommet':victoires(ba.id)?'Vaincu':'Épreuve'}</span></div></div></button>
   <button class="slot" ${fin?`data-boss="${fin.id}"`:'data-act="jouer"'}><div class="fr"><div class="in">${fin?portrait(fin,'ico'):ic('coffre-boss')}<b>Boss final</b><span>${e(MODS[MOD].nom)}</span></div></div></button>
  </div></div>${nav('lobby')}`}
 
 // ================================================================ PARCOURS
 const POS=[[14,86],[36,84],[58,80],[76,64],[56,52],[32,50],[14,34],[36,20],[62,14]],POS_TEL=[[28,94],[72,84],[28,74],[72,64],[34,53],[72,42],[28,31],[72,20],[36,8]];
-function parcours(){const {a,i,nx,et,seuil,bossOk,pct}=etat();
+function parcours(){const E2=etat(),{a,i,nx,et,seuil,bossOk,pct}=E2;
  setTimeout(()=>{const c=document.querySelector('.cv-map-page .isle.cur');if(c&&mobile())window.scrollTo({top:c.getBoundingClientRect().top+scrollY-innerHeight/2+100,behavior:'instant'})},250);
  const P=mobile()?POS_TEL:POS;
  const isles=pre.map((x,k)=>{const st=k<i?'done':k===i?'cur':'lock';const [l,t]=P[k];
-  return `<div class="isle ${st}" style="left:${l}%;top:${t}%">${st==='cur'?'<div class="fr pin"><div class="in">Tu es ici</div></div>':''}<img src="${ile(x)}" alt="">${st==='done'?`<span class="dn st">${star(3)}</span>`:''}${st==='lock'?'<div class="lk"><div>🔒</div></div>':''}<div class="fr plq${st==='cur'?' gem':''}"><div class="in"><b>${e(x.nom)}</b><small>${st==='lock'?SEUILS[k-1]+' ★ + boss':e(x.rang)}</small></div></div></div>`}).join('');
+  return `<div class="isle ${st}" style="left:${l}%;top:${t}%">${st==='cur'?'<div class="fr pin"><div class="in">Tu es ici</div></div>':''}<img src="${ile(x)}" alt="">${st==='done'?`<span class="dn st">${star(3)}</span>`:''}${st==='lock'?'<div class="lk"><div>🔒</div></div>':''}<div class="fr plq${st==='cur'?' gem':''}"><div class="in"><b>${e(x.nom)}</b><small>${st==='lock'?fmt(SEUILS[k])+' pts':e(x.rang)}</small></div></div></div>`}).join('');
  const ba=nx?BOSSES.find(b=>b.id==='arene-'+(i+1)):null;
  return `<div class="cv-map-page"><div class="stars"></div>
  <div class="head"><div class="top">${retour('lobby','Accueil')}<div class="ttl metal" style="margin-left:8px">Parcours des arènes</div><div class="res">${pillEtoiles(et)}</div></div></div>
  <div class="map"><svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${POS.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" stroke-dasharray="2 14" opacity=".95"/></svg>${isles}</div>
  <div class="side"><div class="fr gem"><div class="in">
   <div class="big"><img src="${ile(a)}" alt=""><div><p>Arène ${i+1}</p><h2 class="metal">${e(a.nom)}</h2><p>Rang : ${e(a.rang)}</p></div></div>
-  ${nx?`<div class="row"><span>Étoiles pour le boss d'arène</span><span>${et} / ${seuil} ★</span></div><div class="bar gold"><i style="width:${pct}%"></i></div>
-  <p class="expl">Gagne des étoiles en maîtrisant tes notions (jusqu'à 3 par notion). À ${seuil} ★, le boss d'arène se débloque : bats-le pour rejoindre <b>${e(nx.nom)}</b>. Une arène gagnée reste acquise.</p>
-  ${ba?`<button class="btn ${bossOk?'green':''}" ${bossOk?`data-boss="${ba.id}"`:'disabled'} style="margin-top:12px;width:100%"><span>${bossOk?'Défier le boss d\'arène':'🔒 Boss d\'arène'}</span></button>`:''}`:'<div class="row"><span>Tu as atteint le sommet !</span></div>'}
+  ${nx?`<div class="row"><span>Vers ${e(nx.nom)}</span><span>${fmt(et)} / ${fmt(seuil)}</span></div><div class="bar gold"><i style="width:${pct}%"></i></div><p class="expl">Chaque bonne réponse ajoute des points de maîtrise, chaque erreur en retire, et les notions délaissées s'oublient doucement. Ton arène suit ton total : elle monte quand tu progresses et peut redescendre si ton niveau baisse.</p>${ba?`<button class="btn" data-boss="${ba.id}" style="margin-top:12px;width:100%"><span>Épreuve : boss d'arène</span></button>`:''}`:`<div class="row"><span>${e(E2.elite||'Arène 9 atteinte')}</span><span>${fmt(et)}</span></div><p class="expl">Au-delà de l'arène 9 : Élite I, II, III puis Légende du Cortex.</p>`}
  </div></div>
  <div class="fr" style="flex:1"><div class="in" style="padding:20px"><h3 class="t3" style="margin-bottom:8px">Les 9 rangs</h3>
-  ${pre.map((x,k)=>`<div class="rk ${k===i?'on':k>i?'off':''}"><span class="n">${k+1}</span>${e(x.rang)}<em>${k<i?'✓':k===i?'en cours':SEUILS[k-1]+' ★'}</em></div>`).join('')}</div></div></div>
+  ${pre.map((x,k)=>`<div class="rk ${k===i?'on':k>i?'off':''}"><span class="n">${k+1}</span>${e(x.rang)}<em>${k<i?'✓':k===i?'en cours':fmt(SEUILS[k])}</em></div>`).join('')}</div></div></div>
  </div>${nav('parcours')}`}
 
 // ================================================================ MATIÈRE
@@ -197,7 +212,7 @@ function question(){const m=S.m,q=m.qs[S.idx],boss=m.kind==='boss',{a}=etat();
 
 // ================================================================ RÉSULTATS
 function resultats(){const m=S.m,boss=m.kind==='boss',ok=S.answers.filter(x=>x.correct).length,tot=S.answers.length,{a}=etat();
- const coffre=(titre)=>`<div class="fr gem chestbox"><div class="in p">${S.chestOpen?`<h3 class="t3">${e(titre)}</h3><div class="cv-keep">${carteHtml(S.carte,S.carteNeuve)}</div>`:`<button class="chest" data-act="chest" aria-label="Révéler la découverte">${ic('coffre-boss','ico','width:120px;height:120px')}<b class="lil">Ouvrir le coffre</b><small>Une découverte t'attend</small></button>`}</div></div>`;
+ const coffre=(titre)=>`<div class="fr gem chestbox"><div class="in p">${S.chestOpen?`<h3 class="t3">${e(titre)}</h3>${(()=>{const x=cartesListe().find(y=>y.c.id===S.carte);return x?`<div class="gc-wrap">${grandeCarte(x)}</div>${S.carteNeuve?'<p class="neuf">Nouvel artefact !</p>':`<p class="neuf">Doublon : ${x.nb} exemplaires · niveau ${x.niv}</p>`}`:`<div class="cv-keep">${carteHtml(S.carte,S.carteNeuve)}</div>`})()}`:`<button class="chest" data-act="chest" aria-label="Révéler la découverte">${ic('coffre-boss','ico','width:120px;height:120px')}<b class="lil">Ouvrir le coffre</b><small>Une découverte t'attend</small></button>`}</div></div>`;
  if(m.kind==='quete')return `${fond(a)}<div class="cv-res"><div class="fr gem head"><div class="in p"><p class="lbl">${e(m.titre||'Coffre')}</p><h1 class="metal">Bien joué !</h1></div></div>${coffre('Ta découverte')}<p class="save">${e(S.saving||'')}</p><div class="bk"><button class="btn green" data-act="lobby"><span>Retour à l'accueil</span></button></div></div>`;
  const before=S.before,after=elo(allAnswers().concat(S.answers));
  const touched=[...new Set(S.answers.map(x=>x.notion))].map(id=>({id,b:before[id]||{R:100,n:0},a:after[id]||{R:100,n:0}}));
@@ -246,7 +261,7 @@ function progres(){const {a,all,st,et}=etat(),s=stats();const r7=reussite(all,7)
   return `<tr><td class="n" title="${e(NOTIONS_NOMS[id])}">${e(court(id))}</td><td class="${n===3?'c4':n?'c2':'c0'}"><span class="st">${etoiles(n)}</span></td>${types.map(k=>{const p=pc100(pn[k]);return `<td class="${cls(p)}"><button data-cvcell="${e(id)}|${k}" title="S'entraîner : ${e(TN[k])}">${p==null?'—':p+' %'}</button></td>`}).join('')}</tr>`}).join('');
  return `${fond(a)}<div class="cv-prog">${notice()}<div class="top"><div class="ttl metal">Mes progrès</div><div class="res">${pill('flamme',s.serie+' j')}${pillEtoiles(et)}</div></div>
  <div class="wrap">
-  <div class="fr gem"><div class="in p k">${bigStar()}<div><b>${et} / ${maxEtoiles()}</b><span>étoiles de maîtrise</span></div></div></div>
+  <div class="fr gem"><div class="in p k">${bigStar()}<div><b>${fmt(et)}</b><span>points de maîtrise · ${totalEtoiles(st)} / ${maxEtoiles()} ★</span></div></div></div>
   <div class="fr"><div class="in p k">${ic('quete-cible')}<div><b>${r7==null?'—':r7+' %'}</b><span>de réussite sur 7 jours</span></div></div></div>
   <div class="fr"><div class="in p k">${ic('flamme')}<div><b>${s.serie} j</b><span>de série</span></div></div></div>
   <div class="fr grid gem"><div class="in p"><div class="gh"><h3 class="t3">Mes notions</h3>
@@ -275,7 +290,7 @@ function succes(){const s=stats(),{st,i}=etat();const et=totalEtoiles(st);
   ['serie','flamme','Régulier','Jours d\'affilée',s.serie,[3,7,14,30,60,100,200,365]],
   ['sessions','quete-cible','Explorateur','Sessions jouées',s.sessions,[1,10,25,50,100,250,500,1000]],
   ['parfait','coche','Sans faute','Sessions parfaites (8 questions ou plus)',s.parfaites,[1,5,10,25,50,100,250]],
-  ['etoiles','*','Étoilé','Étoiles de maîtrise',et,[1,10,25,50,75,100,125,maxEtoiles()]],
+  ['etoiles','*','Étoilé','Points de maîtrise',totalPts(st,allAnswers()),[500,2000,5000,10000,17000,24000,30000,35000]],
   ['boss','boss','Chasseur de boss','Boss vaincus',s.boss,[1,5,10,25,50,100,250]],
   ['arenes','carte-parcours','Conquérant','Arènes atteintes',i+1,[2,3,4,5,6,7,8,9]],
   ['lecons','quete-lecon','Studieux','Leçons lues',LUS.length,[1,5,10,20,35,51]],
@@ -312,7 +327,7 @@ function profil(){const {a,i,all,st,et}=etat(),s=stats();const r=all.length?Math
   <p class="ver">${e(BRAND.appName)} · version ${e(BRAND.versionLabel)}</p>
  </div></div>
  <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
-  ${(()=>{const L=cartesListe(),own=L.filter(x=>x.own);return `<div class="fr"><div class="in p"><div class="gh"><h3 class="t3">Ma collection</h3><span class="cnt">${own.length} / ${L.length} cartes</span></div><div class="cgrid mini">${own.concat(L.filter(x=>!x.own)).slice(0,10).map(tuile).join('')}</div><button class="btn" data-act="labo" style="margin-top:12px"><span>Voir toute la collection</span></button></div></div>`})()}
+  ${(()=>{const L=cartesListe(),own=L.filter(x=>x.own);return `<div class="fr"><div class="in p"><div class="gh"><h3 class="t3">Hall des artefacts</h3><span class="cnt">${own.length} / ${L.length}</span></div><div class="hall mini">${own.concat(L.filter(x=>!x.own)).slice(0,8).map(socle).join('')}</div><button class="btn" data-act="labo" style="margin-top:12px"><span>Ouvrir le Hall</span></button></div></div>`})()}
   <div class="fr"><div class="in p"><div class="gh"><h3 class="t3">Mes arènes</h3><span class="cnt">${i+1} / 9</span></div>
    <div class="isles">${pre.map((x,k)=>`<div class="${k===i?'cur':k>i?'lock':''}"><img src="${ile(x)}" alt="">${k<=i?e(x.rang):'?'}</div>`).join('')}</div></div></div>
   <div class="fr gem"><div class="in p"><div class="gh"><h3 class="t3">Succès</h3><span class="cnt">${niveaux} / ${total} niveaux</span></div>
@@ -320,15 +335,46 @@ function profil(){const {a,i,all,st,et}=etat(),s=stats();const r=all.length?Math
  </div></div></div>${nav('profil')}`}
 
 // ================================================================ COLLECTION
-const RAR={commune:['Commune','#b8bcc6'],peu_commune:['Peu commune','#5fd38a'],rare:['Rare','#5b9cff'],epique:['Épique','#c07bff'],legendaire:['Légendaire','#ffcf5a'],mythique:['Mythique','#ff6fa8']};
+const RORD=['commune','peu_commune','rare','epique','legendaire','mythique'];
+const RAR=k=>(window.CV_RARETES||{})[k]||[k,1,'#ccc'];
+let equipe='';try{equipe=localStorage.getItem('cv-equip')||''}catch(_){}
 function cartesListe(){const E=window.CORTEX_EDITION_I||{cartes:[]};const own=typeof collection==='function'?collection():new Set();
- return (E.cartes||[]).map(c=>({c,own:own.has(c.id),nb:own.has(c.id)?(exemplaires(c.id)||1):0,img:(E.assetBase||'')+c.slug+'-mini.webp'}))}
-const tuile=x=>{const r=RAR[x.c.rarete]||[x.c.rarete,'#ccc'];return `<div class="carte ${x.own?'':'non'}" style="--rc:${r[1]}">${x.own?`<img src="${e(x.img)}" alt="" loading="lazy">`:'<div class="mys">?</div>'}<b>${x.own?e(x.c.titre):'Inconnue'}</b><small>${e(r[0])}${x.nb>1?' · ×'+x.nb:''}</small></div>`};
+ return (E.cartes||[]).map(c=>{const has=own.has(c.id),nb=has?(exemplaires(c.id)||1):0;return {c,own:has,nb,niv:has?cvNiveau(c.rarete,nb):0,img:'assets/cartes/v2/web/'+c.slug+'.webp',old:(E.assetBase||'')+c.slug+'-mini.webp'}})
+  .sort((x,y)=>RORD.indexOf(x.c.rarete)-RORD.indexOf(y.c.rarete))}
+const imgArt=(x,cls='')=>`<img class="${cls}" src="${e(x.img)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${e(x.old)}'">`;
+const etoilesNiv=n=>[1,2,3,4,5].map(k=>`<span class="${k<=n?'on':''}">★</span>`).join('');
+// socle du hall
+const socle=x=>{const r=RAR(x.c.rarete);return `<button class="socle ${x.c.rarete} ${x.own?'':'non'} ${equipe===x.c.slug?'eq':''}" style="--rc:${r[2]}" data-cvart="${e(x.c.slug)}" title="${e(x.own?x.c.titre:'Artefact inconnu')}">
+ <span class="halo"></span>${imgArt(x,'obj')}${x.own?`<span class="niv">Niv.${x.niv}</span>`:''}<span class="ped"></span>${x.own?`<span class="sn">${etoilesNiv(x.niv)}</span>`:'<span class="sn q">?</span>'}${equipe===x.c.slug?'<span class="eqb">Équipé</span>':''}</button>`};
+// grande carte (fiche et ouverture de coffre)
+function grandeCarte(x){const r=RAR(x.c.rarete),F=(window.CV_FAMILLES||{})[x.c.famille]||{nom:x.c.familleNom,ic:'✦'};const E=window.CORTEX_EDITION_I||{};
+ return `<div class="gc ${x.c.rarete}"><div class="bd">
+ <div class="hd"><span class="fam"><i>${F.ic}</i>${e(F.nom)}</span><span class="gems">${[1,2,3,4,5,6].map(k=>`<b class="${k<=r[1]?'on':''}"></b>`).join('')}</span></div>
+ <div class="ob">${imgArt(x)}${r[1]>=5?'<span class="sp" style="left:22%;top:30%"></span><span class="sp" style="left:74%;top:22%;animation-delay:-1s"></span><span class="sp" style="left:64%;top:62%;animation-delay:-2s"></span>':''}</div>
+ <div class="rb"><b>${e(x.c.titre)}</b><small>${e(r[0])}</small></div>
+ <div class="nt">« ${e(x.c.note||x.c.description||'')} »</div>
+ <div class="ft"><span>ÉDITION I · ${String(x.c.num).padStart(3,'0')}/${String((E.cartes||[]).length||24).padStart(3,'0')}</span><span class="lv">${etoilesNiv(x.niv||1)}</span></div></div></div>`}
+function ficheArt(x){const F=(window.CV_FAMILLES||{})[x.c.famille]||{};const p=(window.CV_PALIERS||{})[x.c.rarete]||[];const nx=p[x.niv-1];
+ return `<div class="ov art-ov" data-cvartclose="1"><div class="fiche" onclick="event.stopPropagation()">
+ <div class="gauche">${grandeCarte(x)}</div>
+ <div class="droite fr gem"><div class="in p">
+  <p class="lbl">${e(F.pouvoir||'')} · ${e(F.nom||'')}</p><h2 class="metal">${e(x.c.titre)}</h2>
+  <p class="desc">${e(x.c.description||'')}</p>
+  <div class="boost"><b>Bonus de l'artefact</b><p>${e(cvBonusTexte(x.c.slug,x.niv))}</p>${x.niv<5?`<small>Niveau suivant : ${e(cvBonusTexte(x.c.slug,x.niv+1))}</small>`:'<small>Niveau maximum atteint.</small>'}</div>
+  <div class="frag"><span>Niveau ${x.niv} / 5</span><div class="bar gold"><i style="width:${x.niv>=5?100:Math.min(100,100*x.nb/(nx||1))}%"></i></div><small>${x.niv>=5?'Niveau maximum':x.nb+' / '+nx+' exemplaires pour le niveau '+(x.niv+1)}</small></div>
+  <div class="bk"><button class="btn ${equipe===x.c.slug?'':'green'}" data-cvequip="${e(x.c.slug)}"><span>${equipe===x.c.slug?'Retirer':'Équiper'}</span></button><button class="btn" data-cvartclose="1"><span>Fermer</span></button></div>
+  <p class="note2">Les bonus seront actifs pendant les sessions et les boss dans une prochaine version.</p>
+ </div></div></div></div>`}
 function collectionEcran(){const {a}=etat(),L=cartesListe(),n=L.filter(x=>x.own).length;
- const fam=[...new Set(L.map(x=>x.c.familleNom))];
- return `${fond(a)}<div class="cv-col">${notice()}<div class="top">${retour('profil','Profil')}<div class="ttl metal" style="margin-left:8px">Collection</div><div class="res">${pill('coffre-boss',n+' / '+L.length)}</div></div>
- <div class="wrap">${fam.map(f=>{const xs=L.filter(x=>x.c.familleNom===f);return `<div class="fr gem"><div class="in p"><div class="gh"><h3 class="t3">${e(f)}</h3><span class="cnt">${xs.filter(x=>x.own).length} / ${xs.length}</span></div><div class="cgrid">${xs.map(tuile).join('')}</div></div></div>`}).join('')}
- <p class="note c">Gagne des cartes en ouvrant des coffres : sessions à 80 % ou plus, quêtes du jour, séries et boss.</p></div></div>${nav('profil')}`}
+ const fams=Object.keys(window.CV_FAMILLES||{}),eq=L.find(x=>x.c.slug===equipe&&x.own);
+ const sel=S.cvArt&&L.find(x=>x.c.slug===S.cvArt&&x.own);
+ return `${fond(a)}<div class="cv-col">${notice()}<div class="top">${retour('profil','Profil')}<div class="ttl metal" style="margin-left:8px">Hall des artefacts</div><div class="res">${pill('coffre-boss',n+' / '+L.length)}</div></div>
+ <div class="wrap">
+  <div class="fr gem slotbar"><div class="in p"><div class="slot1">${eq?`<button class="socle mini ${eq.c.rarete}" style="--rc:${RAR(eq.c.rarete)[2]}" data-cvart="${e(eq.c.slug)}"><span class="halo"></span>${imgArt(eq,'obj')}</button>`:'<div class="vide">＋</div>'}</div>
+   <div><p class="lbl">Artefact équipé</p><b class="lil">${eq?e(eq.c.titre):'Aucun'}</b><p class="small">${eq?e(cvBonusTexte(eq.c.slug,eq.niv)):'Touche un artefact obtenu puis « Équiper ». D\'autres emplacements se débloqueront avec les arènes.'}</p></div></div></div>
+  ${fams.map(f=>{const F=CV_FAMILLES[f],xs=L.filter(x=>x.c.famille===f),ok=xs.filter(x=>x.own).length;return `<div class="fr fam-bloc"><div class="in p"><div class="gh"><div><h3 class="t3">${F.ic} ${e(F.nom)} · ${e(F.pouvoir)}</h3><p class="small">${e(F.desc)}</p></div><span class="cnt">${ok} / ${xs.length}${ok===xs.length?' · Ensemble complet !':''}</span></div><div class="hall">${xs.map(socle).join('')}</div></div></div>`}).join('')}
+  <p class="note c">Gagne des artefacts en ouvrant des coffres. Les doublons font monter l'artefact de niveau. Compléter une famille donnera un bonus d'ensemble.</p>
+ </div></div>${sel?ficheArt(sel):''}${nav('profil')}`}
 // ---------------------------------------------------------------- aiguillage
 const ECRANS={labo:collectionEcran,collection:collectionEcran,results:resultats,bossintro:bossIntro,lobby:accueil,parcours,jouer:matiere,match:question,salle:()=>lecons(false),lecon:()=>lecons(true),progres,profil};
 let pret=false;
@@ -337,11 +383,14 @@ window.CV={ecrans:ECRANS,gere:s=>!!ECRANS[s],rendre:s=>{if(!pret&&typeof BOSSES!
 new MutationObserver(()=>{const c=document.body.classList;if(c.contains('cv-on')&&(c.contains('cx-v2')||c.contains('v8')||c.contains('cortex-app')))c.remove('cx-v2','v8','cortex-app')}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']});
 
 // ---------------------------------------------------------------- actions propres à la nouvelle interface
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act="cvcloseov"],[data-act="parcours"],[data-act="progres"],[data-cvsel],[data-cvtype],[data-cvtrain],[data-cvcell],[data-lecon][data-from]');if(!b)return;
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cvart],[data-cvartclose],[data-cvequip],[data-act="cvcloseov"],[data-act="parcours"],[data-act="progres"],[data-cvsel],[data-cvtype],[data-cvtrain],[data-cvcell],[data-lecon][data-from]');if(!b)return;
  const d=b.dataset;
  if(d.lecon&&d.from){S.cvFrom=d.from;return} // on laisse le gestionnaire principal ouvrir la leçon
  ev.stopPropagation();ev.preventDefault();
- if(d.act==='cvcloseov'){S.cvOvFerme=S.m;render({preserveScroll:true})}
+ if(d.cvartclose){if(ev.target.closest('[data-cvartclose]')===b){S.cvArt=null;render({preserveScroll:true})}}
+ else if(d.cvart){const x=cartesListe().find(y=>y.c.slug===d.cvart);if(x&&x.own){if(S.screen!=='labo')S.screen='labo';S.cvArt=d.cvart;render({preserveScroll:S.screen==='labo'})}}
+ else if(d.cvequip){equipe=equipe===d.cvequip?'':d.cvequip;try{localStorage.setItem('cv-equip',equipe)}catch(_){}render({preserveScroll:true})}
+ else if(d.act==='cvcloseov'){S.cvOvFerme=S.m;render({preserveScroll:true})}
  else if(d.act==='parcours'){S.screen='parcours';render()}
  else if(d.act==='progres'){S.screen='progres';render()}
  else if(d.cvsel){S.cvSel=d.cvsel;render(mobile()?{}:{preserveScroll:true})}

@@ -398,9 +398,6 @@ html:has(body.cv-on){background:#2b2350}
 #app.cv .gstar{width:34px;height:34px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));flex:none}
 #app.cv .res .gstar{width:32px;height:32px;margin:-4px 0}
 #app.cv .nav .avn{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:10px;background:linear-gradient(#ffe9a0,#e7921f);color:#6a3a00;font:18px "Lilita One";box-shadow:0 0 0 2px #7a4a10}
-#app.cv .nav button.home{position:relative;margin:-18px 4px 0;padding:8px 0 6px;border-radius:18px;background:var(--gold);color:#5a3200;box-shadow:0 0 0 2px #3b2208,0 6px 14px rgba(0,0,0,.35)}
-#app.cv .nav button.home .ico{width:44px;height:44px}
-#app.cv .nav button.home.on{background:linear-gradient(#fff6cf,#f3c45a 40%,#c98a26);color:#4a2800}
 #app.cv .q.lockd{opacity:.75}
 /* matière */
 #app.cv .cv-mat .wrap{grid-template-columns:minmax(0,1fr) 420px}
@@ -460,7 +457,7 @@ html:has(body.cv-on){background:#2b2350}
  #app.cv .cv-mat .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  #app.cv .cv-mat .ncard{padding:10px}#app.cv .cv-mat .ncard .nn{font-size:14px}
  #app.cv .cv-mat .notions{order:2}#app.cv .cv-mat .col.r{order:1}
- #app.cv .nav button.home{margin-top:-14px}#app.cv .nav button.home .ico{width:34px;height:34px}
+
  #app.cv .cv-prof .ach{grid-template-columns:repeat(2,1fr)}
 }
 #app.cv .cv-mat .col.l{display:flex;flex-direction:column;gap:16px;min-width:0}

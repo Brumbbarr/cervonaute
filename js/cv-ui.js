@@ -20,6 +20,7 @@ const ic=(n,c='ico',st='')=>`<img class="${c}" src="${UI}${n}.webp" alt=""${st?`
 const STAR='<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/>';
 const star=c=>`<svg class="s${c}" viewBox="0 0 24 24">${STAR}</svg>`;
 const bigStar=(cls='ico')=>`<svg class="${cls} gstar" viewBox="0 0 24 24"><defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c4"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#e08a12"/></linearGradient></defs><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="url(#gs)" stroke="#7a4a10" stroke-width="1"/></svg>`;
+const portrait=(b,c)=>`<img class="${c} bp" src="${UI}boss/${b.id}.webp" alt="" onerror="this.onerror=null;this.src='${UI}boss.webp'">`;
 const etoiles=n=>[0,1,2].map(k=>star(k<n?(n===3?3:2):0)).join('');
 const e=s=>esc(s==null?'':s);
 const fmt=n=>Number(n).toLocaleString('fr-FR');
@@ -105,16 +106,16 @@ function accueil(){const E=etat(),{a,i,nx,et,seuil,bossOk,pct,all}=E,s=stats(),q
  </div></div>
  <div class="side r fr gem"><div class="in">
   <div class="hd"><h3 class="t3">Défis</h3><span class="cnt">Boss</span></div>
-  ${ba?`<button class="q ${bossOk?'':'lockd'}" ${bossOk?`data-boss="${ba.id}"`:'data-act="parcours"'}>${ic('boss')}<span class="t">Boss d'arène<small>${bossOk?'Débloqué : bats-le pour monter !':'Débloqué à '+seuil+' ★ (tu en as '+et+')'}</small></span><span class="rw">${bossOk?'⚔️':'🔒'}</span></button>`:''}
-  ${fin?`<button class="q" data-boss="${fin.id}">${ic('coffre-boss')}<span class="t">${e(fin.nom)}<small>Boss final · ${e(MODS[MOD].nom)}</small></span><span class="rw">${victoires(fin.id)?ic('coche'):''}</span></button>`:''}
+  ${ba?`<button class="q ${bossOk?'':'lockd'}" ${bossOk?`data-boss="${ba.id}"`:'data-act="parcours"'}>${portrait(ba,'ico')}<span class="t">Boss d'arène<small>${bossOk?'Débloqué : bats-le pour monter !':'Débloqué à '+seuil+' ★ (tu en as '+et+')'}</small></span><span class="rw">${bossOk?'⚔️':'🔒'}</span></button>`:''}
+  ${fin?`<button class="q" data-boss="${fin.id}">${portrait(fin,'ico')}<span class="t">${e(fin.nom)}<small>Boss final · ${e(MODS[MOD].nom)}</small></span><span class="rw">${victoires(fin.id)?ic('coche'):''}</span></button>`:''}
   <button class="q" data-act="progres">${ic('quete-cible')}<span class="t">${r7==null?'Pas encore de réponses cette semaine':r7+' % de réussite sur 7 jours'}<small>Voir mes progrès</small></span></button>
  </div></div>
  <div class="dock">
   <button class="slot ${qClaim?'ready':''}" ${qClaim?'data-act="claim"':`data-notion="${e(q.id)}"`}><div class="fr"><div class="in">${ic('coffre-jour')}<b>Coffre du jour</b><span>${q.claimed?'Déjà ouvert':qClaim?'Prêt à ouvrir !':q.done+' / '+q.goal}</span></div></div></button>
   <button class="slot ${palier?'ready':''}" ${palier?`data-act="serie" data-palier="${palier}"`:'data-act="profil"'}><div class="fr"><div class="in">${ic('coffre-serie')}<b>Coffre série</b><span>${palier?'Prêt à ouvrir !':prochain?'À '+prochain+' jours':'Tout ouvert'}</span></div></div></button>
   <button class="play" data-mode="ranked"><div class="in2"><b>Jouer</b><small>${e(MODS[MOD].nom)} · Exploration</small></div></button>
-  <button class="slot ${ba&&bossOk?'ready':''}" ${ba?(bossOk?`data-boss="${ba.id}"`:'data-act="parcours"'):'data-act="parcours"'}><div class="fr"><div class="in">${ic('boss')}<b>Boss d'arène</b><span>${!ba?'Sommet':bossOk?'Prêt !':et+' / '+seuil+' ★'}</span></div></div></button>
-  <button class="slot" ${fin?`data-boss="${fin.id}"`:'data-act="jouer"'}><div class="fr"><div class="in">${ic('coffre-boss')}<b>Boss final</b><span>${e(MODS[MOD].nom)}</span></div></div></button>
+  <button class="slot ${ba&&bossOk?'ready':''}" ${ba?(bossOk?`data-boss="${ba.id}"`:'data-act="parcours"'):'data-act="parcours"'}><div class="fr"><div class="in">${ba?portrait(ba,'ico'):ic('boss')}<b>Boss d'arène</b><span>${!ba?'Sommet':bossOk?'Prêt !':et+' / '+seuil+' ★'}</span></div></div></button>
+  <button class="slot" ${fin?`data-boss="${fin.id}"`:'data-act="jouer"'}><div class="fr"><div class="in">${fin?portrait(fin,'ico'):ic('coffre-boss')}<b>Boss final</b><span>${e(MODS[MOD].nom)}</span></div></div></button>
  </div></div>${nav('lobby')}`}
 
 // ================================================================ PARCOURS
@@ -148,7 +149,7 @@ function matiere(){const {a,all,st,et}=etat();const ids=notionsDe(MOD);
  const chaps=BOSSES.filter(b=>b.kind==='chap'&&b.mod===MOD),fin=BOSSES.find(b=>b.id==='final-'+MOD);
  const ligne=k=>{const p=pc100(pn[k]);return `<div class="type"><div class="h"><span>${TN[k]}</span><em>${p==null?'pas encore joué':p+' %'}</em></div><div class="bar ${p!=null&&p<50?'gold':''}"><i style="width:${p||0}%"></i></div></div>`};
  const faible=types.filter(k=>pn[k][1]>=4).sort((x,y)=>pc100(pn[x])-pc100(pn[y]))[0];
- const bossBtn=b=>`<button class="bossl" data-boss="${b.id}">${ic(b.kind==='final'?'coffre-boss':'boss')}<span><b>${e(b.kind==='final'?b.nom:b.nom.replace(/^Boss : /,''))}</b><small>${b.kind==='final'?'Boss final · toute la matière':e(b.sub)}</small></span>${victoires(b.id)?ic('coche','ico mini'):''}</button>`;
+ const bossBtn=b=>`<button class="bossl" data-boss="${b.id}">${portrait(b,'ico')}<span><b>${e(b.kind==='final'?b.nom:b.nom.replace(/^Boss : /,''))}</b><small>${b.kind==='final'?'Boss final · toute la matière':e(b.sub)}</small></span>${victoires(b.id)?ic('coche','ico mini'):''}</button>`;
  return `${fond(a)}<div class="cv-mat">${notice()}
  <div class="top"><div class="ttl metal">${e(MODS[MOD].nom)}</div>
   <div class="tabs">${Object.keys(MODS).map(k=>`<button class="tab ${k===MOD?'on':''}" data-mod="${k}">${e(MODS[k].nom)}</button>`).join('')}</div>
@@ -171,7 +172,7 @@ function matiere(){const {a,all,st,et}=etat();const ids=notionsDe(MOD);
 function bossIntro(){const b=S.pendingBoss,L=BOSS_LOOK[b.id]||{emoji:'☠',col:'#ffd23f',line:''},{a}=etat();
  const k=b.kind==='arene'?'Boss d\'arène':b.kind==='final'?'Boss final':'Boss de chapitre';
  return `${fond(a,'flou')}<div class="cv-boss"><div class="fr gem"><div class="in p">
-  <div class="em" style="--bc:${L.col}">${L.emoji}</div><p class="lbl">${k}</p><h1 class="metal">${e(b.nom)}</h1><p class="line">${e(L.line)}</p>
+  <div class="em" style="--bc:${L.col}">${portrait(b,'pt')}</div><p class="lbl">${k}</p><h1 class="metal">${e(b.nom)}</h1><p class="line">${e(L.line)}</p>
   <p class="sub">${e(b.sub)}</p>
   <div class="rules"><span>${b.n} questions</span><span>${'❤️'.repeat(b.lives)} ${b.lives} vies</span><span>⏱ ${b.time} s par question</span></div>
   ${b.kind==='arene'?'<p class="sub">Victoire = arène suivante débloquée pour toujours.</p>':''}
@@ -183,7 +184,7 @@ function question(){const m=S.m,q=m.qs[S.idx],boss=m.kind==='boss',{a}=etat();
  const segs=m.qs.map((_,k)=>k<S.answers.length?(S.answers[k].correct?'ok':'ko'):k===S.idx?'cur':'').map(c=>`<i class="${c}"></i>`).join('');
  let h=`${fond(a,'flou')}<div class="cv-q"><div class="hud"><button class="fr x" data-act="quit" title="Abandonner (Échap)"><div class="in">✕</div></button><div class="prog">${segs}</div>
  ${S.combo>=2?`<div class="fr combo"><div class="in">${ic('flamme')}×${S.combo}</div></div>`:''}</div><div class="stage">`;
- if(boss){const hp=100*(1-S.answers.filter(x=>x.correct).length/m.qs.length);h+=`<div class="fr boss gem"><div class="in"><div class="row"><span>${(BOSS_LOOK[m.boss.id]||{}).emoji||'☠'} ${e(m.boss.nom)}</span><span>${'❤️'.repeat(Math.max(0,S.lives))}${'🖤'.repeat(Math.max(0,m.boss.lives-Math.max(0,S.lives)))}</span></div><div class="bar red" style="margin-top:8px"><i style="width:${hp}%"></i></div><div class="row" style="font:13px Nunito;font-weight:900;margin-top:6px;color:var(--mute)"><span>PV du boss</span><span id="timer"></span></div></div></div>`}
+ if(boss){const hp=100*(1-S.answers.filter(x=>x.correct).length/m.qs.length);h+=`<div class="fr boss gem"><div class="in"><div class="row"><span class="bn">${portrait(m.boss,'ico')}${e(m.boss.nom)}</span><span>${'❤️'.repeat(Math.max(0,S.lives))}${'🖤'.repeat(Math.max(0,m.boss.lives-Math.max(0,S.lives)))}</span></div><div class="bar red" style="margin-top:8px"><i style="width:${hp}%"></i></div><div class="row" style="font:13px Nunito;font-weight:900;margin-top:6px;color:var(--mute)"><span>PV du boss</span><span id="timer"></span></div></div></div>`}
  h+=`<div class="tagq"><span>${e(MODS[modOf(q.n)].nom)} · ${e(court(q.n))}</span><span>${{qcm:'QCM',trous:'Texte à trous',trad:'Traduction'}[typeQ(q)]}</span><span>${'★'.repeat(q.d||1)}</span></div>
  <div class="fr light card gem"><div class="in"><p class="ctx">Question ${S.idx+1} sur ${m.qs.length}</p><h2>${e(q.q)}</h2></div></div>`;
  if(q.t==='mc')h+=`<div class="opts">${q.o.map((o,k)=>{let c='';if(S.answered){c=k===q.a?' ok':k===S.last.given?' ko':' dim'}return `<button class="o${c}" data-opt="${k}" ${S.answered?'disabled':''}><div><kbd>${k+1}</kbd>${e(o)}${S.answered&&k===q.a?ic('coche'):''}</div></button>`}).join('')}</div>`;

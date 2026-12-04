@@ -490,3 +490,11 @@ html:has(body.cv-on){background:#2b2350}
 #app.cv .cv-col .note{color:var(--mute);font-weight:800;text-align:center}
 #app.cv .cv-prof .ach{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 @media (max-width:760px){#app.cv .cv-col .wrap{padding:4px 12px 110px}#app.cv .cgrid{grid-template-columns:repeat(3,1fr);gap:8px}#app.cv .cv-prof .ach{grid-template-columns:repeat(2,1fr)}}
+/* portraits de boss */
+#app.cv .cv-boss .em{font-size:0;animation:cvfl2 4s ease-in-out infinite}
+#app.cv .cv-boss .em .pt{width:220px;height:220px;object-fit:contain;filter:drop-shadow(0 0 26px var(--bc)) drop-shadow(0 10px 12px rgba(0,0,0,.4))}
+#app.cv .bp{object-fit:contain}
+#app.cv .bossl .bp{width:54px;height:54px}
+#app.cv .cv-home .slot .bp{width:70px;height:70px}
+#app.cv .cv-q .boss .bn{display:flex;align-items:center;gap:8px}#app.cv .cv-q .boss .bn .ico{width:44px;height:44px;margin:-8px 0}
+@media (max-width:760px){#app.cv .cv-boss .em .pt{width:160px;height:160px}#app.cv .cv-home .slot .bp{width:44px;height:44px}}

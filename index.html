@@ -306,6 +306,9 @@ button.mini{text-align:left;color:var(--fg);background:var(--panel);cursor:point
 <script src="js/banque-en-plu-perfect.js"></script>
 <script src="js/banque-en-articles.js"></script>
 <script src="js/banque-en-some-any.js"></script>
+<script src="js/banque-en-vie-1.js"></script>
+<script src="js/banque-en-vie-2.js"></script>
+<script src="js/banque-en-vie-3.js"></script>
 <script src="js/banque-fr-homophones.js"></script>
 <script src="js/banque-fr-accords.js"></script>
 <script src="js/banque-fr-pro.js"></script>
@@ -386,7 +389,7 @@ const BOSSES=[
 const qkey=q=>q.k||(q.n+'|'+q.q);
 function vues(){const m={};const now=Date.now();allAnswers().forEach(a=>{if(!a.question||/^Q\d+$|^S\d+$|^Bonus/.test(a.question))return;const t=new Date(a.date+'T12:00').getTime();const v=m[a.question];if(!v||t>v)m[a.question]=t});return m}
 function fresh(seen){const now=Date.now();return q=>{const t=seen[qkey(q)];if(!t)return 1;const j=(now-t)/864e5;return j<2?0.03:j<7?0.2:0.5}}
-function avecGen(pool,nb){const ns=[...new Set(pool.map(q=>q.n))].filter(n=>window.GEN&&GEN[n]);const extra=[];ns.forEach(n=>{const lim=/^ucd-/.test(n)?Math.min(nb,2):nb;for(let i=0;i<lim;i++){try{extra.push(GEN[n]())}catch(_){}}});const keys=new Set(pool.map(qkey));return pool.concat(extra.filter(q=>!keys.has(qkey(q))&&keys.add(qkey(q))))}
+function avecGen(pool,nb){const ns=[...new Set(pool.map(q=>q.n))].filter(n=>window.GEN&&GEN[n]);const extra=[];ns.forEach(n=>{const lim=/^ucd-/.test(n)?Math.min(nb,2):Math.min(nb,5);for(let i=0;i<lim;i++){try{extra.push(GEN[n]())}catch(_){}}});const keys=new Set(pool.map(qkey));return pool.concat(extra.filter(q=>!keys.has(qkey(q))&&keys.add(qkey(q))))}
 function pick(pool,n,weights0){const fr=fresh(vues());const weights=q=>(weights0?weights0(q):1)*fr(q);const p=pool.slice(),out=[];while(out.length<n&&p.length){let tot=p.reduce((a,q)=>a+(weights?weights(q):1),0),r=Math.random()*tot,i=0;for(;i<p.length;i++){r-=weights?weights(p[i]):1;if(r<=0)break}out.push(p.splice(Math.min(i,p.length-1),1)[0])}return out}
 function startMode(m){const st=elo(allAnswers());let pool=BANQUE.filter(q=>inMod(q)&&(!m.dmax||q.d<=m.dmax));
  const ar=arene(globalMmr(st));const dw=q=>ar.diff[q.d-1]+.3;
@@ -551,9 +554,10 @@ function match(){const m=S.m,q=m.qs[S.idx],boss=m.kind==='boss';
  body+=`<p class="keys">Clavier : ${q.t==='mc'?'1 à '+q.o.length+' pour répondre · ':''}Entrée pour valider / passer à la suite · Échap pour abandonner</p>`;
  return head+body}
 
+function regionUnlockOverlay(a,illustration=V8.areneSvg(ARENES.indexOf(a),esc(a.nom))){return `<div class="overlay" style="--arena:${a.acc}"><div class="ov-card pop"><div class="hero ov-hero">${illustration}</div><span class="label" style="color:var(--cyan-text)">Nouvelle région du ${esc(BRAND.worldNameBare)} débloquée</span><h2>${esc(a.nom)}</h2><p class="note">Les questions deviennent plus difficiles. Une nouvelle région du Cortex s’ouvre à toi.</p><button class="go" data-act="closeov">Entrer dans l'arène</button></div></div>`;}
 function results(){const m=S.m,boss=m.kind==='boss',ok=S.answers.filter(a=>a.correct).length,tot=S.answers.length;
  if(m.kind==='quete')return `<div class="card res-h"><span class="label" style="color:var(--gold)">Quête du jour accomplie</span><span class="big">Bien joué !</span></div><div class="card" style="text-align:center"><span class="label">Découverte de mission</span>${S.chestOpen?carteHtml(S.carte,S.carteNeuve):`<button class="chest" data-act="chest"><span class="chest-ic">${V8.coffreGrand()}</span><b>Révéler ma découverte</b></button>`}</div><p class="save">${esc(S.saving||'')}</p><button class="go" data-act="lobby">Retour à l'accueil</button>`;
- const ov=S.showArena?(()=>{const a=arene(globalMmr(elo(allAnswers().concat(S.answers)))),i=ARENES.indexOf(a);return `<div class="overlay" style="--arena:${a.acc}"><div class="ov-card pop"><div class="hero ov-hero">${V8.areneSvg(i,esc(a.nom))}</div><span class="label" style="color:var(--cyan-text)">Nouvelle région du ${esc(BRAND.worldNameBare)} débloquée</span><h2>${esc(a.nom)}</h2><p class="note">Les questions deviennent plus difficiles. Une nouvelle région du Cortex s’ouvre à toi.</p><button class="go" data-act="closeov">Entrer dans l'arène</button></div></div>`})():'';
+ const ov=S.showArena?regionUnlockOverlay(arene(globalMmr(elo(allAnswers().concat(S.answers))))):'';
  const before=S.before,after=elo(allAnswers().concat(S.answers));const gB=globalMmr(before),gA=globalMmr(after);
  const touched=[...new Set(S.answers.map(a=>a.notion))].map(id=>({id,b:(before[id]||{R:100,n:0}),a:after[id]}));
  const title=boss?(S.won?'VICTOIRE':'DÉFAITE'):'Session terminée';const clA=Object.values(after).some(x=>x.n>=3);

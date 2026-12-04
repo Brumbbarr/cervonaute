@@ -407,7 +407,7 @@ async function claimSerie(p){await ouvrirCoffre('serie',String(p),'Série de '+p
 async function ouvrirCoffre(type,ref,titre){S.m={kind:'quete',titre};S.answers=[];S.carte=null;S.chestOpen=false;S.succesNew=[];S.before=elo(allAnswers());S.showArena=false;S.saving='Ouverture du coffre…';S.screen='results';render();
  try{const avant=succesOk();const r=await Data.ouvrir(type,ref);S.carte=r.carte_id;S.carteNeuve=r.neuve;S.exemplaires=r.exemplaires;applyCat(await Data.cartes());S.succesNew=succesOk().filter(x=>!avant.includes(x));S.saving='Carte ajoutée à ta collection ✓'}
  catch(e){S.saving='Impossible d\'ouvrir le coffre : '+(e.message||'réseau indisponible')+'. Réessaie plus tard.'}render()}
-function launchBoss(b){const bm=q=>MODS[b.mod||'en'].test(q.n);let pool=BANQUE.filter(q=>bm(q)&&(!b.notions||b.notions.includes(q.n))&&q.d>=(b.dmin||2));if(pool.length<b.n)pool=BANQUE.filter(q=>bm(q)&&(!b.notions||b.notions.includes(q.n)));
+function launchBoss(b){const bm=b.mod==='tout'?()=>true:q=>MODS[b.mod||'en'].test(q.n);let pool=BANQUE.filter(q=>bm(q)&&(!b.notions||b.notions.includes(q.n))&&q.d>=(b.dmin||2));if(pool.length<b.n)pool=BANQUE.filter(q=>bm(q)&&(!b.notions||b.notions.includes(q.n)));
  begin({kind:'boss',boss:b,titre:'Boss : '+b.nom,qs:pick(avecGen(pool,4),Math.min(b.n,pool.length+8)),lives:b.lives})}
 function startNotion(id){MOD=modOf(id);begin({kind:'mode',titre:'Entraînement : '+NOTIONS_NOMS[id],qs:pick(avecGen(BANQUE.filter(q=>q.n===id),15),10)})}
 // Mélange l'ordre des choix d'un QCM (copie : la banque n'est pas modifiée, la bonne réponse suit)

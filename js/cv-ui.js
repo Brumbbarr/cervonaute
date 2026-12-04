@@ -315,7 +315,7 @@ function profil(){const {a,i,all,st,et}=etat(),s=stats();const r=all.length?Math
   <div class="fr"><div class="in p"><div class="gh"><h3 class="t3">Mes arènes</h3><span class="cnt">${i+1} / 9</span></div>
    <div class="isles">${pre.map((x,k)=>`<div class="${k===i?'cur':k>i?'lock':''}"><img src="${ile(x)}" alt="">${k<=i?e(x.rang):'?'}</div>`).join('')}</div></div></div>
   <div class="fr gem"><div class="in p"><div class="gh"><h3 class="t3">Succès</h3><span class="cnt">${niveaux} / ${total} niveaux</span></div>
-   <div class="ach">${SU.map(x=>`<div class="a ${x.niv?'':'off'}">${x.icn==='*'?bigStar('ico'):ic(x.icn)}<b>${e(x.nom)}</b><span class="lv">${x.niv?'Niveau '+x.niv+(x.niv===x.max?' · max':''):'À débloquer'}</span><span>${e(x.desc)}</span><div class="bar gold"><i style="width:${x.pct}%"></i></div><small>${x.nx?fmt(x.v)+' / '+fmt(x.nx):'Terminé !'}</small></div>`).join('')}</div></div></div>
+   <div class="ach">${SU.map(x=>`<div class="a ${x.niv?'':'off'}">${ic('succes/'+x.id)}<b>${e(x.nom)}</b><span class="lv">${x.niv?'Niveau '+x.niv+(x.niv===x.max?' · max':''):'À débloquer'}</span><span>${e(x.desc)}</span><div class="bar gold"><i style="width:${x.pct}%"></i></div><small>${x.nx?fmt(x.v)+' / '+fmt(x.nx):'Terminé !'}</small></div>`).join('')}</div></div></div>
  </div></div></div>${nav('profil')}`}
 
 // ================================================================ COLLECTION

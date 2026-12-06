@@ -1,4 +1,4 @@
--- Arène Icademie : schéma Supabase. À coller dans SQL Editor > New query > Run.
+-- Cervonaute : schéma Supabase. À coller dans SQL Editor > New query > Run.
 
 create table if not exists public.notions (
   id text primary key,

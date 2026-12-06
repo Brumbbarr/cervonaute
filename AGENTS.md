@@ -34,6 +34,7 @@ Cervonaute est l'application de révision gamifiée de Tom (alternant chez Icade
 - **Ne publier que ses propres fichiers.** Plusieurs agents travaillent dans ce dossier : ne jamais ajouter en bloc (`git add -A`), nommer les fichiers. Faire `git stash; git pull --ff-only; git stash pop` avant de committer. Après un push, vérifier que le site sert la nouvelle version (`js/brand.js`).
 - **Ne pas changer** l'économie (probabilités de coffre, points, bonus d'artefacts) sans validation de Tom.
 - **Questions** : lancer `py -I tools/verif_qcm.py` après tout ajout ou modification (il doit finir sur « 0 avec un indice »).
+- **Design** : la base actuelle est dans `css/cv-tokens.css` (valeurs) et `design/charte.html` (aperçu). Utiliser les jetons `var(--cv-…)`, ne pas coder de couleur en dur ; changer de style = changer les valeurs des jetons. Les directions de novembre (bleu-pétrole, carte ivoire, labo du professeur B) sont abandonnées.
 - **Images** : suivre le skill `charte-visuelle`. Une illustration destinée à s'animer se livre en pièces séparées (voir plus bas).
 - **Accessibilité et téléphone** : interface pensée mobile d'abord ; animations via `CVA`, qui respecte « réduire les animations ».
 - **SQL Supabase** : écrire le script dans `supabase/`, ne jamais l'exécuter soi-même ; Tom le lance dans l'éditeur SQL. Garder RLS activé sur toute table.

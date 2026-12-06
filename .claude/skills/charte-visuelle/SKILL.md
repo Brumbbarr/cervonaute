@@ -16,13 +16,19 @@ Cervonaute ressemble à un jeu mobile premium (l'esprit Clash Royale, sans en co
 - **Pas de texte** dans les images : le texte est ajouté en HTML (traduisible, net à toutes les tailles).
 - **Fonds de cartes simples** ; pas de cadres « MMORPG » surchargés, pas de rayures sur les panneaux, pas de motifs répétés en fond.
 
-## Palette et typographie de l'interface
+## Base de design (source unique)
 
-- Polices : `"Lilita One"` pour les titres et chiffres de jeu, `Nunito` pour le texte.
-- Or des cadres : `--edge` autour de `#c9a35a` / `#cfae5c`. Ruban de rang violet, lettres métalliques.
-- Chaque arène a son thème (`THEMES` dans `js/cv-ui.js`, variables `--a` clair, `--b` moyen, `--c` foncé) : les panneaux et rubans prennent la couleur de l'arène. Réutiliser ces variables plutôt que d'inventer des teintes.
-- Raretés (`CV_RARETES` dans `js/cv-artefacts.js`) : commune `#b8bcc6`, peu commune `#5fd38a`, rare `#5b9cff`, épique `#c07bff`, légendaire `#ffcf5a`, mythique `#ff8fd8`. Toute lueur ou particule de rareté utilise ces couleurs (`CVA.couleur(rarete)`).
-- Réponses : vert `#1f8a4c`, rouge `#c63c3c` (voir AGENTS.md, retours visuels).
+- **`css/cv-tokens.css`** contient toutes les valeurs de l'interface actuelle (relevé de la v5.9) : polices, or, contour, panneaux, gemmes, vert d'action, carte de question, réponses, raretés, rayons, ombres, durées, et les couleurs des 9 arènes (`data-cv-arene="1…9"`). Rien n'est figé : pour changer de style, on change ces valeurs, pas les noms. Ne jamais coder une couleur en dur dans un nouveau fichier : utiliser `var(--cv-…)`.
+- **`design/charte.html`** affiche toute la base (couleurs, typographie, boutons, question, raretés, arènes, icônes) à partir des jetons. La regarder avant de concevoir quoi que ce soit, et la mettre à jour quand un jeton est ajouté.
+- En résumé : panneaux émaillés à la couleur de l'arène, cadres et titres dorés (`Lilita One`), liseré brun sombre, gemmes bleu glacier aux angles, boutons en relief (or pour l'action principale, vert pour combattre/valider), texte `Nunito` gras, légendes violet doux. Pendant une question : carte crème et réponses lavande.
+- Les documents de novembre (fond bleu-pétrole, carte ivoire, Cortex « labo du professeur B ») décrivent une direction abandonnée : ne pas s'en inspirer.
+- État : `css/cv.css` n'utilise pas encore ces jetons (il a ses propres valeurs, identiques). La bascule se fera sur la page de test après accord de Tom.
+
+## Style des images actuel
+
+- Esprit jeu mobile premium, lumineux : icônes peintes en relief (coffre, flamme, gemme, parchemin, cible) avec or, émail et reflets francs ; îles d'arène en diorama flottant ; ciel nuageux en fond.
+- Couleurs saturées et chaudes, lumière de jour, contours nets sans trait noir.
+- Un objet doit se lire à 48 px sur un panneau bleu ou violet : silhouette claire, contraste fort avec le panneau.
 
 ## Formats et fichiers
 

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contenants de découverte — 4 pistes</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/cv-tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--cv-font-texte);font-weight:var(--cv-poids-texte);color:#fff;background:var(--cv-fond-page) url(../assets/arenes/web/04-bastion-pc.webp) center/cover fixed}
+main{max-width:1180px;margin:0 auto;padding:24px 14px 80px;display:grid;gap:22px}
+h1,h2{font-family:var(--cv-font-titre);font-weight:400;margin:0}
+.or{background:var(--cv-or-texte);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(var(--cv-ombre-titre))}
+h1{font-size:34px}h2{font-size:24px}
+.pastille{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:10px;background:var(--cv-etiquette);font-size:13px}
+.fr{position:relative;border-radius:var(--cv-rayon-l);padding:var(--cv-cadre);background:var(--cv-or);box-shadow:var(--cv-ombre-panneau)}
+.fr>.in{border-radius:19px;background:var(--cv-panneau);box-shadow:inset 0 0 0 1.5px rgba(255,230,160,.35);padding:16px 18px}
+.gem:before,.gem:after{content:"";position:absolute;width:14px;height:14px;top:-5px;transform:rotate(45deg);background:var(--cv-gemme);border:2px solid var(--cv-gemme-bord);box-shadow:0 0 8px var(--cv-gemme-lueur);z-index:3}.gem:before{left:-5px}.gem:after{right:-5px}
+.etats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.etat{border-radius:var(--cv-rayon-m);background:var(--cv-case);box-shadow:var(--cv-ombre-case);padding:8px;text-align:center;font-size:13px}
+.etat .scene{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.etat .scene:before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,var(--halo,transparent) 0,transparent 65%);transition:background .3s}
+.etat img{position:relative;width:100%;height:100%;object-fit:contain}
+.manque{color:var(--cv-texte-doux);font-size:12px}
+.petit{display:flex;gap:14px;align-items:center;margin-top:12px;flex-wrap:wrap;font-size:12px;color:var(--cv-texte-doux)}
+.slot{width:84px;height:84px;border-radius:16px;padding:3px;background:var(--cv-or);box-shadow:0 0 0 2px var(--cv-contour)}
+.slot>div{height:100%;border-radius:13px;background:var(--cv-panneau);display:grid;place-items:center}
+.slot img{width:60px;height:60px;object-fit:contain}
+.choix{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.choix button{border:0;border-radius:10px;padding:7px 12px;font:inherit;font-weight:900;cursor:pointer;background:var(--cv-etiquette);color:#fff}
+.choix button.on{background:var(--cv-or-2);color:#3b2208}
+.ref{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:12px;color:var(--cv-texte-doux)}
+.ref img{width:56px;height:56px;object-fit:contain}
+</style></head><body>
+<main>
+ <header><h1 class="or">Contenants de découverte</h1>
+  <div class="pastille">4 pistes × 3 états, dessinées par Codex dans le style actuel. Choisis la couleur de rareté pour voir la lueur.</div>
+  <div class="choix" id="rar"></div>
+  <div class="ref">Coffres actuels (génériques, à remplacer) : <img src="../assets/ui/web/coffre-jour.webp"><img src="../assets/ui/web/coffre-serie.webp"><img src="../assets/ui/web/coffre-boss.webp"></div></header>
+ <div id="pistes" style="display:grid;gap:22px"></div>
+</main>
+<script>
+const P=[['a-capsule','A · Capsule céleste','Globe de verre serti d\'or et d\'émail ; une brume lumineuse tourbillonne dedans, le haut se dévisse.'],
+ ['b-geode','B · Géode-cortex','Pierre aux plis de cerveau, sillons d\'or ; elle se fend en deux sur un cœur de cristal.'],
+ ['c-sacoche','C · Sacoche d\'explorateur','Cuir orné d\'or, grand sceau en spirale ; les rabats se déplient.'],
+ ['d-nautile','D · Coque nautile','Coquille spirale en nacre et or ; les chambres s\'illuminent et la coque se déroule.']];
+const E=[['ferme','Fermé'],['entrouvert','Entrouvert'],['ouvert','Ouvert']];
+const R=[['','Sans lueur'],['commune','Commune'],['rare','Rare'],['epique','Épique'],['legendaire','Légendaire'],['mythique','Mythique']];
+document.getElementById('pistes').innerHTML=P.map(([f,t,d])=>`<section class="fr gem"><div class="in"><h2 class="or">${t}</h2><div class="pastille" style="margin-top:6px">${d}</div>
+ <div class="etats">${E.map(([e,l])=>`<div class="etat"><div class="scene"><img src="contenants/${f}-${e}.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'manque',textContent:'pas encore livré'}))"></div>${l}</div>`).join('')}</div>
+ <div class="petit"><div class="slot"><div><img src="contenants/${f}-ferme.png" alt="" onerror="this.style.display='none'"></div></div>Taille réelle dans le dock de l'accueil</div></div></section>`).join('');
+const rar=document.getElementById('rar');
+rar.innerHTML=R.map(([k,l],i)=>`<button data-r="${k}" class="${i?'':'on'}">${l}</button>`).join('');
+rar.onclick=e=>{const b=e.target.closest('button');if(!b)return;rar.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+ document.documentElement.style.setProperty('--halo',b.dataset.r?`var(--cv-r-${b.dataset.r.replace('_','-')})`:'transparent')};
+</script>
+</body></html>

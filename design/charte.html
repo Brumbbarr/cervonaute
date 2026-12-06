@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charte Cervonaute — base de design actuelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/cv-tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--cv-font-texte);font-weight:var(--cv-poids-texte);color:var(--cv-texte);background:var(--cv-fond-page) url(../assets/arenes/web/04-bastion-pc.webp) center/cover fixed}
+main{max-width:1180px;margin:0 auto;padding:28px 18px 80px;display:grid;gap:26px}
+h1,h2,h3{font-family:var(--cv-font-titre);font-weight:400;margin:0}
+.titre-or{background:var(--cv-or-texte);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(var(--cv-ombre-titre))}
+h1{font-size:var(--cv-t-xxl)}h2{font-size:var(--cv-t-xl);margin-bottom:12px}
+p.note{margin:4px 0 0;color:var(--cv-texte-doux);font-size:var(--cv-t-s)}
+header p.note{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:10px;background:var(--cv-etiquette);color:#fff}
+/* Panneau émaillé avec cadre doré et gemmes */
+.fr{position:relative;border-radius:var(--cv-rayon-l);padding:var(--cv-cadre);background:var(--cv-or);box-shadow:var(--cv-ombre-panneau)}
+.fr>.in{border-radius:calc(var(--cv-rayon-l) - var(--cv-cadre));background:var(--cv-panneau);box-shadow:inset 0 0 0 1.5px rgba(255,230,160,.35),inset 0 -10px 22px rgba(0,0,0,.25);padding:18px 20px}
+.gem:before,.gem:after{content:"";position:absolute;width:14px;height:14px;top:-5px;transform:rotate(45deg);background:var(--cv-gemme);border:2px solid var(--cv-gemme-bord);box-shadow:0 0 8px var(--cv-gemme-lueur);z-index:3}
+.gem:before{left:-5px}.gem:after{right:-5px}
+.grille{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.case{border-radius:var(--cv-rayon-m);background:var(--cv-case);box-shadow:var(--cv-ombre-case);padding:10px;font-size:var(--cv-t-s)}
+.nuance{height:54px;border-radius:var(--cv-rayon-s);margin-bottom:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+code{font-size:11px;color:var(--cv-texte-doux);word-break:break-all}
+/* Boutons */
+.btn{display:inline-block;padding:4px;border-radius:20px;background:var(--cv-or);box-shadow:var(--cv-ombre-bouton);border:0;cursor:pointer}
+.btn>span{display:block;padding:10px 26px;border-radius:16px;font:22px var(--cv-font-titre);color:#6a3a00;background:radial-gradient(120% 90% at 50% 0%,#fff7cf,transparent 60%),linear-gradient(#ffe16f,#f8b631 55%,#e88a14)}
+.btn.vert{background:var(--cv-vert);box-shadow:0 0 0 2px var(--cv-vert-contour),0 7px 0 var(--cv-vert-tranche),0 14px 26px rgba(30,80,10,.4)}
+.btn.vert>span{color:#fff;background:radial-gradient(120% 90% at 50% 0%,#e9ffd6,transparent 60%),linear-gradient(#93e05c,#4caf2a 55%,#33861b);text-shadow:0 2px 0 rgba(0,60,0,.5)}
+.rangee{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+/* Question */
+.carte-q{border-radius:var(--cv-rayon-l);padding:3px;background:var(--cv-or);box-shadow:var(--cv-ombre-panneau);position:relative}
+.carte-q>div{border-radius:19px;background:var(--cv-carte-question);padding:22px;text-align:center}
+.carte-q small{color:var(--cv-carte-question-contexte);font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:var(--cv-t-s)}
+.carte-q h3{color:var(--cv-carte-question-texte);font-size:26px;margin-top:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.o{border-radius:18px;padding:3px;background:var(--cv-option-cadre);box-shadow:0 5px 0 var(--cv-option-tranche),0 10px 18px rgba(30,10,60,.35)}
+.o>div{border-radius:15px;padding:13px 16px;background:var(--cv-option);color:var(--cv-option-texte);font:20px var(--cv-font-titre);display:flex;gap:12px;align-items:center}
+.o kbd{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#e3d9ff;color:var(--cv-option-tranche);font:15px var(--cv-font-titre)}
+.o.ok{background:var(--cv-prog-ok)}.o.ok>div{background:var(--cv-ok-fond);color:var(--cv-ok)}
+.o.ko{background:var(--cv-prog-ko)}.o.ko>div{background:var(--cv-ko-fond);color:var(--cv-ko)}
+.prog{display:flex;gap:6px;margin-bottom:14px}.prog i{flex:1;height:12px;border-radius:7px;background:var(--cv-piste)}
+.prog i.ok{background:var(--cv-prog-ok)}.prog i.ko{background:var(--cv-prog-ko)}.prog i.cur{background:var(--cv-prog-cur)}
+.tag{display:inline-block;padding:5px 11px;border-radius:10px;background:var(--cv-etiquette);font-weight:900;font-size:var(--cv-t-s);margin:0 4px 10px 0}
+/* Raretés */
+.rar{text-align:center}.rar .halo{width:110px;height:110px;margin:0 auto;border-radius:50%;display:grid;place-items:center}
+.rar img{width:86px;height:86px;object-fit:contain}
+/* Arènes */
+.arene{border-radius:var(--cv-rayon-m);overflow:hidden;padding:0}
+.arene img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.arene .bande{display:flex;height:12px}.arene .bande i{flex:1}
+.arene b{display:block;padding:6px 8px;font-size:12px}
+.icones img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 6px}
+.icones .case{text-align:center}
+ul{margin:6px 0 0;padding-left:20px;line-height:1.55}
+.typo>div{margin:10px 0}
+</style></head><body>
+<main>
+ <header><h1 class="titre-or">Charte Cervonaute</h1>
+  <p class="note">Base de design relevée sur l'appli v5.9 (décembre 2026). Toutes les valeurs viennent de <code>css/cv-tokens.css</code> : modifier ce fichier modifie cette page.</p></header>
+
+ <section class="fr gem"><div class="in">
+  <h2 class="titre-or">Esprit</h2>
+  <ul>
+   <li>Jeu mobile lumineux et chaleureux : ciel d'arène en fond, îles peintes en diorama, panneaux émaillés à cadre doré, gemmes bleu glacier aux angles.</li>
+   <li>L'or est réservé à ce qui compte : cadres, bouton principal, titres, récompenses. Le vert sert à l'action décisive (combattre, valider).</li>
+   <li>Les panneaux prennent la couleur de l'arène où se trouve le joueur : l'appli change d'ambiance en progressant.</li>
+   <li>Pendant une question, tout se calme : carte crème, réponses lavande, rien qui distrait.</li>
+   <li>Images peintes, rendu 3D doux, vue de trois quarts, jamais sombres, sans texte ni visage humain.</li>
+  </ul></div></section>
+
+ <section class="fr gem"><div class="in">
+  <h2 class="titre-or">Couleurs</h2>
+  <div class="grille" id="couleurs"></div></div></section>
+
+ <section class="fr gem"><div class="in typo">
+  <h2 class="titre-or">Typographie</h2>
+  <div><h1 class="titre-or" style="font-size:var(--cv-t-xxl)">Gardien</h1><code>Lilita One · titres, rangs, chiffres, boutons — dorée sur panneau</code></div>
+  <div><h3 style="font-size:var(--cv-t-l)">Quêtes du jour</h3><code>Lilita One blanche · titres de panneau</code></div>
+  <div style="font-weight:900;font-size:var(--cv-t-m)">Répondre à 20 questions <span style="color:var(--cv-texte-doux);font-size:var(--cv-t-s)">· 5 minutes</span></div><code>Nunito 900 / légende Nunito 800 en violet doux</code>
+ </div></section>
+
+ <section class="fr gem"><div class="in">
+  <h2 class="titre-or">Boutons et cases</h2>
+  <div class="rangee"><button class="btn"><span>Jouer</span></button><button class="btn vert"><span>⚔️ Combattre</span></button><button class="btn"><span style="font-size:16px">Ouvrir le Hall</span></button></div>
+  <div class="grille" style="margin-top:22px"><div class="case">Case de panneau : quête, défi, statistique</div><div class="case" style="background:linear-gradient(180deg,rgba(120,230,120,.22),rgba(60,160,80,.1))">Case réussie</div></div>
+ </div></section>
+
+ <section class="fr gem"><div class="in">
+  <h2 class="titre-or">Question</h2>
+  <div class="prog"><i class="ok"></i><i class="ok"></i><i class="ko"></i><i class="cur"></i><i></i><i></i><i></i><i></i></div>
+  <span class="tag">Anglais · Futur : will / going to</span><span class="tag">QCM</span><span class="tag">★★</span>
+  <div class="carte-q"><div><small>Question 4 sur 15</small><h3>I ___ the director on Friday at 3 pm.</h3></div></div>
+  <div class="opts"><div class="o ok"><div><kbd>1</kbd>am meeting</div></div><div class="o ko"><div><kbd>2</kbd>will meet</div></div><div class="o"><div><kbd>3</kbd>met</div></div><div class="o"><div><kbd>4</kbd>meet</div></div></div>
+ </div></section>
+
+ <section class="fr gem"><div class="in">
+  <h2 class="titre-or">Raretés</h2>
+  <div class="grille" id="raretes"></div></div></section>
+
+ <section class="fr gem"><div class="in">
+  <h2 class="titre-or">Les 9 arènes</h2>
+  <p class="note">Bande : couleurs des panneaux (clair, moyen, foncé) dans cette arène.</p>
+  <div class="grille" id="arenes" style="margin-top:12px"></div></div></section>
+
+ <section class="fr gem"><div class="in">
+  <h2 class="titre-or">Icônes peintes</h2>
+  <div class="grille icones" id="icones"></div></div></section>
+</main>
+<script>
+const v=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COUL=[['--cv-or','Or (cadres, boutons)'],['--cv-contour','Contour sombre'],['--cv-panneau','Panneau (arène courante)'],['--cv-case','Case de panneau'],['--cv-texte-doux','Texte doux'],['--cv-fond-page','Fond de page'],['--cv-piste','Fond de barre'],['--cv-gemme','Gemme d\'angle'],['--cv-vert','Action verte'],['--cv-carte-question','Carte de question'],['--cv-option','Réponse'],['--cv-ok','Bonne réponse'],['--cv-ko','Mauvaise réponse']];
+document.getElementById('couleurs').innerHTML=COUL.map(([n,l])=>`<div class="case"><div class="nuance" style="background:var(${n})"></div><b>${l}</b><br><code>${n}</code></div>`).join('');
+const RAR=[['commune','Commune','coquille-inverse'],['peu-commune','Peu commune','graine-de-brume'],['rare','Rare','verre-de-faille'],['epique','Épique','vesperite'],['legendaire','Légendaire','cle-des-seuils'],['mythique','Mythique','nacre-de-nuit']];
+document.getElementById('raretes').innerHTML=RAR.map(([k,l,s])=>`<div class="case rar"><div class="halo" style="background:radial-gradient(circle,var(--cv-r-${k}) 0,transparent 66%)"><img src="../assets/cartes/v2/web/${s}.webp" alt=""></div><b style="color:var(--cv-r-${k})">${l}</b><br><code>--cv-r-${k}</code></div>`).join('');
+const AR=[['01-clairiere','Clairière des Premiers Pas','Apprenti'],['02-village','Village des Moulins','Éclaireur'],['03-gorges','Gorges du Torrent','Aventurier'],['04-bastion','Bastion des Sommets','Gardien'],['05-temple','Temple de Cristal','Érudit'],['06-iles','Îles Flottantes','Voyageur céleste'],['07-citadelle','Citadelle d\'Aurore','Maître'],['08-observatoire','Observatoire Céleste','Astronome'],['09-sanctuaire','Sanctuaire Cosmique','Cervonaute']];
+document.getElementById('arenes').innerHTML=AR.map(([f,n,r],i)=>`<div class="case arene" data-cv-arene="${i+1}"><img src="../assets/arenes/web/${f}-ile.webp" alt=""><div class="bande"><i style="background:var(--cv-panneau-1)"></i><i style="background:var(--cv-panneau-2)"></i><i style="background:var(--cv-panneau-3)"></i></div><b>${i+1}. ${n}<br><span style="color:var(--cv-texte-doux)">${r}</span></b></div>`).join('');
+const IC=['coffre-jour','coffre-serie','coffre-boss','coffre-vide','flamme','gemme','piece-etoile','quete-cible','quete-lecon','quete-session','carte-parcours','coche','boss'];
+document.getElementById('icones').innerHTML=IC.map(n=>`<div class="case"><img src="../assets/ui/web/${n}.webp" alt=""><code>${n}</code></div>`).join('');
+</script>
+</body></html>

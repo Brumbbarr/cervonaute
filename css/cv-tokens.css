@@ -1,0 +1,75 @@
+/* Cervonaute — base de design (« jetons »). Relevé du style réellement affiché en v5.9, décembre 2026.
+   Pour changer de style : modifier les valeurs ICI. Les noms restent, les valeurs changent.
+   Page de contrôle : design/charte.html (affiche tout ce qui est défini ici).
+   État : pas encore branché dans l'appli. css/cv.css garde ses propres valeurs (body.cv-on) ;
+   le passage de cv.css sur ces jetons se fera d'abord sur la page de test, après accord de Tom. */
+:root{
+ /* ---------- Typographie ---------- */
+ --cv-font-titre:"Lilita One",Nunito,system-ui,sans-serif;  /* titres, chiffres, boutons, rangs */
+ --cv-font-texte:Nunito,system-ui,sans-serif;              /* texte courant, toujours en gras 800-900 */
+ --cv-poids-texte:800;
+ --cv-poids-fort:900;
+ --cv-t-xs:11px; --cv-t-s:13px; --cv-t-m:15px; --cv-t-l:18px; --cv-t-xl:24px; --cv-t-xxl:40px;
+
+ /* ---------- Or : cadres, boutons principaux, titres ---------- */
+ --cv-or-1:#fff3c4; --cv-or-2:#f3c45a; --cv-or-3:#c98a26; --cv-or-4:#7a4a10;
+ --cv-or:linear-gradient(180deg,var(--cv-or-1) 0%,var(--cv-or-2) 35%,var(--cv-or-3) 70%,var(--cv-or-4) 100%);
+ --cv-or-texte:linear-gradient(180deg,#fffbe6 10%,#ffe28a 45%,#f1a92e 75%,#fff0b8); /* titres dorés (background-clip:text) */
+ --cv-contour:#3b2208;          /* liseré sombre autour de tout cadre doré */
+ --cv-tranche:#8a4c0c;          /* épaisseur sous les boutons dorés (effet relief) */
+
+ /* ---------- Panneaux émaillés (prennent la couleur de l'arène) ---------- */
+ --cv-panneau-1:#3d6fa8; --cv-panneau-2:#2b4f7c; --cv-panneau-3:#1a3150;  /* valeurs de l'arène courante, réécrites par le JS */
+ --cv-panneau:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.14),transparent 60%),linear-gradient(180deg,var(--cv-panneau-1),var(--cv-panneau-2) 55%,var(--cv-panneau-3));
+ --cv-case:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04)); /* ligne / case à l'intérieur d'un panneau */
+ --cv-texte:#fff;
+ --cv-texte-doux:#d6cdf5;       /* sous-titres, légendes */
+ --cv-fond-page:#2b2350;        /* derrière le décor d'arène */
+ --cv-piste:#1d1538;            /* fond des barres de progression */
+
+ /* ---------- Gemmes d'angle ---------- */
+ --cv-gemme:linear-gradient(135deg,#bff6ff,#38b6e8 55%,#16608c);
+ --cv-gemme-bord:#fff1bf;
+ --cv-gemme-lueur:rgba(120,220,255,.8);
+
+ /* ---------- Actions ---------- */
+ --cv-vert:linear-gradient(#e6ffcf,#7fd14e 40%,#2f7f1d);  /* combattre, valider */
+ --cv-vert-contour:#1d3d0c; --cv-vert-tranche:#22560f;
+
+ /* ---------- Questions ---------- */
+ --cv-carte-question:linear-gradient(180deg,#fffaf0,#f6e9cc); /* carte crème de l'énoncé */
+ --cv-carte-question-texte:#2d1c05; --cv-carte-question-contexte:#8a6a2a;
+ --cv-option:linear-gradient(#fff,#efe8ff);                     /* bouton de réponse lavande */
+ --cv-option-cadre:linear-gradient(#e9dcff,#9a86d6); --cv-option-tranche:#4b3a8f; --cv-option-texte:#2b2350;
+ --cv-etiquette:rgba(34,26,68,.75);                             /* pastilles « QCM », « Anglais · … » */
+ --cv-prog-ok:linear-gradient(#b4ff8c,#3cbb4a); --cv-prog-ko:linear-gradient(#ffb0a8,#e2474f); --cv-prog-cur:linear-gradient(#fff2a8,#f09a1e);
+ --cv-ok:#1f8a4c; --cv-ok-fond:#e3f6ea;
+ --cv-ko:#c63c3c; --cv-ko-fond:#fdeaea;
+
+ /* ---------- Raretés (artefacts, coffres, lueurs) ---------- */
+ --cv-r-commune:#b8bcc6; --cv-r-peu-commune:#5fd38a; --cv-r-rare:#5b9cff;
+ --cv-r-epique:#c07bff; --cv-r-legendaire:#ffcf5a; --cv-r-mythique:#ff8fd8;
+
+ /* ---------- Formes ---------- */
+ --cv-rayon-s:9px; --cv-rayon-m:14px; --cv-rayon-l:22px; --cv-rayon-xl:26px;
+ --cv-cadre:3px;                /* épaisseur de l'or autour d'un panneau */
+ --cv-ombre-panneau:0 0 0 2px var(--cv-contour),0 16px 34px rgba(40,15,80,.4);
+ --cv-ombre-bouton:0 0 0 2px var(--cv-contour),0 7px 0 var(--cv-tranche),0 14px 26px rgba(120,60,0,.4);
+ --cv-ombre-case:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.2);
+ --cv-ombre-titre:0 2px 0 rgba(26,49,80,.9);
+
+ /* ---------- Mouvement (repris par js/cv-anim.js) ---------- */
+ --cv-duree-rapide:.15s; --cv-duree:.3s; --cv-duree-spectacle:.9s;
+ --cv-courbe:cubic-bezier(.22,1,.36,1); --cv-courbe-rebond:cubic-bezier(.34,1.56,.64,1);
+}
+
+/* Couleurs des 9 arènes (panneaux, rubans). Ordre : clair, moyen, foncé. Source actuelle : THEMES dans js/cv-ui.js. */
+[data-cv-arene="1"]{--cv-panneau-1:#3f7a3a;--cv-panneau-2:#2c5a2a;--cv-panneau-3:#1b3a1c}
+[data-cv-arene="2"]{--cv-panneau-1:#9a5a2a;--cv-panneau-2:#6e3e1c;--cv-panneau-3:#432410}
+[data-cv-arene="3"]{--cv-panneau-1:#1f7f86;--cv-panneau-2:#155c63;--cv-panneau-3:#0c3a40}
+[data-cv-arene="4"]{--cv-panneau-1:#3d6fa8;--cv-panneau-2:#2b4f7c;--cv-panneau-3:#1a3150}
+[data-cv-arene="5"]{--cv-panneau-1:#4b3a8f;--cv-panneau-2:#33275f;--cv-panneau-3:#221a44}
+[data-cv-arene="6"]{--cv-panneau-1:#2f86c4;--cv-panneau-2:#1f5f93;--cv-panneau-3:#123d63}
+[data-cv-arene="7"]{--cv-panneau-1:#b0586e;--cv-panneau-2:#7e3a4e;--cv-panneau-3:#4e2232}
+[data-cv-arene="8"]{--cv-panneau-1:#3a3d9a;--cv-panneau-2:#262873;--cv-panneau-3:#161848}
+[data-cv-arene="9"]{--cv-panneau-1:#5a2a8a;--cv-panneau-2:#3b1a62;--cv-panneau-3:#220d3d}

@@ -577,7 +577,7 @@ html:has(body.cv-on){background:#2b2350}
 
 /* petites fenêtres Série / Quête du jour */
 #app.cv .ov.pop .in{position:relative;min-width:min(340px,86vw)}
-#app.cv .ov.pop img.pop-coffre{width:190px;height:auto;object-fit:contain;margin:16px auto 6px;transform-origin:50% 100%;animation:cvsaut 2.4s ease-in-out infinite}
+#app.cv .ov.pop img.pop-coffre{width:190px;height:auto;object-fit:contain;margin:16px auto 6px;transform-origin:50% 100%;filter:drop-shadow(0 12px 8px rgba(0,0,0,.6)) drop-shadow(0 3px 3px rgba(0,0,0,.4));animation:cvsaut 2.4s ease-in-out infinite}
 @keyframes cvsaut{0%,62%,100%{transform:translateY(0) scale(1,1)}68%{transform:translateY(0) scale(1.08,.9)}76%{transform:translateY(-16px) scale(.95,1.06)}84%{transform:translateY(0) scale(1.05,.94)}90%{transform:translateY(-5px) scale(1,1)}95%{transform:translateY(0) scale(1,1)}}
 @media (prefers-reduced-motion:reduce){#app.cv .ov.pop img.pop-coffre{animation:none}}
 #app.cv .pop-x{position:absolute;top:8px;right:10px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer}

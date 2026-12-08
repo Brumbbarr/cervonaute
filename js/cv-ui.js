@@ -117,7 +117,7 @@ function accueil(){const E=etat(),{a,i,nx,et,seuil,bossOk,pct,all}=E,s=stats(),q
  <span class="sp" style="left:36%;top:40%"></span><span class="sp" style="left:63%;top:33%;animation-delay:-1.5s"></span><span class="sp" style="left:58%;top:70%;animation-delay:-3s"></span>
  <div class="side l fr gem"><div class="in">
   <div class="hd"><h3 class="t3">Quêtes du jour</h3><span class="cnt">${[qOk,today>=OBJECTIF,lu].filter(Boolean).length} / 3</span></div>
-  <button class="q ${qOk?'done':''}" ${qClaim?'data-act="claim"':`data-notion="${e(q.id)}"`}>${ic(qOk?'coche':'quete-cible')}<span class="t">${qClaim?'Quête réussie : ouvre ton coffre !':'6 bonnes réponses en '+e(court(q.id))}<div class="bar"><i style="width:${100*q.done/q.goal}%"></i></div></span><span class="rw">${ic('coffre-jour')}</span></button>
+  <button class="q ${qOk?'done':''}" ${qClaim?'data-act="claim"':`data-notion="${e(q.id)}"`}>${ic(qOk?'coche':'quete-cible')}<span class="t">${qClaim?'Quête réussie : ouvre ton coffre !':'6 bonnes réponses en '+e(court(q.id))}<div class="bar"><i style="width:${100*q.done/q.goal}%"></i></div></span></button>
   <button class="q ${today>=OBJECTIF?'done':''}" data-mode="warm">${ic(today>=OBJECTIF?'coche':'quete-session')}<span class="t">Répondre à ${OBJECTIF} questions<div class="bar"><i style="width:${Math.min(100,100*today/OBJECTIF)}%"></i></div></span><span class="rw">${Math.min(today,OBJECTIF)}/${OBJECTIF}</span></button>
   ${LECONS[q.id]?`<button class="q ${lu?'done':''}" data-lecon="${e(q.id)}" data-from="lobby">${ic(lu?'coche':'quete-lecon')}<span class="t">Lire la leçon : ${e(court(q.id))}<small>${lu?'Lue':'5 minutes'}</small></span></button>`:''}
  </div></div>
@@ -128,11 +128,11 @@ function accueil(){const E=etat(),{a,i,nx,et,seuil,bossOk,pct,all}=E,s=stats(),q
   <button class="q" data-act="progres">${ic('quete-cible')}<span class="t">${r7==null?'Pas encore de réponses cette semaine':r7+' % de réussite sur 7 jours'}<small>Voir mes progrès</small></span></button>
  </div></div>
  <div class="dock">
-  <button class="slot ${qClaim?'ready':''}" ${qClaim?'data-act="claim"':`data-notion="${e(q.id)}"`}><div class="fr"><div class="in">${ic('coffre-jour')}<b>Coffre du jour</b><span>${q.claimed?'Déjà ouvert':qClaim?'Prêt à ouvrir !':q.done+' / '+q.goal}</span></div></div></button>
-  <button class="slot ${palier?'ready':''}" ${palier?`data-act="serie" data-palier="${palier}"`:'data-act="profil"'}><div class="fr"><div class="in">${ic('coffre-serie')}<b>Coffre série</b><span>${palier?'Prêt à ouvrir !':prochain?'À '+prochain+' jours':'Tout ouvert'}</span></div></div></button>
+  <button class="slot ${qClaim?'ready':''}" ${qClaim?'data-act="claim"':`data-notion="${e(q.id)}"`}><div class="fr"><div class="in">${ic('quete-cible')}<b>Quête du jour</b><span>${q.claimed?'Déjà ouvert':qClaim?'Prêt à ouvrir !':q.done+' / '+q.goal}</span></div></div></button>
+  <button class="slot ${palier?'ready':''}" ${palier?`data-act="serie" data-palier="${palier}"`:'data-act="profil"'}><div class="fr"><div class="in">${ic('flamme')}<b>Série</b><span>${palier?'Prêt à ouvrir !':prochain?'À '+prochain+' jours':'Tout ouvert'}</span></div></div></button>
   <button class="play" data-mode="ranked"><div class="in2"><b>Jouer</b><small>${e(MODS[MOD].nom)} · Exploration</small></div></button>
   <button class="slot ${ba&&bossOk?'ready':''}" ${ba?(bossOk?`data-boss="${ba.id}"`:'data-act="parcours"'):'data-act="parcours"'}><div class="fr"><div class="in">${ba?portrait(ba,'ico'):ic('boss')}<b>Boss d'arène</b><span>${!ba?'Sommet':victoires(ba.id)?'Vaincu':'Épreuve'}</span></div></div></button>
-  <button class="slot" ${fin?`data-boss="${fin.id}"`:'data-act="jouer"'}><div class="fr"><div class="in">${fin?portrait(fin,'ico'):ic('coffre-boss')}<b>Boss final</b><span>${e(MODS[MOD].nom)}</span></div></div></button>
+  <button class="slot" ${fin?`data-boss="${fin.id}"`:'data-act="jouer"'}><div class="fr"><div class="in">${fin?portrait(fin,'ico'):ic('boss')}<b>Boss final</b><span>${e(MODS[MOD].nom)}</span></div></div></button>
  </div></div>${nav('lobby')}`}
 
 // ================================================================ PARCOURS
@@ -296,7 +296,7 @@ function succes(){const s=stats(),{st,i}=etat();const et=totalEtoiles(st);
   ['lecons','quete-lecon','Studieux','Leçons lues',LUS.length,[1,5,10,20,35,51]],
   ['en','quete-cible','Polyglotte','Bonnes réponses en anglais',X.ok('en'),[25,100,250,500,1000,2500,5000,10000]],
   ['fr','quete-lecon','Plume d\'or','Bonnes réponses en français',X.ok('fr'),[25,100,250,500,1000,2500,5000]],
-  ['ucd','coffre-jour','Négociateur','Bonnes réponses en commerce',X.ok('ucd'),[25,100,250,500,1000,2500,5000]],
+  ['ucd','quete-lecon','Négociateur','Bonnes réponses en commerce',X.ok('ucd'),[25,100,250,500,1000,2500,5000]],
   ['eu','carte-parcours','Citoyen du monde','Bonnes réponses en Europe et interculturel',X.ok('eu')+X.ok('a3'),[10,50,150,300,600,1200]],
   ['trad','quete-session','Traducteur','Traductions réussies',X.type('trad'),[5,25,75,150,300,600,1200]],
   ['trous','quete-lecon','Mot juste','Textes à trous réussis',X.type('trous'),[10,50,150,300,600,1200,2500]],
@@ -304,15 +304,15 @@ function succes(){const s=stats(),{st,i}=etat();const et=totalEtoiles(st);
   ['journee','quete-cible','Grosse journée','Bonnes réponses en une seule journée',X.maxJour,[20,50,100,150,250,400]],
   ['precis','coche','Tireur d\'élite','Sessions à 90 % ou plus (10 questions ou plus)',X.precis,[1,5,15,30,60,100,200]],
   ['marathon','carte-parcours','Marathonien','Sessions de 30 questions ou plus',X.marathon,[1,3,10,25,50,100]],
-  ['quetes','coffre-jour','Fidèle au poste','Quêtes du jour réussies',X.quetes,[1,5,15,30,60,100,200,365]],
+  ['quetes','quete-cible','Fidèle au poste','Quêtes du jour réussies',X.quetes,[1,5,15,30,60,100,200,365]],
   ['maitre','*','Maître des notions','Notions à 3 étoiles',X.n3,[1,3,5,10,20,30,40,maxEtoiles()/3]],
   ['curieux','quete-session','Touche-à-tout','Notions évaluées (3 réponses ou plus)',X.evaluees,[3,10,20,30,40,Object.keys(NOTIONS_NOMS).length]],
   ['chap','boss','Conquérant de chapitres','Boss de chapitre différents vaincus',X.chap,[1,3,6,10,15]],
-  ['finals','coffre-boss','Fléau des boss','Boss finaux de matière vaincus',X.finals,[1,2,3,4,5]],
+  ['finals','boss','Fléau des boss','Boss finaux de matière vaincus',X.finals,[1,2,3,4,5]],
   ['tot','flamme','Lève-tôt','Sessions commencées avant 8 h',X.tot,[1,5,15,40,100]],
   ['nuit','quete-cible','Oiseau de nuit','Sessions après 22 h',X.nuit,[1,5,15,40,100]],
-  ['weekend','coffre-serie','Week-end studieux','Sessions le samedi ou le dimanche',X.weekend,[1,5,20,50,100,200]],
-  ['cartes','coffre-boss','Collectionneur','Cartes de la collection',X.cartes,[1,3,6,12,18,24]]];
+  ['weekend','quete-session','Week-end studieux','Sessions le samedi ou le dimanche',X.weekend,[1,5,20,50,100,200]],
+  ['cartes','gemme','Collectionneur','Cartes de la collection',X.cartes,[1,3,6,12,18,24]]];
  return LIST.map(([id,icn,nom,desc,v,pal])=>{const niv=pal.filter(p=>v>=p).length,nx=pal[niv],prev=niv?pal[niv-1]:0;
   return {id,icn,nom,desc,v,niv,max:pal.length,nx,pct:nx?Math.max(3,Math.min(100,100*(v-prev)/(nx-prev))):100}})}
 function profil(){const {a,i,all,st,et}=etat(),s=stats();const r=all.length?Math.round(100*all.filter(x=>x.correct).length/all.length):0;
@@ -368,7 +368,7 @@ function ficheArt(x){const F=(window.CV_FAMILLES||{})[x.c.famille]||{};const p=(
 function collectionEcran(){const {a}=etat(),L=cartesListe(),n=L.filter(x=>x.own).length;
  const fams=Object.keys(window.CV_FAMILLES||{}),eq=L.find(x=>x.c.slug===equipe&&x.own);
  const sel=S.cvArt&&L.find(x=>x.c.slug===S.cvArt&&x.own);
- return `${fond(a)}<div class="cv-col">${notice()}<div class="top">${retour('profil','Profil')}<div class="ttl metal" style="margin-left:8px">Hall des artefacts</div><div class="res">${pill('coffre-boss',n+' / '+L.length)}</div></div>
+ return `${fond(a)}<div class="cv-col">${notice()}<div class="top">${retour('profil','Profil')}<div class="ttl metal" style="margin-left:8px">Hall des artefacts</div><div class="res">${pill('gemme',n+' / '+L.length)}</div></div>
  <div class="wrap">
   <div class="fr gem slotbar"><div class="in p"><div class="slot1">${eq?`<button class="socle mini ${eq.c.rarete}" style="--rc:${RAR(eq.c.rarete)[2]}" data-cvart="${e(eq.c.slug)}"><span class="halo"></span>${imgArt(eq,'obj')}</button>`:'<div class="vide">＋</div>'}</div>
    <div><p class="lbl">Artefact équipé</p><b class="lil">${eq?e(eq.c.titre):'Aucun'}</b><p class="small">${eq?e(cvBonusTexte(eq.c.slug,eq.niv)):'Touche un artefact obtenu puis « Équiper ». D\'autres emplacements se débloqueront avec les arènes.'}</p></div></div></div>

@@ -574,3 +574,16 @@ html:has(body.cv-on){background:#2b2350}
 #app.cv .res .ico{object-fit:contain}
 #app.cv .fiche .droite>.in{max-width:none;text-align:left}
 #app.cv .cv-home .rib .tail{display:none}
+
+/* petites fenêtres Série / Quête du jour */
+#app.cv .ov.pop .in{position:relative;min-width:min(340px,86vw)}
+#app.cv .ov.pop img.pop-coffre{width:150px;animation:none;margin:6px auto 0}
+#app.cv .pop-x{position:absolute;top:8px;right:10px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer}
+#app.cv .pop-bar{position:relative;height:18px;border-radius:9px;background:rgba(0,0,0,.35);margin:10px 0;overflow:hidden}
+#app.cv .pop-bar i{display:block;height:100%;background:linear-gradient(#9be86a,#4fae2f)}
+#app.cv .pop-bar span{position:absolute;inset:0;font-size:12px;font-weight:900;line-height:18px}
+#app.cv .pop-gain{margin:4px 0 10px}
+#app.cv .pop-paliers{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+#app.cv .pop-paliers span{font-size:12px;font-weight:900;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.12)}
+#app.cv .pop-paliers span.ok{background:#4fae2f}#app.cv .pop-paliers span.dispo{background:#e0a83c}
+#app.cv .pop-note{font-size:12px;opacity:.8}

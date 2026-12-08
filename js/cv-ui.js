@@ -14,7 +14,7 @@ const ELITE=[[26650,'Élite I'],[29500,'Élite II'],[32400,'Élite III'],[35300,
 const MARGE=900,MAXN=720;
 const GARDIENS=['Le Gardien de la Clairière','Le Gardien du Village','Le Gardien des Gorges','Le Gardien du Bastion','Le Gardien du Temple','Le Gardien des Îles','Le Gardien de la Citadelle',"Le Gardien de l'Observatoire"];
 // Couleurs des panneaux par arène (le cadre doré reste le même)
-const THEMES=[['#3f7a3a','#2c5a2a','#1b3a1c'],['#9a5a2a','#6e3e1c','#432410'],['#1f7f86','#155c63','#0c3a40'],['#3d6fa8','#2b4f7c','#1a3150'],['#4b3a8f','#33275f','#221a44'],['#2f86c4','#1f5f93','#123d63'],['#b0586e','#7e3a4e','#4e2232'],['#3a3d9a','#262873','#161848'],['#5a2a8a','#3b1a62','#220d3d']];
+const THEMES=[['#5e6737','#474d29','#2d311a'],['#9a5a2a','#6e3e1c','#432410'],['#1f7f86','#155c63','#0c3a40'],['#3d6fa8','#2b4f7c','#1a3150'],['#4b3a8f','#33275f','#221a44'],['#2f86c4','#1f5f93','#123d63'],['#b0586e','#7e3a4e','#4e2232'],['#3a3d9a','#262873','#161848'],['#5a2a8a','#3b1a62','#220d3d']];
 const pre=window.ARENES||[];pre.forEach((a,i)=>{if(NOMS[i]){a.nom=NOMS[i][0];a.rang=NOMS[i][1];a.img=NOMS[i][2];a.th=THEMES[i]}});
 const legacyArene=window.arene;
 const IMG='assets/arenes/web/',UI='assets/ui/web/';
@@ -128,12 +128,28 @@ function accueil(){const E=etat(),{a,i,nx,et,seuil,bossOk,pct,all}=E,s=stats(),q
   <button class="q" data-act="progres">${ic('quete-cible')}<span class="t">${r7==null?'Pas encore de réponses cette semaine':r7+' % de réussite sur 7 jours'}<small>Voir mes progrès</small></span></button>
  </div></div>
  <div class="dock">
-  <button class="slot ${qClaim?'ready':''}" ${qClaim?'data-act="claim"':`data-notion="${e(q.id)}"`}><div class="fr"><div class="in">${ic('quete-cible')}<b>Quête du jour</b><span>${q.claimed?'Déjà ouvert':qClaim?'Prêt à ouvrir !':q.done+' / '+q.goal}</span></div></div></button>
-  <button class="slot ${palier?'ready':''}" ${palier?`data-act="serie" data-palier="${palier}"`:'data-act="profil"'}><div class="fr"><div class="in">${ic('flamme')}<b>Série</b><span>${palier?'Prêt à ouvrir !':prochain?'À '+prochain+' jours':'Tout ouvert'}</span></div></div></button>
+  <button class="slot ${qClaim?'ready':''}" ${qClaim?'data-act="claim"':'data-act="cvpop" data-pop="quete"'}><div class="fr"><div class="in">${ic('quete-cible')}<b>Quête du jour</b><span>${q.claimed?'Déjà ouvert':qClaim?'Prêt à ouvrir !':q.done+' / '+q.goal}</span></div></div></button>
+  <button class="slot ${palier?'ready':''}" ${palier?`data-act="serie" data-palier="${palier}"`:'data-act="cvpop" data-pop="serie"'}><div class="fr"><div class="in">${ic('flamme')}<b>Série</b><span>${palier?'Prêt à ouvrir !':prochain?'À '+prochain+' jours':'Tout ouvert'}</span></div></div></button>
   <button class="play" data-mode="ranked"><div class="in2"><b>Jouer</b><small>${e(MODS[MOD].nom)} · Exploration</small></div></button>
   <button class="slot ${ba&&bossOk?'ready':''}" ${ba?(bossOk?`data-boss="${ba.id}"`:'data-act="parcours"'):'data-act="parcours"'}><div class="fr"><div class="in">${ba?portrait(ba,'ico'):ic('boss')}<b>Boss d'arène</b><span>${!ba?'Sommet':victoires(ba.id)?'Vaincu':'Épreuve'}</span></div></div></button>
   <button class="slot" ${fin?`data-boss="${fin.id}"`:'data-act="jouer"'}><div class="fr"><div class="in">${fin?portrait(fin,'ico'):ic('boss')}<b>Boss final</b><span>${e(MODS[MOD].nom)}</span></div></div></button>
- </div></div>${nav('lobby')}`}
+ </div></div>${popAccueil(S.cvPop,{s,q,qn,qOk,qClaim,palier,prochain})}${nav('lobby')}`}
+// petites fenêtres Série / Quête du jour (le coffre à gagner ne se montre qu'ici)
+const COFFRE_SERIE={3:'argent',7:'or',14:'or',30:'cristal',60:'cristal',100:'cosmique'},NOM_COFFRE={bois:'Coffre en bois',argent:'Coffre en argent',or:'Coffre en or',cristal:'Coffre de cristal',cosmique:'Coffre cosmique'};
+const imgCoffre=k=>`<img class="pop-coffre" src="assets/ui/coffres-niveaux/${k}.webp" alt="${NOM_COFFRE[k]}">`;
+function popAccueil(t,{s,q,qn,qOk,qClaim,palier,prochain}){if(!t)return '';
+ const fermer='<button class="pop-x" aria-label="Fermer">✕</button>';let c='';
+ if(t==='serie'){const pris=new Set(CAT.recompenses.filter(r=>r.type==='serie').map(r=>r.ref)),cible=prochain,k=cible?COFFRE_SERIE[cible]:null;
+  c=`<p class="lbl">Série</p><h2 class="metal">${ic('flamme','ico','width:34px;height:34px;vertical-align:-6px')} ${s.serie} jour${s.serie>1?'s':''}</h2>
+  ${cible?`<p>Prochain palier : <b>${cible} jours</b></p><div class="pop-bar"><i style="width:${Math.min(100,100*s.serie/cible)}%"></i><span>${s.serie} / ${cible}</span></div>${imgCoffre(k)}<p class="pop-gain">À gagner : <b>${NOM_COFFRE[k]}</b></p>`:'<p>Tous les paliers sont obtenus. Bravo !</p>'}
+  <div class="pop-paliers">${PALIERS.map(p=>`<span class="${pris.has(String(p))?'ok':s.serie>=p?'dispo':''}">${pris.has(String(p))?'✓ ':''}${p} j</span>`).join('')}</div>
+  <p class="pop-note">Révise chaque jour pour faire monter ta série. Un jour sans réponse la remet à zéro.</p>`}
+ else if(t==='quete'){c=`<p class="lbl">Quête du jour</p><h2 class="metal">${e(qn)}</h2>
+  <p>${q.claimed?'Quête terminée, coffre déjà ouvert. Nouvelle quête demain !':`Donne <b>${q.goal} bonnes réponses</b> dans cette notion aujourd'hui.`}</p>
+  <div class="pop-bar"><i style="width:${Math.min(100,100*q.done/q.goal)}%"></i><span>${Math.min(q.done,q.goal)} / ${q.goal}</span></div>
+  ${imgCoffre('or')}<p class="pop-gain">À gagner : <b>${NOM_COFFRE.or}</b></p>
+  ${q.claimed?'':qClaim?'<button class="btn green" data-act="claim"><span>Ouvrir le coffre</span></button>':`<button class="btn green" data-notion="${e(q.id)}"><span>S'entraîner sur cette notion</span></button>`}`}
+ return `<div class="ov pop" data-act="cvpopx"><div class="fr gem"><div class="in p">${fermer}${c}</div></div></div>`}
 
 // ================================================================ PARCOURS
 const POS=[[14,86],[36,84],[58,80],[76,64],[56,52],[32,50],[14,34],[36,20],[62,14]],POS_TEL=[[28,94],[72,84],[28,74],[72,64],[34,53],[72,42],[28,31],[72,20],[36,8]];
@@ -383,13 +399,16 @@ window.CV={ecrans:ECRANS,gere:s=>!!ECRANS[s],rendre:s=>{if(!pret&&typeof BOSSES!
 new MutationObserver(()=>{const c=document.body.classList;if(c.contains('cv-on')&&(c.contains('cx-v2')||c.contains('v8')||c.contains('cortex-app')))c.remove('cx-v2','v8','cortex-app')}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']});
 
 // ---------------------------------------------------------------- actions propres à la nouvelle interface
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cvart],[data-cvartclose],[data-cvequip],[data-act="cvcloseov"],[data-act="parcours"],[data-act="progres"],[data-cvsel],[data-cvtype],[data-cvtrain],[data-cvcell],[data-lecon][data-from]');if(!b)return;
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cvart],[data-cvartclose],[data-cvequip],[data-act="cvcloseov"],[data-act="cvpop"],[data-act="cvpopx"],[data-act="parcours"],[data-act="progres"],[data-cvsel],[data-cvtype],[data-cvtrain],[data-cvcell],[data-lecon][data-from]');if(!b)return;
  const d=b.dataset;
+ if(d.act==='cvpopx'&&ev.target!==b&&!ev.target.closest('.pop-x')){if(ev.target.closest('button'))S.cvPop=null;return} // boutons de la fenêtre : gestionnaire principal
  if(d.lecon&&d.from){S.cvFrom=d.from;return} // on laisse le gestionnaire principal ouvrir la leçon
  ev.stopPropagation();ev.preventDefault();
  if(d.cvartclose){if(ev.target.closest('[data-cvartclose]')===b){S.cvArt=null;render({preserveScroll:true})}}
  else if(d.cvart){const x=cartesListe().find(y=>y.c.slug===d.cvart);if(x&&x.own){if(S.screen!=='labo')S.screen='labo';S.cvArt=d.cvart;render({preserveScroll:S.screen==='labo'})}}
  else if(d.cvequip){equipe=equipe===d.cvequip?'':d.cvequip;try{localStorage.setItem('cv-equip',equipe)}catch(_){}render({preserveScroll:true})}
+ else if(d.act==='cvpop'){S.cvPop=d.pop;render({preserveScroll:true})}
+ else if(d.act==='cvpopx'){if(ev.target===b||ev.target.closest('.pop-x')){S.cvPop=null;render({preserveScroll:true})}}
  else if(d.act==='cvcloseov'){S.cvOvFerme=S.m;render({preserveScroll:true})}
  else if(d.act==='parcours'){S.screen='parcours';render()}
  else if(d.act==='progres'){S.screen='progres';render()}

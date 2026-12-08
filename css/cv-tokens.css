@@ -64,7 +64,7 @@
 }
 
 /* Couleurs des 9 arènes (panneaux, rubans). Ordre : clair, moyen, foncé. Source actuelle : THEMES dans js/cv-ui.js. */
-[data-cv-arene="1"]{--cv-panneau-1:#3f7a3a;--cv-panneau-2:#2c5a2a;--cv-panneau-3:#1b3a1c}
+[data-cv-arene="1"]{--cv-panneau-1:#5e6737;--cv-panneau-2:#474d29;--cv-panneau-3:#2d311a}
 [data-cv-arene="2"]{--cv-panneau-1:#9a5a2a;--cv-panneau-2:#6e3e1c;--cv-panneau-3:#432410}
 [data-cv-arene="3"]{--cv-panneau-1:#1f7f86;--cv-panneau-2:#155c63;--cv-panneau-3:#0c3a40}
 [data-cv-arene="4"]{--cv-panneau-1:#3d6fa8;--cv-panneau-2:#2b4f7c;--cv-panneau-3:#1a3150}

@@ -573,3 +573,4 @@ html:has(body.cv-on){background:#2b2350}
 #app.cv .cv-home .next.danger{color:#ffb0a8;animation:cvpulse2 1.6s ease-in-out infinite}
 #app.cv .res .ico{object-fit:contain}
 #app.cv .fiche .droite>.in{max-width:none;text-align:left}
+#app.cv .cv-home .rib .tail{display:none}

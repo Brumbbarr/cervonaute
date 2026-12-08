@@ -589,3 +589,6 @@ html:has(body.cv-on){background:#2b2350}
 #app.cv .pop-paliers span{font-size:12px;font-weight:900;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.12)}
 #app.cv .pop-paliers span.ok{background:#4fae2f}#app.cv .pop-paliers span.dispo{background:#e0a83c}
 #app.cv .pop-note{font-size:12px;opacity:.8}
+/* coffre de fin d'exercice : même petit saut et ombre que les fenêtres */
+#app.cv .cv-res .chest img.ico{transform-origin:50% 100%;filter:drop-shadow(0 12px 8px rgba(0,0,0,.6)) drop-shadow(0 3px 3px rgba(0,0,0,.4));animation:cvsaut 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#app.cv .cv-res .chest img.ico{animation:none}}

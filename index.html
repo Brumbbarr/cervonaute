@@ -406,7 +406,7 @@ function startBoss(b){S.pendingBoss=b;S.screen='bossintro';render()}
 async function claimQuest(){const q=questDuJour();if(q.claimed||q.done<q.goal)return;await ouvrirCoffre('quete',today()+'|'+q.id,'Quête du jour')}
 async function claimSerie(p){await ouvrirCoffre('serie',String(p),'Série de '+p+' jours')}
 async function ouvrirCoffre(type,ref,titre){S.m={kind:'quete',titre};S.answers=[];S.carte=null;S.chestOpen=false;S.succesNew=[];S.before=elo(allAnswers());S.showArena=false;S.saving='Ouverture du coffre…';S.screen='results';render();
- try{const avant=succesOk();const r=await Data.ouvrir(type,ref);S.carte=r.carte_id;S.carteNeuve=r.neuve;S.exemplaires=r.exemplaires;applyCat(await Data.cartes());S.succesNew=succesOk().filter(x=>!avant.includes(x));S.saving='Carte ajoutée à ta collection ✓'}
+ try{const avant=succesOk();const r=await Data.ouvrir(type,ref);S.coffreNiv=r.coffre||null;S.carte=r.carte_id;S.carteNeuve=r.neuve;S.exemplaires=r.exemplaires;applyCat(await Data.cartes());S.succesNew=succesOk().filter(x=>!avant.includes(x));S.saving='Carte ajoutée à ta collection ✓'}
  catch(e){S.saving='Impossible d\'ouvrir le coffre : '+(e.message||'réseau indisponible')+'. Réessaie plus tard.'}render()}
 function launchBoss(b){const bm=b.mod==='tout'?()=>true:q=>MODS[b.mod||'en'].test(q.n);let pool=BANQUE.filter(q=>bm(q)&&(!b.notions||b.notions.includes(q.n))&&q.d>=(b.dmin||2));if(pool.length<b.n)pool=BANQUE.filter(q=>bm(q)&&(!b.notions||b.notions.includes(q.n)));
  begin({kind:'boss',boss:b,titre:'Boss : '+b.nom,qs:pick(avecGen(pool,4),Math.min(b.n,pool.length+8)),lives:b.lives})}
@@ -428,7 +428,7 @@ function answer(given){if(S.answered)return;const q=S.m.qs[S.idx];let ok;
  if(q.t==='mc')ok=given===q.a;else ok=q.a.some(a=>strip(a)===strip(given));
  S.answered=true;S.last={ok,given};clearInterval(timerId);
  const cur=elo(allAnswers().concat(S.answers));const s=cur[q.n]||{R:100,g:{}};const E=1/(1+Math.pow(10,(100-s.R)/600));let g=30*((ok?1:0)-E);const w=poidsQ(q);g=g>0?g*w:g/w;const d=(s.g||{})[today()]||0;if(g>0&&d>=60)g/=4;g=Math.max(-s.R,g);S.last.delta=Math.round(g);
- S.answers.push({date:today(),seance:S.m.titre,question:qkey(q).slice(0,240),notion:q.n,correct:ok,given:q.t==='mc'?q.o[given]||'(temps écoulé)':given,attendu:q.t==='mc'?q.o[q.a]:q.a[0],poids:poidsQ(q)});
+ S.answers.push({date:today(),seance:S.m.titre,question:qkey(q).slice(0,240),notion:q.n,correct:ok,given:q.t==='mc'?q.o[given]||'(temps écoulé)':given,attendu:q.t==='mc'?q.o[q.a]:q.a[0],poids:poidsQ(q),difficulte:[1,2,3].includes(q.d)?q.d:null});
  if(ok){S.combo++;S.best=Math.max(S.best,S.combo)}else{S.combo=0;if(S.m.kind==='boss')S.lives--}
  render();floatText((S.last.delta>=0?'+':'')+S.last.delta+' pts',ok);if(ok){S.combo>=3&&S.combo%3===0?SFX.combo():SFX.good()}else SFX.bad()}
 function next(){S.idx++;S.answered=false;const boss=S.m.kind==='boss';if(S.idx>=S.m.qs.length||(boss&&S.lives<=0))return finish();render()}
@@ -438,11 +438,11 @@ async function finish(){clearInterval(timerId);const boss=S.m.kind==='boss';cons
  S.showArena=arene(globalMmr(elo(allAnswers().concat(S.answers)))).n>arene(globalMmr(S.before)).n;render();
  S.succesAvant=succesOk();
  const score=S.answers.filter(a=>a.correct).length/S.answers.length;
- const merite=S.answers.length>=5&&(boss?won:score>=0.8);S.sansButin=!merite&&S.answers.length>=5;
+ const merite=S.answers.length>=5&&(boss?won:score>=(Data.coffresV2?0.5:0.8));S.coffreNiv=null;S.sansButin=!merite&&S.answers.length>=5;
  const doc={date:today(),at:new Date().toISOString(),mode:S.m.kind,titre:S.m.titre,boss:boss?S.m.boss.id:null,victoire:boss?won:null,combo:S.best,carte:null,reponses:S.answers,coffre:merite?(boss?'boss':'session'):null};
  S.saving='Sauvegarde…';render();
  try{const id=await Data.saveSession(doc);
-  if(merite){try{const r=await Data.ouvrir(doc.coffre,id);S.carte=r.carte_id;S.carteNeuve=r.neuve;S.exemplaires=r.exemplaires}catch(e){S.coffreErr=e.message||'erreur'}}
+  if(merite){try{const r=await Data.ouvrir(doc.coffre,id);S.coffreNiv=r.coffre||null;S.carte=r.carte_id;S.carteNeuve=r.neuve;S.exemplaires=r.exemplaires}catch(e){S.coffreErr=e.message||'erreur'}}
   await reload();S.succesNew=succesOk().filter(id=>!S.succesAvant.includes(id));S.saving='Sauvegardé ✓ Ta page Progression est déjà à jour.'+(S.coffreErr?' (Coffre non ouvert : '+S.coffreErr+')':'');S.coffreErr=null}
  catch(e){Data.queue.add(doc);sessions.push(doc);S.saving='Pas de réseau : session gardée sur ce téléphone.'+(merite?' Ton coffre sera ouvert à ta prochaine connexion.':'')}
  render()}

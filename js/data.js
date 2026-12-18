@@ -47,7 +47,9 @@
       } catch (e) { try { const c = JSON.parse(localStorage.getItem('arene-cartes')); if (c) return c; } catch (_) {} throw e; }
     },
     // Ouvre une récompense côté serveur : c'est lui qui vérifie et tire la carte.
-    async ouvrir(type, ref) { const { data, error } = await sb.rpc('ouvrir_recompense', { p_type: type, p_ref: String(ref) }); if (error) throw error; return data; },
+    // Mode test des coffres à niveaux : ?coffres=v2 l'active sur ce téléphone, ?coffres=v1 le coupe.
+    coffresV2: (() => { try { const p = new URLSearchParams(location.search).get('coffres'); if (p === 'v2') localStorage.setItem('arene-coffres-v2', '1'); if (p === 'v1') localStorage.removeItem('arene-coffres-v2'); return localStorage.getItem('arene-coffres-v2') === '1'; } catch (_) { return false; } })(),
+    async ouvrir(type, ref) { const { data, error } = await sb.rpc(Data.coffresV2 ? 'ouvrir_coffre' : 'ouvrir_recompense', { p_type: type, p_ref: String(ref) }); if (error) throw error; return data; },
     async notions() { const { data, error } = await sb.from('notions').select('*'); if (error) throw error; return data; },
 
     async saveSession(doc) {
@@ -55,7 +57,7 @@
       const { error } = await sb.from('sessions').insert({ id, at: doc.at, date: doc.date, mode: doc.mode, titre: doc.titre, boss: doc.boss, victoire: doc.victoire, combo: doc.combo, carte: doc.carte });
       if (error) throw error;
       if (!doc.reponses.length) return id;
-      const rows = doc.reponses.map((r) => ({ session_id: id, date: r.date, seance: r.seance, question: r.question, notion: r.notion, correct: r.correct, given: r.given, attendu: r.attendu, poids: r.poids || 1 }));
+      const rows = doc.reponses.map((r) => ({ session_id: id, date: r.date, seance: r.seance, question: r.question, notion: r.notion, correct: r.correct, given: r.given, attendu: r.attendu, poids: r.poids || 1, ...(Data.coffresV2 && r.difficulte ? { difficulte: r.difficulte } : {}) }));
       let { error: e2 } = await sb.from('reponses').insert(rows);
       // Base pas encore à jour (colonne « poids » absente) : on enregistre sans le poids
       if (e2 && /poids/.test(e2.message || '')) ({ error: e2 } = await sb.from('reponses').insert(rows.map(({ poids, ...r }) => r)));

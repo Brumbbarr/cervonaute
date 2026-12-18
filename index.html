@@ -306,6 +306,12 @@ button.mini{text-align:left;color:var(--fg);background:var(--panel);cursor:point
 <script src="js/banque-en-plu-perfect.js"></script>
 <script src="js/banque-en-articles.js"></script>
 <script src="js/banque-en-some-any.js"></script>
+<script src="js/banque-en-be-have.js"></script>
+<script src="js/banque-en-pronoms.js"></script>
+<script src="js/banque-en-a1.js"></script>
+<script src="js/banque-en-a2.js"></script>
+<script src="js/banque-en-b1.js"></script>
+<script src="js/banque-en-b2.js"></script>
 <script src="js/banque-en-vie-1.js"></script>
 <script src="js/banque-en-vie-2.js"></script>
 <script src="js/banque-en-vie-3.js"></script>
@@ -323,10 +329,15 @@ button.mini{text-align:left;color:var(--fg);background:var(--panel);cursor:point
 <script src="js/lecons.js"></script>
 <script src="js/lecons-commerce.js"></script>
 <script src="js/lecons-anglais.js"></script>
+<script src="js/lecons-anglais-a1.js"></script>
+<script src="js/lecons-anglais-a2-b2.js"></script>
 <script src="js/lecons-francais.js"></script>
 <script src="js/lecons-cours.js"></script>
 <script src="js/generateurs.js"></script>
 <script src="js/generateurs-fr.js"></script>
+<script src="js/generateurs-en-2.js"></script>
+<script src="js/generateurs-en-3.js"></script>
+<script src="js/niveaux.js"></script>
 <script src="js/recompenses.js"></script>
 <script src="js/emblem.js"></script>
 <script src="js/ui.js"></script>
@@ -395,7 +406,7 @@ const BOSSES=[
 // ---- anti-répétition : on privilégie les questions jamais vues, puis celles vues il y a longtemps
 const qkey=q=>q.k||(q.n+'|'+q.q);
 function vues(){const m={};const now=Date.now();allAnswers().forEach(a=>{if(!a.question||/^Q\d+$|^S\d+$|^Bonus/.test(a.question))return;const t=new Date(a.date+'T12:00').getTime();const v=m[a.question];if(!v||t>v)m[a.question]=t});return m}
-function fresh(seen){const now=Date.now();return q=>{const t=seen[qkey(q)];if(!t)return 1;const j=(now-t)/864e5;return j<2?0.03:j<7?0.2:0.5}}
+function fresh(seen){const now=Date.now();return q=>{const t=seen[qkey(q).slice(0,240)];if(!t)return 1;const j=(now-t)/864e5;return j<2?0.03:j<7?0.2:0.5}}
 function avecGen(pool,nb){const ns=[...new Set(pool.map(q=>q.n))].filter(n=>window.GEN&&GEN[n]);const extra=[];ns.forEach(n=>{const lim=/^ucd-/.test(n)?Math.min(nb,2):Math.min(nb,5);for(let i=0;i<lim;i++){try{extra.push(Object.assign(GEN[n](),{gen:1}))}catch(_){}}});const keys=new Set(pool.map(qkey));return pool.concat(extra.filter(q=>!keys.has(qkey(q))&&keys.add(qkey(q))))}
 function pick(pool,n,weights0){const fr=fresh(vues());const weights=q=>(weights0?weights0(q):1)*fr(q)*(window.cvPoids?cvPoids(q):1);const p=pool.slice(),out=[];while(out.length<n&&p.length){let tot=p.reduce((a,q)=>a+(weights?weights(q):1),0),r=Math.random()*tot,i=0;for(;i<p.length;i++){r-=weights?weights(p[i]):1;if(r<=0)break}out.push(p.splice(Math.min(i,p.length-1),1)[0])}return out}
 function startMode(m){const st=elo(allAnswers());let pool=BANQUE.filter(q=>inMod(q)&&(!m.dmax||q.d<=m.dmax));

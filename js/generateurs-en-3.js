@@ -130,12 +130,14 @@
   };
 
   // ---------- Conditionnels
-  const SI = [['rain', 'rains', 'rained', 'stay at home', 'pleuvoir', 'rester à la maison'], ['have time', 'has time', 'had time', 'help you', 'avoir le temps', 't\'aider'], ['win the lottery', 'wins the lottery', 'won the lottery', 'buy a house', 'gagner au loto', 'acheter une maison'], ['be late', 'is late', 'were late', 'call you', 'être en retard', 't\'appeler']];
+  const SI = [['rain', 'rains', 'rained', 'stay at home', 'pleuvoir', 'rester à la maison'], ['have time', 'has time', 'had time', 'help you', 'avoir le temps', 't\'aider'], ['win the lottery', 'wins the lottery', 'won the lottery', 'buy a house', 'gagner au loto', 'acheter une maison'], ['be late', 'is late', 'were late', 'call you', 'être en retard', 't\'appeler'],
+    ['snow', 'snows', 'snowed', 'go skiing', 'neiger', 'aller skier'], ['have money', 'has money', 'had money', 'travel', 'avoir de l\'argent', 'voyager'], ['finish early', 'finishes early', 'finished early', 'join you', 'finir tôt', 'te rejoindre'], ['get the job', 'gets the job', 'got the job', 'move to London', 'avoir le poste', 'déménager à Londres'], ['be hungry', 'is hungry', 'were hungry', 'order a pizza', 'avoir faim', 'commander une pizza'], ['need help', 'needs help', 'needed help', 'ask Tom', 'avoir besoin d\'aide', 'demander à Tom']];
+
   G['conditionnels'] = () => {
     const [, pr3, pret, res] = R(SI), t = R([1, 2]), k = R(['mc', 'fill']);
-    const cond = `If it ${t === 1 ? pr3 : pret}`.replace('it has time', 'I have time').replace('it had time', 'I had time').replace('it wins', 'I win').replace('it won', 'I won').replace('it is late', 'I am late').replace('it were late', 'I were late');
+    const cond = `If it ${t === 1 ? pr3 : pret}`.replace('it has time', 'I have time').replace('it had time', 'I had time').replace('it wins', 'I win').replace('it won', 'I won').replace('it is late', 'I am late').replace('it were late', 'I were late').replace('it has money', 'I have money').replace('it had money', 'I had money').replace('it finishes', 'I finish').replace('it finished', 'I finished').replace('it gets', 'I get').replace('it got', 'I got').replace('it is hungry', 'I am hungry').replace('it were hungry', 'I were hungry').replace('it needs', 'I need').replace('it needed', 'I needed');
     const good = t === 1 ? `will ${res}` : `would ${res}`;
-    if (k === 'mc') return mc('conditionnels', t === 1 ? 2 : 3, `${cond}, I ___.`, [`will ${res}`, `would ${res}`, `would have ${res}`, `${res}`].map((x) => x.replace('would have call', 'would have called').replace('would have help', 'would have helped').replace('would have buy', 'would have bought').replace('would have stay', 'would have stayed')), good, t === 1 ? 'If + présent → will (réel).' : 'If + prétérit → would (irréel).', t === 1 ? 'Type 1' : 'Type 2', { [`will ${res}`]: 'type 1 : réel.', [`would ${res}`]: 'type 2 : irréel.' });
+    if (k === 'mc') return mc('conditionnels', t === 1 ? 2 : 3, `${cond}, I ___.`, [`will ${res}`, `would ${res}`, `would to ${res}`, `${res}`], good, t === 1 ? 'If + présent → will (réel).' : 'If + prétérit → would (irréel).', t === 1 ? 'Type 1' : 'Type 2', { [`will ${res}`]: 'type 1 : réel.', [`would ${res}`]: 'type 2 : irréel.', [`would to ${res}`]: 'pas de to après would.', [res]: 'il manque will / would.' });
     return fill('conditionnels', 4, `Complète : "${cond}, I ___ ${res}."`, [t === 1 ? 'will' : 'would', t === 1 ? '\'ll' : '\'d'], t === 1 ? 'Type 1 → will.' : 'Type 2 → would.', t === 1 ? 'Type 1' : 'Type 2', t === 1 ? 'If + présent → will dans l\'autre partie.' : 'If + prétérit → would dans l\'autre partie.');
   };
 
@@ -165,19 +167,37 @@
   };
 
   // ---------- Causatif
-  const SERV = [['my car', 'repair', 'repaired', 'faire réparer ma voiture'], ['my hair', 'cut', 'cut', 'me faire couper les cheveux'], ['the kitchen', 'paint', 'painted', 'faire repeindre la cuisine'], ['my phone', 'fix', 'fixed', 'faire réparer mon téléphone'], ['the windows', 'clean', 'cleaned', 'faire nettoyer les vitres']];
+  const SERV = [['my car', 'repair', 'repaired', 'faire réparer ma voiture'], ['my hair', 'cut', 'cut', 'me faire couper les cheveux'], ['the kitchen', 'paint', 'painted', 'faire repeindre la cuisine'], ['my phone', 'fix', 'fixed', 'faire réparer mon téléphone'], ['the windows', 'clean', 'cleaned', 'faire nettoyer les vitres'],
+    ['my suit', 'clean', 'cleaned', 'faire nettoyer mon costume'], ['the roof', 'repair', 'repaired', 'faire réparer le toit'], ['my eyes', 'test', 'tested', 'me faire contrôler la vue'], ['the documents', 'translate', 'translated', 'faire traduire les documents'], ['a new kitchen', 'install', 'installed', 'faire installer une nouvelle cuisine'],
+    ['the contract', 'check', 'checked', 'faire vérifier le contrat'], ['my photo', 'take', 'taken', 'me faire prendre en photo'], ['the boxes', 'deliver', 'delivered', 'me faire livrer les cartons'], ['the website', 'redesign', 'redesigned', 'faire refaire le site web'], ['my bike', 'service', 'serviced', 'faire réviser mon vélo']];
+  const MAKE = [['made us wait', 'nous a fait attendre', ['made us to wait', 'made us waiting']], ['made me laugh', 'm\'a fait rire', ['made me to laugh', 'made me laughing']], ['made them rewrite it', 'le leur a fait réécrire', ['made them to rewrite it', 'made them rewriting it']], ['let me leave early', 'm\'a laissé partir tôt', ['let me to leave early', 'let me leaving early']]];
+
   G['causatif'] = () => {
-    const [o, b, pp, fr] = R(SERV), k = R(['mc', 'fill']);
+    const [o, b, pp, fr] = R(SERV), k = R(['mc', 'mc', 'fill', 'make']);
+    if (k === 'make') { const [g, f, w] = R(MAKE); return mc('causatif', 4, `The boss ___. (${f})`, [g, ...w], g, 'Make / let + personne + base verbale, sans to.', `Le chef ${f}.`, { [g]: 'make / let + base.', [w[0]]: 'pas de to après make / let.', [w[1]]: 'pas de -ing.' }); }
     if (k === 'mc') return mc('causatif', 4, `I'm going to have ${o} ___ tomorrow.`, [pp, b, b + 'ing', 'to ' + b], pp, 'Have + objet + participe passé.', `Je vais ${fr} demain.`, { [pp]: 'participe passé : quelqu\'un d\'autre le fait.', [b]: 'base : sens « faire faire » perdu.', [b + 'ing']: 'pas de -ing.', ['to ' + b]: 'pas de to après have something.' });
     return fill('causatif', 5, `Traduis avec have : « Je dois ${fr}. »`, [`I need to have ${o} ${pp}`, `I have to have ${o} ${pp}`, `I need to get ${o} ${pp}`, `I must have ${o} ${pp}`], `Have ${o} ${pp}.`, `I need to have ${o} ${pp}.`, 'Have / get + objet + participe passé.');
   };
 
   // ---------- Discours indirect
-  const DI = [['I am tired', 'she was tired', 'Elle a dit qu\'elle était fatiguée.'], ['I will call you', 'he would call me', 'Il a dit qu\'il m\'appellerait.'], ['I can help', 'she could help', 'Elle a dit qu\'elle pouvait aider.'], ['I have finished', 'he had finished', 'Il a dit qu\'il avait fini.'], ['I like it', 'she liked it', 'Elle a dit qu\'elle aimait ça.']];
+  const DI = [
+    ['I am tired', 'she was tired', 'Elle a dit qu\'elle était fatiguée.'], ['I will call you', 'he would call me', 'Il a dit qu\'il m\'appellerait.'], ['I can help', 'she could help', 'Elle a dit qu\'elle pouvait aider.'],
+    ['I have finished', 'he had finished', 'Il a dit qu\'il avait fini.'], ['I like it', 'she liked it', 'Elle a dit qu\'elle aimait ça.'], ['I am working', 'he was working', 'Il a dit qu\'il travaillait.'],
+    ['I saw the film', 'she had seen the film', 'Elle a dit qu\'elle avait vu le film.'], ['I must leave', 'he had to leave', 'Il a dit qu\'il devait partir.'], ['I don\'t know', 'she didn\'t know', 'Elle a dit qu\'elle ne savait pas.'],
+    ['I have never been to Spain', 'he had never been to Spain', 'Il a dit qu\'il n\'était jamais allé en Espagne.'], ['I may be late', 'she might be late', 'Elle a dit qu\'elle serait peut-être en retard.'], ['I want a coffee', 'he wanted a coffee', 'Il a dit qu\'il voulait un café.'],
+    ['I was sleeping', 'she had been sleeping', 'Elle a dit qu\'elle dormait.'], ['I will send the report', 'he would send the report', 'Il a dit qu\'il enverrait le rapport.'], ['I can\'t swim', 'she couldn\'t swim', 'Elle a dit qu\'elle ne savait pas nager.'],
+    ['I have lost my keys', 'he had lost his keys', 'Il a dit qu\'il avait perdu ses clés.'], ['I live in Lyon', 'she lived in Lyon', 'Elle a dit qu\'elle habitait à Lyon.'], ['I am going to resign', 'he was going to resign', 'Il a dit qu\'il allait démissionner.']];
+  const DQ = [['Where do you live?', 'where I lived', 'Elle m\'a demandé où j\'habitais.'], ['Are you coming?', 'if I was coming', 'Elle m\'a demandé si je venais.'], ['What time is it?', 'what time it was', 'Elle m\'a demandé quelle heure il était.'], ['Did you call him?', 'if I had called him', 'Elle m\'a demandé si je l\'avais appelé.'], ['Can you help me?', 'if I could help her', 'Elle m\'a demandé si je pouvais l\'aider.'], ['Why are you late?', 'why I was late', 'Elle m\'a demandé pourquoi j\'étais en retard.']];
+  const DO = [['Close the door', 'to close the door', 'Elle m\'a dit de fermer la porte.'], ['Don\'t be late', 'not to be late', 'Elle m\'a dit de ne pas être en retard.'], ['Call me tomorrow', 'to call her the next day', 'Elle m\'a dit de l\'appeler le lendemain.'], ['Don\'t touch it', 'not to touch it', 'Elle m\'a dit de ne pas y toucher.']];
+
   G['discours-indirect'] = () => {
+    const k = R(['aff', 'aff', 'q', 'o']);
+    if (k === 'q') { const [d, ind, tr] = R(DQ); const inv = ind.replace(/^(where|what time|why) I (\w+)/, '$1 $2 I').replace(/^if I/, 'was I'); return mc('discours-indirect', 4, `"${d}" → She asked me ___.`, [ind, inv, d.replace('?', '')], ind, 'Question indirecte : pas d\'inversion, temps reculé.', tr, { [ind]: 'ordre sujet + verbe, temps reculé.', [inv]: 'pas d\'inversion dans une question indirecte.', [d.replace('?', '')]: 'ni recul du temps ni ordre adapté.' }); }
+    if (k === 'o') { const [d, ind, tr] = R(DO); return fill('discours-indirect', 5, `"${d}!" → She told me ___.`, [ind], `Ordre rapporté : told + personne + ${ind.startsWith('not') ? 'not to' : 'to'} + base.`, tr, 'Told someone (not) to do.'); }
     const [dir, ind, tr] = R(DI);
-    const sujet = ind.split(' ')[0], verbe = ind.split(' ').slice(1).join(' ');
+    const sujet = ind.split(' ')[0];
     const faux = dir.replace(/^I /, sujet + ' ');
+    if (R([true, false])) return fill('discours-indirect', 5, `Rapporte : "${dir}." → ${cap(sujet)} said that ___.`, [ind], 'Recul des temps et pronom adapté.', tr, 'Présent → prétérit, prétérit / present perfect → plus-que-parfait, will → would, can → could, must → had to.');
     return mc('discours-indirect', 4, `"${dir}." → ${cap(sujet)} said ___.`, [ind, faux, `that ${dir}`], ind, 'Recul des temps au discours indirect.', tr, { [ind]: 'temps reculé et pronom adapté.', [faux]: 'il manque le recul du temps.', [`that ${dir}`]: 'pronom et temps non adaptés.' });
   };
 
